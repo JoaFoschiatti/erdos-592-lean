@@ -1,0 +1,71 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Comprobando Reflejo
+'Particion592.Reflejo.simetria' depends on axioms: [propext, Quot.sound]
+Comprobando LecturaFisica
+'Particion592.Reflejo.LeePar.vista' depends on axioms: [propext, Quot.sound]
+Comprobando Fase
+'Particion592.Reflejo.Activas.lee' depends on axioms: [propext, Quot.sound]
+'Particion592.Reflejo.Fase.entrega' depends on axioms: [propext, Quot.sound]
+Comprobando Turnos
+'Particion592.Reflejo.Hasta.alternan' does not depend on any axioms
+Comprobando Calendario
+'Particion592.Reflejo.Fases.realizar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando TresLecturas
+Particion592.Reflejo.por_perfil {P : Particion592.Reflejo.Perfil} {D : Nat} {w : List Nat} (impar : w.length % 2 = 1)
+  (bien : P.valido) (lim : P.numero ≤ D + 3)
+  (h : Particion592.Reflejo.tres P w ∨ Particion592.Reflejo.tres P w.reverse) : Particion592.Reflejo.realizable w D
+'Particion592.Reflejo.por_perfil' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Instrucciones
+'Particion592.Verificador.traduccion_fiel' depends on axioms: [propext, Quot.sound]
+Comprobando PasoLectura
+'Particion592.Verificador.leer_fiel' depends on axioms: [propext, Quot.sound]
+Comprobando Motores
+'Particion592.Verificador.refleja_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Tabular
+'Particion592.Verificador.producto_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando LectorNumerico
+'Particion592.Verificador.tres_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.inter_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Recetas
+'Particion592.Verificador.directa_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando KMinInicio
+Comprobando KMinPaso
+'Particion592.Reflejo.Minimo.pasar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando KMinPotencial
+'Particion592.Reflejo.Minimo.inferior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando KMinBits
+'Particion592.Reflejo.Minimo.desigualdad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando KMinMascaras
+'Particion592.Reflejo.Minimo.enZ' depends on axioms: [propext, Quot.sound]
+Comprobando KMinCubos
+'Particion592.Reflejo.Minimo.obtener' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando DatosCortos
+Comprobando Cortas592
+Particion592.Reflejo.Cortas.ejemplo2 (D : Nat) : Particion592.Reflejo.realizable [1] D ↔ 2 ≤ D
+'Particion592.Reflejo.Cortas.ejemplo2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Particion592.Reflejo.Cortas.ejemplo3 (D : Nat) : Particion592.Reflejo.realizable [1, 1, 2, 1, 1] D ↔ 3 ≤ D
+'Particion592.Reflejo.Cortas.ejemplo3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Particion592.Reflejo.Cortas.ejemplo4 (D : Nat) : Particion592.Reflejo.realizable [1, 2, 3, 2, 1] D ↔ 4 ≤ D
+'Particion592.Reflejo.Cortas.ejemplo4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando DosNiveles
+Particion592.Reflejo.Cortas.una_letra (D : Nat) : Particion592.Reflejo.Cortas.Uniforme [1] D ↔ 2 ≤ D
+'Particion592.Reflejo.Cortas.una_letra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Particion592.Reflejo.Cortas.dos_letras (D : Nat) : Particion592.Reflejo.Cortas.Uniforme [1, 2] D ↔ 3 ≤ D
+'Particion592.Reflejo.Cortas.dos_letras' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando AjustarAltura
+def Particion592.Reflejo.Cortas.alNivel : Nat → Nat → Prop :=
+fun m D =>
+  ∀ (w : List Nat),
+    (∀ (k : Nat), k ∈ w → 1 ≤ k ∧ k ≤ m) →
+      w.length % 2 = 1 →
+        ∃ s,
+          Particion592.Reflejo.cambios s ∧
+            (∀ (a : Particion592.Reflejo.Accion), a ∈ s → 1 ≤ a.snd ∧ a.snd ≤ m) ∧
+              (∀ (x y : Particion592.Reflejo.Actor), x < y → Particion592.Reflejo.vista x y w s) ∧
+                Particion592.Reflejo.coste w s ≤ D
+Particion592.Reflejo.Cortas.un_nivel (D : Nat) : Particion592.Reflejo.Cortas.alNivel 1 D ↔ 2 ≤ D
+'Particion592.Reflejo.Cortas.un_nivel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Particion592.Reflejo.Cortas.dos_niveles (D : Nat) : Particion592.Reflejo.Cortas.alNivel 2 D ↔ 3 ≤ D
+'Particion592.Reflejo.Cortas.dos_niveles' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying AjustarAltura with --fresh
+Comprobadas las declaraciones desde un entorno vacío.

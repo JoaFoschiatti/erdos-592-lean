@@ -1,0 +1,6 @@
+'Particion592.Prefijos.prefijo' depends on axioms: [propext, Quot.sound]
+'Particion592.Prefijos.Ejecucion.triangulo' depends on axioms: [propext, Quot.sound]
+'Particion592.Prefijos.de_lecturas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Prefijos.de_mezcla' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Prefijos.coste_exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Prefijos.ejecucion_de_tres' depends on axioms: [propext, Classical.choice, Quot.sound]

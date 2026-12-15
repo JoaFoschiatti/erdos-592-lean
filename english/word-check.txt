@@ -1,0 +1,63 @@
+python3 -B english/check_words.py
+Product 1 checked with 513 profiles.
+Product 2 checked with 156 profiles.
+Product 3 checked with 284 profiles.
+Product 4 checked with 3654 profiles.
+Product 5 checked with 2715 profiles.
+Product 6 checked with 12599 profiles.
+Product 7 checked with 2322 profiles.
+Product 8 checked with 7121 profiles.
+Product 9 checked with 5788 profiles.
+Product 10 checked with 764 profiles.
+Product 11 checked with 2518 profiles.
+Product 12 checked with 547 profiles.
+Product 13 checked with 197 profiles.
+Product 14 checked with 125 profiles.
+Product 15 checked with 369 profiles.
+Product 16 checked with 684 profiles.
+Product 17 checked with 536 profiles.
+Product 18 checked with 1269 profiles.
+Product 19 checked with 1128 profiles.
+Product 20 checked with 1622 profiles.
+46879 profiles, 121744 local clauses, 79913 derived clauses.
+Every odd ternary word has cost at most 15.
+
+python3 -B english/samples.py
+Tested 5000 entries up to domain 53
+Tested 10000 entries up to domain 55
+Tested 15000 entries up to domain 55
+Tested 20000 entries up to domain 55
+Tested 25000 entries up to domain 57
+Tested 30000 entries up to domain 57
+Tested 35000 entries up to domain 58
+Tested 40000 entries up to domain 60
+Tested 45000 entries up to domain 68
+Number of domains tested 70
+Confirmed 46879 physical schedules.
+Longest example in these tests has length 43
+Doubles and number of examples
+2 12
+3 111
+4 245
+5 889
+6 1966
+7 4345
+8 7648
+9 9736
+10 9612
+11 6973
+12 3515
+13 1317
+14 399
+15 111
+
+python3 -B english/witness.py 12321
+Length 5   Domain (zero-based) 6
+Profile a44c44A13b22c34
+All three projections checked. 20 actions. 4 doubles.
+A3 B3 C3 B1 C2 B3 A1 B2 C2 B1 C2 A3 C2 A1 C3 A3 B2 A1 B3 A3
+
+python3 -B english/witness.py example --brief
+Length 141   Domain (zero-based) 54
+Profile b33C33a11b12c22B22a11C22b11A13c32b13a11C23b11c23
+All three projections checked. 417 actions. 15 doubles.

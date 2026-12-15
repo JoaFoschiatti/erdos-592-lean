@@ -1,0 +1,56 @@
+name = "particion592"
+version = "0.1.0"
+defaultTargets = ["Capacidad", "Ordinales", "Triangulos", "Alturas", "Rango", "Negativo", "Normalizacion", "Programa", "ReduccionPositiva", "TresTerminos", "Clasificacion", "Clausulas", "Transferir"]
+
+[[lean_lib]]
+name = "Capacidad"
+roots = ["Capacidad", "Proyecciones", "Conservacion", "Reservas", "Partidas", "Tuplas", "Etiquetas", "Grados", "Indices", "Direcciones", "Bandas"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "Ordinales"
+
+[[lean_lib]]
+name = "Triangulos"
+roots = ["Cronologia", "Interpretacion", "Pares", "Exclusion1", "Exclusion2", "Exclusion3", "Exclusion4", "Triangulos"]
+
+[[lean_lib]]
+name = "Alturas"
+
+[[lean_lib]]
+name = "Rango"
+roots = ["Rango", "Propagacion", "Iteracion", "Elecciones", "Codigos", "Sistemas", "Tres", "Copias", "Cofinales", "Umbral"]
+
+[[lean_lib]]
+name = "Negativo"
+roots = ["Guion", "Separaciones", "Trayecto", "Metas", "Grupos", "Realizacion", "Encaje", "Muestras", "Patrones", "Tramos", "Ventanas", "Reloj", "ParCompleto", "Negativo", "Cuatro", "Grafos", "Anclaje", "Necesidad"]
+
+[[lean_lib]]
+name = "Normalizacion"
+
+[[lean_lib]]
+name = "Programa"
+roots = ["Familias", "Tareas", "Programa"]
+
+[[lean_lib]]
+name = "ReduccionPositiva"
+roots = ["Modelos", "Listas", "Numeracion", "Espacios", "ReduccionPositiva", "RamseyCuatro"]
+
+[[lean_lib]]
+name = "TresTerminos"
+
+[[lean_lib]]
+name = "Clausulas"
+roots = ["Reflejo", "LecturaFisica", "Fase", "Turnos", "Calendario", "TresLecturas", "Clausulas", "Mezcla", "Prefijos", "Rondas", "Coste", "BloquesEvento", "Guia", "TiposFinitos"]
+
+[[lean_lib]]
+name = "Clasificacion"
+roots = ["Pequenos", "Clasificacion", "OrdenTotal"]
+
+[[lean_lib]]
+name = "Transferir"
+roots = ["Dialogos", "Acoplar", "Avance", "Mesa", "Progreso", "TresPartidas", "Senales", "Intercambio", "Consultas", "Procesos", "Concierto", "Hileras", "Huecos", "Ordinarias", "ListasActivas", "Repetir", "Frentes", "Entornos", "Respuesta", "Equivalencia", "Proyectar", "Riqueza", "Reservar", "Crecimiento", "Aportes", "Filas", "Apertura", "Recursos", "UmbralesLista", "AporteLista", "Superficie", "Formas", "Valores", "Enlazar", "Decoraciones", "ProyectarFila", "Subpedidos", "Primeros", "Releer", "Selecciones", "Silencio", "Pautas", "Sintaxis", "PautaLista", "Compilacion", "Trayectorias", "Recuento", "Ensamblar", "Transferir", "Marcadores", "Dividir", "Segmentos", "Componer", "Uniformes", "Piezas", "Agrupar", "Armar", "Sellos", "Diaristas", "Pistas", "RegistroFinito", "ReducirAlturas", "Interiores", "Sectores", "Exterior", "Cobertura", "ReduccionFinal", "Motores", "Tabular", "Instrucciones", "PasoLectura", "LectorNumerico", "Recetas", "Inversos", "Columnas", "Alcance", "Restar", "Textos", "Restringir", "Unitarias", "Comprobar", "Comprobado", "Tinta", "Centro", "Aplanar", "Foco", "UnaRama", "Operadores", "Escalon", "ReunirOrdenes", "ElegirBloque", "DosVotos", "Torres", "EscalaDisjunta", "Sumando", "DosAlturas", "Papeles", "Montaje", "Senalizar", "Vueltas", "TiemposDos", "CalendariosDos", "ElegirHoja", "CortesDos", "DosSumandos", "Universos", "CambiarUniverso"]

@@ -1,0 +1,38 @@
+'Particion592.Modelos.Pequenos.cero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Modelos.Pequenos.uno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Modelos.Pequenos.dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Particion592.Modelos.HastaDos : Prop :=
+(∀ (ξ : Particion592.Modelos.Ord), (ω ^ ω ^ ξ).card ≤ ℵ₀ → Particion592.Modelos.Particion (ω ^ ω ^ ω ^ ξ)) ∧
+  ∀ (ξ η : Particion592.Modelos.Ord),
+    η ≤ ξ → (ω ^ (ω ^ ξ + ω ^ η)).card ≤ ℵ₀ → Particion592.Modelos.Particion (ω ^ ω ^ (ω ^ ξ + ω ^ η))
+def Particion592.Modelos.Transferencia : Prop :=
+∀ (ξ η ζ : Particion592.Modelos.Ord),
+  η ≤ ξ →
+    ζ ≤ η →
+      (ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)).card ≤ ℵ₀ →
+        Particion592.Modelos.permitido ξ →
+          Particion592.Modelos.permitido η → Particion592.Modelos.permitido ζ → Particion592.Modelos.paso_local ξ η ζ
+Particion592.Modelos.clasificacion (clasico : Particion592.Modelos.HastaDos)
+  (locales : Particion592.Modelos.Transferencia) (β : Particion592.Modelos.Ord) (num : card β ≤ ℵ₀) :
+  Particion592.Modelos.Particion (ω ^ β) ↔ Particion592.Rangos.Candidato β
+'Particion592.Modelos.clasificacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.necesario_orden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Modelos.todos_los_ordenes' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_necesidad {ξ η ζ : Ordinal.{0}} (le : η ≤ ξ) (lt : ζ ≤ η) (num : (ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)).card ≤ ℵ₀)
+  (h : OrdinalCardinalRamsey (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) 3) :
+  (ξ = 0 ∨ ω ^ ξ = ξ) ∧ (η = 0 ∨ ω ^ η = η) ∧ (ζ = 0 ∨ ω ^ ζ = ζ)
+'erdos592_necesidad' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_tres_condicional {ξ η ζ : Ordinal.{0}} (le : η ≤ ξ) (lt : ζ ≤ η)
+  (num : (ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)).card ≤ ℵ₀) (hlocal : paso_local ξ η ζ) :
+  OrdinalCardinalRamsey (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) 3 ↔
+    (ξ = 0 ∨ ω ^ ξ = ξ) ∧ (η = 0 ∨ ω ^ η = η) ∧ (ζ = 0 ∨ ω ^ ζ = ζ)
+'erdos592_tres_condicional' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_clasificacion_condicional (clasico : HastaDos) (juegos : Transferencia) (β : Ordinal.{0}) (num : β.card ≤ ℵ₀) :
+  OrdinalCardinalRamsey (ω ^ β) (ω ^ β) 3 ↔ Particion592.Rangos.Candidato β
+'erdos592_clasificacion_condicional' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_ordinal_necesario (α : Ordinal.{0}) (num : α.card ≤ ℵ₀) (h : OrdinalCardinalRamsey α α 3) :
+  Particion592.Rangos.OrdenCandidato α
+'erdos592_ordinal_necesario' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_ordinal_condicional (clasico : HastaDos) (juegos : Transferencia) (α : Ordinal.{0}) (num : α.card ≤ ℵ₀) :
+  OrdinalCardinalRamsey α α 3 ↔ Particion592.Rangos.OrdenCandidato α
+'erdos592_ordinal_condicional' depends on axioms: [propext, Classical.choice, Quot.sound]

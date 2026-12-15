@@ -1,0 +1,15 @@
+import Lean
+import Mathlib.Combinatorics.SimpleGraph.Clique
+import Mathlib.Data.Fintype.Option
+import Mathlib.Data.Fintype.Pi
+import Mathlib.Data.Fintype.Powerset
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Data.Fintype.Sigma
+import Mathlib.Data.Fintype.Sum
+import Mathlib.Data.List.Sort
+import Mathlib.Data.Nat.Pairing
+import Mathlib.Order.Filter.Ultrafilter.Basic
+import Mathlib.SetTheory.Cardinal.Ordinal
+import Mathlib.SetTheory.Ordinal.Exponential
+import Mathlib.SetTheory.Ordinal.Principal
+import Std

@@ -1,0 +1,97 @@
+Comprobando Reflejo
+'Particion592.Reflejo.simetria' depends on axioms: [propext, Quot.sound]
+Comprobando LecturaFisica
+'Particion592.Reflejo.LeePar.vista' depends on axioms: [propext, Quot.sound]
+Comprobando Fase
+'Particion592.Reflejo.Activas.lee' depends on axioms: [propext, Quot.sound]
+'Particion592.Reflejo.Fase.entrega' depends on axioms: [propext, Quot.sound]
+Comprobando Turnos
+'Particion592.Reflejo.Hasta.alternan' does not depend on any axioms
+Comprobando Calendario
+'Particion592.Reflejo.Fases.realizar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando TresLecturas
+Particion592.Reflejo.por_perfil {P : Particion592.Reflejo.Perfil} {D : Nat} {w : List Nat} (impar : w.length % 2 = 1)
+  (bien : P.valido) (lim : P.numero ≤ D + 3)
+  (h : Particion592.Reflejo.tres P w ∨ Particion592.Reflejo.tres P w.reverse) : Particion592.Reflejo.realizable w D
+'Particion592.Reflejo.por_perfil' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Clausulas
+Particion592.Certificados.certificar {Z : Type} {palabra : Z → List Nat} {pred : Z → Nat → Prop} {D : Nat}
+  {T : Particion592.Certificados.Tabla}
+  (p : Particion592.Certificados.Traza (Particion592.Certificados.Permitida palabra pred D) T) (vacia : [] ∈ T) (z : Z)
+  (impar : (palabra z).length % 2 = 1) : Particion592.Reflejo.realizable (palabra z) D
+'Particion592.Certificados.cubrir' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Mezcla
+'Particion592.Reflejo.elegir_clase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Particion592.Certificados.clases_compatibles {D : Nat} {W : Type} (w : W → Particion592.Reflejo.Pal)
+  (impar : ∀ (i : W), List.length (w i) % 2 = 1) (h : ∀ (i : W), Particion592.Certificados.Cubierta D (w i)) :
+  ∃ f,
+    (∀ (i : W), f i ∈ Particion592.Reflejo.catalogo D) ∧
+      ∀ (i j k : W), f i = f j → f i = f k → Particion592.Reflejo.compatible (w i) (w j) (w k) D
+'Particion592.Certificados.clases_compatibles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Prefijos
+'Particion592.Prefijos.prefijo' depends on axioms: [propext, Quot.sound]
+'Particion592.Prefijos.Ejecucion.triangulo' depends on axioms: [propext, Quot.sound]
+Comprobando Rondas
+'Particion592.Prefijos.de_lecturas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Prefijos.de_mezcla' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Coste
+'Particion592.Prefijos.coste_exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Prefijos.ejecucion_de_tres' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando BloquesEvento
+'Particion592.Prefijos.por_bloques' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Guia
+'Particion592.Prefijos.mezclar_historias' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Dialogos
+'Particion592.Interaccion.Favorable.prolongar' depends on axioms: [propext]
+'Particion592.Interaccion.fundada' does not depend on any axioms
+Comprobando Acoplar
+'Particion592.Interaccion.buena' does not depend on any axioms
+Comprobando Avance
+'Particion592.Interaccion.Enlaza.mueve' depends on axioms: [propext, Quot.sound]
+'Particion592.Interaccion.Enlaza.prefijo' depends on axioms: [propext, Quot.sound]
+Comprobando Mesa
+'Particion592.Interaccion.Mesa.Valida.local' depends on axioms: [propext, Quot.sound]
+Comprobando Progreso
+'Particion592.Interaccion.Mesa.Valida.progreso' depends on axioms: [propext, Quot.sound]
+Comprobando TresPartidas
+Particion592.Interaccion.tres_partidas {V : Type} {g : Particion592.Interaccion.Reglas V} {G : V → V → Prop}
+  (p : Particion592.Reflejo.Actor → Particion592.Interaccion.Dialogo V × Particion592.Interaccion.Dialogo V)
+  (a :
+    ∀ (i : Particion592.Reflejo.Actor),
+      Particion592.Interaccion.Acopla i (Particion592.Interaccion.izq i) (Particion592.Interaccion.der i) (p i).fst
+        (p i).snd)
+  (sim : Particion592.Interaccion.Simetria g) (mezcla : Particion592.Interaccion.Mezcla g)
+  (ok : Particion592.Interaccion.Correctas g G)
+  (b :
+    Particion592.Interaccion.Favorable (g 0 1) (Particion592.Interaccion.Vista.abierta [] (p 0).fst)
+      (Particion592.Interaccion.Vista.abierta [] (p 1).fst))
+  (c :
+    Particion592.Interaccion.Favorable (g 0 2) (Particion592.Interaccion.Vista.abierta [] (p 0).snd)
+      (Particion592.Interaccion.Vista.abierta [] (p 2).fst))
+  (d :
+    Particion592.Interaccion.Favorable (g 1 2) (Particion592.Interaccion.Vista.abierta [] (p 1).snd)
+      (Particion592.Interaccion.Vista.abierta [] (p 2).snd)) :
+  ∃ x y z, G x y ∧ G x z ∧ G y z
+'Particion592.Interaccion.tres_partidas' depends on axioms: [propext, Quot.sound]
+Comprobando Senales
+'Particion592.Interaccion.intercalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Intercambio
+Particion592.Interaccion.por_guia {V : Type} {G : V → V → Prop} (f : ∀ {x y : V}, G x y → G y x)
+  (r : List Particion592.Prefijos.Clave)
+  (p : Particion592.Reflejo.Actor → Particion592.Interaccion.Dialogo V × Particion592.Interaccion.Dialogo V)
+  (a :
+    ∀ (i : Particion592.Reflejo.Actor),
+      Particion592.Interaccion.Acopla i (Particion592.Interaccion.izq i) (Particion592.Interaccion.der i) (p i).fst
+        (p i).snd)
+  (b :
+    Particion592.Interaccion.Favorable (Particion592.Interaccion.regla G r 0 1)
+      (Particion592.Interaccion.Vista.abierta [] (p 0).fst) (Particion592.Interaccion.Vista.abierta [] (p 1).fst))
+  (c :
+    Particion592.Interaccion.Favorable (Particion592.Interaccion.regla G r 0 2)
+      (Particion592.Interaccion.Vista.abierta [] (p 0).snd) (Particion592.Interaccion.Vista.abierta [] (p 2).fst))
+  (d :
+    Particion592.Interaccion.Favorable (Particion592.Interaccion.regla G r 1 2)
+      (Particion592.Interaccion.Vista.abierta [] (p 1).snd) (Particion592.Interaccion.Vista.abierta [] (p 2).snd)) :
+  ∃ x y z, G x y ∧ G x z ∧ G y z
+'Particion592.Interaccion.por_guia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Interaccion.falta_papel' depends on axioms: [propext, Classical.choice, Quot.sound]

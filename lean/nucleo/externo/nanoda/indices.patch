@@ -1,0 +1,24 @@
+--- a/Export.lean
++++ b/Export.lean
+@@ -48,6 +48,21 @@
+ def Lean.KVMap.toJson (kvs: Lean.KVMap) : Json :=
+   .mkObj <| kvs.entries.map (fun (k, v) => (k.toString, reprStr v))
+ 
++-- The resolution banks contain many different numerals divisible by
++-- 2^64. Give the exporter's expression tables a more discriminating
++-- bucket hash. Comparisons still use the original BEq on Lean.Expr.
++private def indexHash : Nat → Expr → UInt64
++  | 0, e => e.hash
++  | d+1, e =>
++    match e with
++    | .lit (.natVal i) =>
++      if i < 2^64 then e.hash else mixHash e.hash (i % 18446744073709551557).toUInt64
++    | .app f a => mixHash (indexHash d f) (indexHash d a)
++    | _ => e.hash
++
++local instance (priority := high) : Hashable Expr := ⟨indexHash 6⟩
++
++
+ structure Context where
+   env : Environment
+ 

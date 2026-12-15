@@ -1,0 +1,162 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Comprobando Cronologia
+Comprobando Interpretacion
+Comprobando Pares
+'Particion592.Cronologia.sin_triangulo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Exclusion1
+'Particion592.Cronologia.Caso1.imposible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Exclusion2
+'Particion592.Cronologia.Caso2.imposible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Exclusion3
+'Particion592.Cronologia.Caso3.imposible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Exclusion4
+'Particion592.Cronologia.Caso4.imposible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Cronologia.sinRegistroCuarto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Triangulos
+'Particion592.Cronologia.sinRegistroPrimero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Cronologia.sinRegistroSegundo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Cronologia.sinRegistroTercero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Cronologia.noTrianguloPrimero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Cronologia.noTrianguloSegundo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Cronologia.noTrianguloTercero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Cronologia.noTrianguloCuarto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Ordinales
+'Particion592.margen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.intervalo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.gasto_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.paso_binario' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.cota_fibra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.margen_bloques' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.cabeceras_epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Rango
+'Particion592.Rangos.Alta.dos_colores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.Alta.suma_numerable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.Alta.producto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.Copia.alta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.Alta.cota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.cota_producto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Propagacion
+'Particion592.Rangos.bifurcar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.muchos_bloques' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.se_realizan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.margen_iterado' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Iteracion
+'Particion592.Rangos.Perdida.realiza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.transferencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.un_grupo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.bifurcaciones' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Elecciones
+'Particion592.Rangos.hay_cortes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.perdida_cortes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Codigos
+'Particion592.Rangos.analisis_unico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.hijos_crecen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.bosque_codigos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.tope_codigos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Sistemas
+'Particion592.Rangos.sistema_inicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.sistema_superior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.reunir_en_banda' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Tres
+'Particion592.Rangos.Saltos.tres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.primer_sistema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.segundo_sistema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.tercer_sistema' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Copias
+'Particion592.Rangos.copia_fisica' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Cofinales
+'Particion592.Rangos.representacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Umbral
+'Particion592.Rangos.Completa.recortar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Guion
+'Particion592.Rangos.Guion.seguir' depends on axioms: [propext, Quot.sound]
+'Particion592.Rangos.Guion.prefijo_no_vacio' depends on axioms: [propext, Quot.sound]
+'Particion592.Rangos.Perdida.cabecera_fija' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Separaciones
+'Particion592.Rangos.Medidas.pegar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Trayecto
+'Particion592.Rangos.valores_correctos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Metas
+Comprobando Grupos
+'Particion592.Rangos.eleccion_grupos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Realizacion
+'Particion592.Rangos.tomar_bloques' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.tomar_arbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Encaje
+'Particion592.Rangos.primer_encaje' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.segundo_encaje' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.tercer_encaje' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Muestras
+Comprobando Patrones
+'Particion592.Rangos.suficiente_x1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.suficiente_y1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.suficiente_x2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.suficiente_y2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.suficiente_x3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.suficiente_y3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Tramos
+'Particion592.Rangos.preparar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.entrelazado' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Ventanas
+'Particion592.Rangos.informar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Reloj
+'Particion592.Rangos.Trenza.disjuntos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando ParCompleto
+'Particion592.Rangos.juntar_filas' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Negativo
+def Particion592.Rangos.Falla.{w} : Particion592.Rangos.O → Prop :=
+fun α =>
+  ∃ C,
+    (∀ (i j k : Particion592.Rangos.O), i < j → j < k → k < α → C i j → C i k → C j k → False) ∧
+      ∀ U ⊆ Iio α, Particion592.Rangos.Copia (fun x1 x2 => x1 < x2) U α → ∃ i ∈ U, ∃ j ∈ U, i < j ∧ C i j
+def Particion592.Rangos.Copia.{w, u} : {X : Type u} → (X → X → Prop) → Set X → Ordinal.{w} → Prop :=
+fun {X} r S a => ∃ f, (∀ i < a, f i ∈ S) ∧ ∀ (i j : Ordinal.{w}), i < j → j < a → r (f i) (f j)
+def Particion592.Rangos.Numerable.{w} : Particion592.Rangos.O → Prop :=
+fun γ => ∃ e, ∀ i < γ, ∃ n, e n = i
+Particion592.Rangos.negativo_tres.{w} (ξ η ζ : Ordinal.{w}) (le : η ≤ ξ) (lt : ζ ≤ η)
+  (num : Particion592.Rangos.Numerable (ω ^ ξ + ω ^ η + ω ^ ζ))
+  (h : Particion592.Rangos.Ordinario ξ ∨ Particion592.Rangos.Ordinario η ∨ Particion592.Rangos.Ordinario ζ) :
+  Particion592.Rangos.Falla (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ))
+'Particion592.Rangos.negativo_tres' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Cuatro
+Particion592.Rangos.negativo_cuatro.{w} (τ ξ η ζ υ : Ordinal.{w}) (p : η ≤ ξ) (q : ζ ≤ η) (r : υ ≤ ζ)
+  (num : Particion592.Rangos.Numerable (τ + ω ^ ξ + ω ^ η + ω ^ ζ + ω ^ υ)) :
+  Particion592.Rangos.Falla (ω ^ ω ^ (τ + ω ^ ξ + ω ^ η + ω ^ ζ + ω ^ υ))
+'Particion592.Rangos.negativo_cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Grafos
+def Particion592.Rangos.GrafosNegativos.{u_1} : Particion592.Rangos.O → Prop :=
+fun α =>
+  ∃ rojo azul,
+    IsCompl rojo azul ∧
+      (∀ (S : Set (ToType α)), rojo.IsClique S → typeLT ↑S ≠ α) ∧ ∀ (T : Set (ToType α)), azul.IsClique T → #↑T ≠ 3
+'Particion592.Rangos.negativo_grafos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.ejemplo_omega_mas_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Rangos.Falla.negacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Anclaje
+Particion592.Rangos.Anclaje.negativo.{w} {d : Particion592.Rangos.O} (num : card d ≤ ℵ₀) (p : d ≠ 0) (dos : d ≠ 2)
+  (np : ∀ (ξ : Particion592.Rangos.O), d ≠ ω ^ ξ) : Particion592.Rangos.Falla (ω ^ d)
+'Particion592.Rangos.Anclaje.negativo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando Necesidad
+def Particion592.Rangos.Admisible.{w} : Particion592.Rangos.O → Prop :=
+fun γ =>
+  γ = 0 ∨
+    (∃ ξ, γ = ω ^ ξ) ∨
+      (∃ ξ, ∃ η ≤ ξ, γ = ω ^ ξ + ω ^ η) ∨
+        ∃ ξ η ζ,
+          η ≤ ξ ∧ ζ ≤ η ∧ γ = ω ^ ξ + ω ^ η + ω ^ ζ ∧ (ξ = 0 ∨ ω ^ ξ = ξ) ∧ (η = 0 ∨ ω ^ η = η) ∧ (ζ = 0 ∨ ω ^ ζ = ζ)
+def Particion592.Rangos.Candidato.{w} : Particion592.Rangos.O → Prop :=
+fun β => β = 0 ∨ β = 2 ∨ ∃ γ, β = ω ^ γ ∧ Particion592.Rangos.Admisible γ
+Particion592.Rangos.negativo_global.{w} {β : Ordinal.{w}} (num : β.card ≤ ℵ₀) (no : ¬Particion592.Rangos.Candidato β) :
+  Particion592.Rangos.Falla (ω ^ β)
+'Particion592.Rangos.negativo_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_negativo.{w} (ξ η ζ : Ordinal.{w}) (h1 : η ≤ ξ) (h2 : ζ ≤ η) (num : (ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)).card ≤ ℵ₀)
+  (e : Ordinario ξ ∨ Ordinario η ∨ Ordinario ζ) :
+  ¬OrdinalCardinalRamsey (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) 3
+'erdos592_negativo' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_cuatro.{w} (τ ξ η ζ υ : Ordinal.{w}) (p : η ≤ ξ) (q : ζ ≤ η) (r : υ ≤ ζ)
+  (num : (ω ^ (τ + ω ^ ξ + ω ^ η + ω ^ ζ + ω ^ υ)).card ≤ ℵ₀) :
+  ¬OrdinalCardinalRamsey (ω ^ ω ^ (τ + ω ^ ξ + ω ^ η + ω ^ ζ + ω ^ υ)) (ω ^ ω ^ (τ + ω ^ ξ + ω ^ η + ω ^ ζ + ω ^ υ)) 3
+'erdos592_cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_necesidad_global.{w} (β : Ordinal.{w}) (num : β.card ≤ ℵ₀) (h : OrdinalCardinalRamsey (ω ^ β) (ω ^ β) 3) :
+  Candidato β
+'erdos592_necesidad_global' depends on axioms: [propext, Classical.choice, Quot.sound]

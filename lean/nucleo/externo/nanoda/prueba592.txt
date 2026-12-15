@@ -1,0 +1,166 @@
+def OrdinalCardinalRamsey.{u} (α β : Ordinal) (c : Cardinal) : Prop :=
+  forall (red blue : SimpleGraph (Ordinal.ToType α)),
+  IsCompl red blue → Or
+    (Exists
+      (fun (s : Set (Ordinal.ToType α)) =>
+      And (SimpleGraph.IsClique red s)
+        (Eq
+          (Ordinal.type
+            (fun (x1._@.FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph.2647578347._hygCtx._hyg.42
+                x2._@.FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph.2647578347._hygCtx._hyg.42 :
+                Set.Elem s) =>
+            LT.lt x1._@.FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph.2647578347._hygCtx._hyg.42
+              x2._@.FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph.2647578347._hygCtx._hyg.42)) β)))
+    (Exists (fun (s : Set (Ordinal.ToType α)) => And (SimpleGraph.IsClique blue s) (Eq (Cardinal.mk (Set.Elem s)) c)))
+
+def Erdos592.erdos_592.answer.{u} (β : Ordinal) : Prop :=
+  Or (Eq β (OfNat.ofNat 0))
+    (Or (Eq β (OfNat.ofNat 2))
+      (Exists
+        (fun (γ : Ordinal) =>
+        And (Eq β (HPow.hPow Ordinal.omega0 γ))
+          (Or (Eq γ (OfNat.ofNat 0))
+            (Or (Exists (fun (ξ : Ordinal) => Eq γ (HPow.hPow Ordinal.omega0 ξ)))
+              (Or
+                (Exists
+                  (fun (ξ : Ordinal) =>
+                  Exists
+                    (fun (η : Ordinal) =>
+                    And (LE.le η ξ) (Eq γ (HAdd.hAdd (HPow.hPow Ordinal.omega0 ξ) (HPow.hPow Ordinal.omega0 η))))))
+                (Exists
+                  (fun (ξ : Ordinal) =>
+                  Exists
+                    (fun (η : Ordinal) =>
+                    Exists
+                      (fun (ζ : Ordinal) =>
+                      And (LE.le η ξ)
+                        (And (LE.le ζ η)
+                          (And
+                            (Eq γ
+                              (HAdd.hAdd (HAdd.hAdd (HPow.hPow Ordinal.omega0 ξ) (HPow.hPow Ordinal.omega0 η))
+                                (HPow.hPow Ordinal.omega0 ζ)))
+                            (And (Or (Eq ξ (OfNat.ofNat 0)) (Eq (HPow.hPow Ordinal.omega0 ξ) ξ))
+                              (And (Or (Eq η (OfNat.ofNat 0)) (Eq (HPow.hPow Ordinal.omega0 η) η))
+                                (Or (Eq ζ (OfNat.ofNat 0)) (Eq (HPow.hPow Ordinal.omega0 ζ) ζ))))))))))))))))
+
+def Erdos592.por_colores.{u} (β : Ordinal) : Prop :=
+  forall (c : Ordinal.ToType β → Ordinal.ToType β → Bool),
+  Or
+    (Exists
+      (fun (f : Ordinal.ToType β → Ordinal.ToType β) =>
+      And (StrictMono f) (forall (i j : Ordinal.ToType β), LT.lt i j → Eq (c (f i) (f j)) Bool.false)))
+    (Exists
+      (fun (i : Ordinal.ToType β) =>
+      Exists
+        (fun (j : Ordinal.ToType β) =>
+        Exists
+          (fun (k : Ordinal.ToType β) =>
+          And (LT.lt i j)
+            (And (LT.lt j k) (And (Eq (c i j) Bool.true) (And (Eq (c i k) Bool.true) (Eq (c j k) Bool.true))))))))
+
+def Erdos592.por_terminos.{u} (β : Ordinal) : Prop :=
+  Or (Eq β (OfNat.ofNat 0))
+    (Or (Eq β (OfNat.ofNat 1))
+      (Or (Eq β (OfNat.ofNat 2))
+        (Exists
+          (fun (γ : Ordinal) =>
+          And (Eq β (HPow.hPow Ordinal.omega0 γ))
+            (Or (Erdos592.potencia γ)
+              (Or
+                (Exists
+                  (fun (a : Ordinal) =>
+                  Exists
+                    (fun (b : Ordinal) =>
+                    And (LE.le b a) (And (Eq γ (HAdd.hAdd a b)) (And (Erdos592.potencia a) (Erdos592.potencia b))))))
+                (Exists
+                  (fun (a : Ordinal) =>
+                  Exists
+                    (fun (b : Ordinal) =>
+                    Exists
+                      (fun (c : Ordinal) =>
+                      And (LE.le b a)
+                        (And (LE.le c b)
+                          (And (Eq γ (HAdd.hAdd (HAdd.hAdd a b) c))
+                            (And (Erdos592.unidad_o_epsilon a)
+                              (And (Erdos592.unidad_o_epsilon b) (Erdos592.unidad_o_epsilon c)))))))))))))))
+
+theorem Erdos592.erdos_592.{u} (β : Ordinal) (a._@._internal._hyg.0 : LE.le (Ordinal.card β) Cardinal.aleph0) :
+  Iff (OrdinalCardinalRamsey (HPow.hPow Ordinal.omega0 β) (HPow.hPow Ordinal.omega0 β) (OfNat.ofNat 3))
+    (Erdos592.erdos_592.answer β) :=
+  _
+
+theorem Erdos592.clasificacion.{u} (β : Ordinal) (h : LE.le (Ordinal.card β) Cardinal.aleph0) :
+  Iff (Erdos592.por_colores (HPow.hPow Ordinal.omega0 β)) (Erdos592.por_terminos β) :=
+  _
+
+theorem Erdos592.todos_los_ordinales.{u} (α : Ordinal) (num : LE.le (Ordinal.card α) Cardinal.aleph0) :
+  Iff (OrdinalCardinalRamsey α α (OfNat.ofNat 3))
+    (Or (Eq α (OfNat.ofNat 0))
+      (Exists (fun (β : Ordinal) => And (Eq α (HPow.hPow Ordinal.omega0 β)) (Erdos592.erdos_592.answer β)))) :=
+  _
+
+theorem Erdos592.enunciado_con_colores.{u} (β : Ordinal) (h : LE.le (Ordinal.card β) Cardinal.aleph0) :
+  Iff (Erdos592.por_colores (HPow.hPow Ordinal.omega0 β)) (Erdos592.erdos_592.answer β) :=
+  _
+
+theorem erdos592_cobertura : Particion592.Modelos.Perfiles (OfNat.ofNat 15) := _
+
+theorem erdos592_cubo :
+  OrdinalCardinalRamsey (HPow.hPow Ordinal.omega0 (HPow.hPow Ordinal.omega0 (OfNat.ofNat 3)))
+    (HPow.hPow Ordinal.omega0 (HPow.hPow Ordinal.omega0 (OfNat.ofNat 3))) (OfNat.ofNat 3) :=
+  _
+
+theorem erdos592_tres_terminos :
+  forall {ξ η ζ : Ordinal},
+  LE.le η ξ → LE.le ζ η → LE.le
+      (Ordinal.card
+        (HPow.hPow Ordinal.omega0
+          (HAdd.hAdd (HAdd.hAdd (HPow.hPow Ordinal.omega0 ξ) (HPow.hPow Ordinal.omega0 η))
+            (HPow.hPow Ordinal.omega0 ζ)))) Cardinal.aleph0 →
+  Iff
+    (OrdinalCardinalRamsey
+      (HPow.hPow Ordinal.omega0
+        (HPow.hPow Ordinal.omega0
+          (HAdd.hAdd (HAdd.hAdd (HPow.hPow Ordinal.omega0 ξ) (HPow.hPow Ordinal.omega0 η))
+            (HPow.hPow Ordinal.omega0 ζ))))
+      (HPow.hPow Ordinal.omega0
+        (HPow.hPow Ordinal.omega0
+          (HAdd.hAdd (HAdd.hAdd (HPow.hPow Ordinal.omega0 ξ) (HPow.hPow Ordinal.omega0 η))
+            (HPow.hPow Ordinal.omega0 ζ)))) (OfNat.ofNat 3))
+    (And (Or (Eq ξ (OfNat.ofNat 0)) (Eq (HPow.hPow Ordinal.omega0 ξ) ξ))
+      (And (Or (Eq η (OfNat.ofNat 0)) (Eq (HPow.hPow Ordinal.omega0 η) η))
+        (Or (Eq ζ (OfNat.ofNat 0)) (Eq (HPow.hPow Ordinal.omega0 ζ) ζ)))) :=
+  _
+
+theorem Erdos592.tres_unidades :
+  Erdos592.por_colores (HPow.hPow Ordinal.omega0 (HPow.hPow Ordinal.omega0 (OfNat.ofNat 3))) :=
+  _
+
+theorem Erdos592.omega_mas_dos :
+  Not
+    (Erdos592.por_colores
+      (HPow.hPow Ordinal.omega0 (HPow.hPow Ordinal.omega0 (HAdd.hAdd Ordinal.omega0 (OfNat.ofNat 2))))) :=
+  _
+
+theorem Erdos592.epsilon_mas_dos.{u} :
+  forall {e : Ordinal},
+  Eq (HPow.hPow Ordinal.omega0 e) e → LE.le (Ordinal.card e) Cardinal.aleph0 → Erdos592.por_colores
+    (HPow.hPow Ordinal.omega0 (HPow.hPow Ordinal.omega0 (HAdd.hAdd e (OfNat.ofNat 2)))) :=
+  _
+
+theorem Particion592.Nucleo.Superior.cubre_todas : Particion592.Verificador.Exhaustivo (OfNat.ofNat 15) := _
+
+theorem Particion592.Nucleo.optimo (D : Nat) :
+  Iff
+    (forall (w : List Nat),
+    Particion592.Nucleo.ternaria w → Eq (HMod.hMod (List.length w) (OfNat.ofNat 2)) (OfNat.ofNat 1) →
+    Particion592.Reflejo.realizable w D) (LE.le (OfNat.ofNat 15) D) :=
+  _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 281674 declarations with no errors

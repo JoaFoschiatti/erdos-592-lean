@@ -1,0 +1,26 @@
+Particion592.Rangos.Anclaje.negativo.{w} {d : Particion592.Rangos.O} (num : card d ≤ ℵ₀) (p : d ≠ 0) (dos : d ≠ 2)
+  (np : ∀ (ξ : Particion592.Rangos.O), d ≠ ω ^ ξ) : Particion592.Rangos.Falla (ω ^ d)
+'Particion592.Rangos.Anclaje.negativo' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Particion592.Rangos.Admisible.{w} : Particion592.Rangos.O → Prop :=
+fun γ =>
+  γ = 0 ∨
+    (∃ ξ, γ = ω ^ ξ) ∨
+      (∃ ξ, ∃ η ≤ ξ, γ = ω ^ ξ + ω ^ η) ∨
+        ∃ ξ η ζ,
+          η ≤ ξ ∧ ζ ≤ η ∧ γ = ω ^ ξ + ω ^ η + ω ^ ζ ∧ (ξ = 0 ∨ ω ^ ξ = ξ) ∧ (η = 0 ∨ ω ^ η = η) ∧ (ζ = 0 ∨ ω ^ ζ = ζ)
+def Particion592.Rangos.Candidato.{w} : Particion592.Rangos.O → Prop :=
+fun β => β = 0 ∨ β = 2 ∨ ∃ γ, β = ω ^ γ ∧ Particion592.Rangos.Admisible γ
+Particion592.Rangos.negativo_global.{w} {β : Ordinal.{w}} (num : β.card ≤ ℵ₀) (no : ¬Particion592.Rangos.Candidato β) :
+  Particion592.Rangos.Falla (ω ^ β)
+'Particion592.Rangos.negativo_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_negativo.{w} (ξ η ζ : Ordinal.{w}) (h1 : η ≤ ξ) (h2 : ζ ≤ η) (num : (ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)).card ≤ ℵ₀)
+  (e : Ordinario ξ ∨ Ordinario η ∨ Ordinario ζ) :
+  ¬OrdinalCardinalRamsey (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) 3
+'erdos592_negativo' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_cuatro.{w} (τ ξ η ζ υ : Ordinal.{w}) (p : η ≤ ξ) (q : ζ ≤ η) (r : υ ≤ ζ)
+  (num : (ω ^ (τ + ω ^ ξ + ω ^ η + ω ^ ζ + ω ^ υ)).card ≤ ℵ₀) :
+  ¬OrdinalCardinalRamsey (ω ^ ω ^ (τ + ω ^ ξ + ω ^ η + ω ^ ζ + ω ^ υ)) (ω ^ ω ^ (τ + ω ^ ξ + ω ^ η + ω ^ ζ + ω ^ υ)) 3
+'erdos592_cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_necesidad_global.{w} (β : Ordinal.{w}) (num : β.card ≤ ℵ₀) (h : OrdinalCardinalRamsey (ω ^ β) (ω ^ β) 3) :
+  Candidato β
+'erdos592_necesidad_global' depends on axioms: [propext, Classical.choice, Quot.sound]

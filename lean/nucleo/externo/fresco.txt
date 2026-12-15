@@ -1,0 +1,18 @@
+replaying Auditoria592 with --fresh
+adding defnDecl Erdos592.por_colores
+adding defnDecl Erdos592.erdos_592.answer
+adding defnDecl OrdinalCardinalRamsey
+adding thmDecl Particion592.Nucleo.Superior.cubre_todas
+adding thmDecl erdos592_cobertura
+adding thmDecl Erdos592.erdos_592
+adding thmDecl Erdos592.enunciado_con_colores
+adding defnDecl Erdos592.por_terminos
+adding thmDecl Erdos592.clasificacion
+adding thmDecl Erdos592.epsilon_mas_dos
+adding thmDecl erdos592_tres_terminos
+adding thmDecl Erdos592.omega_mas_dos
+adding thmDecl Particion592.Nucleo.optimo
+adding thmDecl Erdos592.todos_los_ordinales
+adding thmDecl erdos592_cubo
+adding thmDecl Erdos592.tres_unidades
+checked 557103 declarations

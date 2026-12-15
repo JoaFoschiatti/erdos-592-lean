@@ -1,0 +1,41 @@
+theorem Particion592.Universos.de_potencia.{u} :
+  forall {β : Ordinal} {D : Nat},
+  Particion592.Modelos.Perfiles D → LE.le (OfNat.ofNat 3) D → LE.le (Ordinal.card β) Cardinal.aleph0 → Iff
+    (Particion592.Universos.Flecha (HPow.hPow Ordinal.omega0 β)) (Particion592.Rangos.Candidato β) :=
+  _
+
+theorem Particion592.Universos.de_ordinal.{u} :
+  forall {α : Ordinal} {D : Nat},
+  Particion592.Modelos.Perfiles D → LE.le (OfNat.ofNat 3) D → LE.le (Ordinal.card α) Cardinal.aleph0 → Iff
+    (Particion592.Universos.Flecha α) (Particion592.Rangos.OrdenCandidato α) :=
+  _
+
+theorem Particion592.Universos.desde_datos.{u} :
+  forall {d p f : String},
+  Eq (Particion592.Verificador.comprobar (OfNat.ofNat 15) d p f) Bool.true → (forall (β : Ordinal),
+  LE.le (Ordinal.card β) Cardinal.aleph0 → Iff (Particion592.Universos.Flecha (HPow.hPow Ordinal.omega0 β))
+    (Particion592.Rangos.Candidato β)) :=
+  _
+
+theorem Particion592.Universos.ordinal_desde_datos.{u} :
+  forall {d p f : String},
+  Eq (Particion592.Verificador.comprobar (OfNat.ofNat 15) d p f) Bool.true → (forall (α : Ordinal),
+  LE.le (Ordinal.card α) Cardinal.aleph0 → Iff (Particion592.Universos.Flecha α)
+    (Particion592.Rangos.OrdenCandidato α)) :=
+  _
+
+theorem Particion592.Reflejo.por_perfil :
+  forall {P : Particion592.Reflejo.Perfil} {D : Nat} {w : List Nat},
+  Eq (HMod.hMod (List.length w) (OfNat.ofNat 2)) (OfNat.ofNat 1) → Particion592.Reflejo.Perfil.valido P → LE.le
+      (Particion592.Reflejo.Perfil.numero P) (HAdd.hAdd D (OfNat.ofNat 3)) →
+  Or (Particion592.Reflejo.tres P w) (Particion592.Reflejo.tres P (List.reverse w)) → Particion592.Reflejo.realizable
+    w D :=
+  _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 18929 declarations with no errors

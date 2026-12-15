@@ -1,0 +1,82 @@
+
+Primera verificación con C++17
+10000   perfiles 1   máximo de estados 3   resto vacío
+20000   perfiles 7   máximo de estados 12   resto vacío
+30300   perfiles 1   máximo de estados 4   resto vacío
+30030   perfiles 2   máximo de estados 5   resto vacío
+30002   perfiles 2   máximo de estados 8   resto vacío
+31000   perfiles 9   máximo de estados 14   resto vacío
+32110   perfiles 300   máximo de estados 33155   resto vacío
+32120   perfiles 14   máximo de estados 47   resto vacío
+32210   perfiles 19   máximo de estados 87   resto vacío
+32220   perfiles 1   máximo de estados 11   resto vacío
+33221   perfiles 2   máximo de estados 15   resto vacío
+Primer grupo verificado. 11 clases, 358 entradas y una cota de 8 dobles.
+A1      perfiles 52   resto vacío
+B1      perfiles 21   resto vacío
+B2      perfiles 4   resto vacío
+C1      perfiles 63   resto vacío
+C2      perfiles 14   resto vacío
+D2      perfiles 2   resto vacío
+E2      perfiles 83   resto vacío
+F2      perfiles 2   resto vacío
+G2      perfiles 50   resto vacío
+XX      perfiles 26   resto vacío
+XY      perfiles 1178   resto vacío
+YX      perfiles 115   resto vacío
+Total verificado de 1968 entradas con a lo sumo 11 dobles por perfil. Certificado parcial.
+Caso 1 01 102 con 513 perfiles, 1165 cláusulas locales, 684 deducciones y 12 dobles como máximo.
+Caso 1 010 1001 con 156 perfiles, 282 cláusulas locales, 136 deducciones y 10 dobles como máximo.
+Caso 1 0110 10301 con 284 perfiles, 558 cláusulas locales, 202 deducciones y 10 dobles como máximo.
+Caso 1 101 2002 con 3654 perfiles, 9075 cláusulas locales, 5328 deducciones y 12 dobles como máximo.
+Caso 1 1001 00102 con 2715 perfiles, 7525 cláusulas locales, 3208 deducciones y 15 dobles como máximo.
+Caso 1 110011 0201020 con 12599 perfiles, 33131 cláusulas locales, 30053 deducciones y 15 dobles como máximo.
+Caso 1 10101 013010 con 2322 perfiles, 5198 cláusulas locales, 3563 deducciones y 12 dobles como máximo.
+Caso 1 1101011 02031020 con 7121 perfiles, 22168 cláusulas locales, 10710 deducciones y 14 dobles como máximo.
+Caso 1 110101 0203010 con 5788 perfiles, 15745 cláusulas locales, 10334 deducciones y 15 dobles como máximo.
+Caso 1 0101 12010 con 764 perfiles, 2468 cláusulas locales, 901 deducciones y 13 dobles como máximo.
+Caso 1 11010 020301 con 2518 perfiles, 6502 cláusulas locales, 4050 deducciones y 15 dobles como máximo.
+Caso 1 010101 0123100 con 547 perfiles, 1190 cláusulas locales, 531 deducciones y 13 dobles como máximo.
+Caso 2 101 2002 con 197 perfiles, 231 cláusulas locales, 237 deducciones y 11 dobles como máximo.
+Caso 2 0101 10302 con 125 perfiles, 231 cláusulas locales, 87 deducciones y 13 dobles como máximo.
+Caso 2 1010 21021 con 369 perfiles, 745 cláusulas locales, 688 deducciones y 12 dobles como máximo.
+Caso 2 101010 2102121 con 684 perfiles, 1578 cláusulas locales, 1126 deducciones y 13 dobles como máximo.
+Caso 2 10101010 210231021 con 536 perfiles, 991 cláusulas locales, 739 deducciones y 14 dobles como máximo.
+Caso 2 1001 20102 con 1269 perfiles, 5133 cláusulas locales, 2485 deducciones y 14 dobles como máximo.
+Caso 2 10101 213010 con 1128 perfiles, 3497 cláusulas locales, 2697 deducciones y 13 dobles como máximo.
+Caso 2 101011 2130120 con 1622 perfiles, 4331 cláusulas locales, 2154 deducciones y 14 dobles como máximo.
+Se verificaron 20 casos, 44911 perfiles y un máximo de 15 dobles.
+Extremos (1,1), 29 estados, 0 estados sin cobertura.
+Extremos (1,2), 18 estados, 0 estados sin cobertura.
+Cobertura completa en combinación con los casos de cobertura.cpp.
+
+Segunda verificación con Java
+Primer certificado comprobado. Perfiles 1968, cota 11
+caso 1 01 102 verificado. Perfiles 513
+caso 1 010 1001 verificado. Perfiles 156
+caso 1 0110 10301 verificado. Perfiles 284
+caso 1 101 2002 verificado. Perfiles 3654
+caso 1 1001 00102 verificado. Perfiles 2715
+caso 1 110011 0201020 verificado. Perfiles 12599
+caso 1 10101 013010 verificado. Perfiles 2322
+caso 1 1101011 02031020 verificado. Perfiles 7121
+caso 1 110101 0203010 verificado. Perfiles 5788
+caso 1 0101 12010 verificado. Perfiles 764
+caso 1 11010 020301 verificado. Perfiles 2518
+caso 1 010101 0123100 verificado. Perfiles 547
+caso 2 101 2002 verificado. Perfiles 197
+caso 2 0101 10302 verificado. Perfiles 125
+caso 2 1010 21021 verificado. Perfiles 369
+caso 2 101010 2102121 verificado. Perfiles 684
+caso 2 10101010 210231021 verificado. Perfiles 536
+caso 2 1001 20102 verificado. Perfiles 1269
+caso 2 10101 213010 verificado. Perfiles 1128
+caso 2 101011 2130120 verificado. Perfiles 1622
+Casos por tramos 20, perfiles totales 46879, cota 15
+Cobertura completa de todas las palabras impares.
+
+Cota inferior para la palabra de 141 letras
+Estados alcanzables por acciones físicas = 720368
+Mínimo de dobles reales = 15
+
+Ambos verificadores confirman la cobertura de todas las palabras impares.

@@ -1,0 +1,32 @@
+def Erdos592.por_colores.{u} : Ordinal.{u} → Prop :=
+fun α =>
+  ∀ (c : α.ToType → α.ToType → Bool),
+    (∃ f, StrictMono f ∧ ∀ (i j : α.ToType), i < j → c (f i) (f j) = false) ∨
+      ∃ i j k, i < j ∧ j < k ∧ c i j = true ∧ c i k = true ∧ c j k = true
+Erdos592.enunciado_con_colores.{u} (β : Ordinal.{u}) (h : β.card ≤ ℵ₀) :
+  Erdos592.por_colores (ω ^ β) ↔ Erdos592.erdos_592.answer β
+'Erdos592.enunciado_con_colores' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos592.por_terminos.{u} : Ordinal.{u} → Prop :=
+fun β =>
+  β = 0 ∨
+    β = 1 ∨
+      β = 2 ∨
+        ∃ γ,
+          β = ω ^ γ ∧
+            (Erdos592.potencia γ ∨
+              (∃ a, ∃ b ≤ a, γ = a + b ∧ Erdos592.potencia a ∧ Erdos592.potencia b) ∨
+                ∃ a b c,
+                  b ≤ a ∧
+                    c ≤ b ∧
+                      γ = a + b + c ∧
+                        Erdos592.unidad_o_epsilon a ∧ Erdos592.unidad_o_epsilon b ∧ Erdos592.unidad_o_epsilon c)
+Erdos592.clasificacion.{u} (β : Ordinal.{u}) (h : β.card ≤ ℵ₀) : Erdos592.por_colores (ω ^ β) ↔ Erdos592.por_terminos β
+'Erdos592.clasificacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos592.tres_unidades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos592.omega_mas_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos592.epsilon_mas_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobadas las dependencias de 12 teoremas.
+Erdos592.erdos_592.{u} (β : Ordinal.{u}) :
+  β.card ≤ Cardinal.aleph0 →
+    (OrdinalCardinalRamsey (Ordinal.omega0 ^ β) (Ordinal.omega0 ^ β) 3 ↔ Erdos592.erdos_592.answer β)
+'Erdos592.erdos_592' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+'Particion592.Etiquetas.Testigo.fiel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Etiquetas.Testigo.interna' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Etiquetas.Testigo.externa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Etiquetas.Testigo.heredada' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Etiquetas.Testigo.coincide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Etiquetas.Testigo.mezclar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Etiquetas.Arbol.existe' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,43 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+def Erdos592.Canon.coef.{u} : Ordinal.{u} → ℕ :=
+fun c => if h : c < ω then ⋯.choose else 0
+def Erdos592.Canon.exponentes.{u} : Ordinal.{u} → List Ordinal.{u} :=
+fun γ => List.flatMap (fun p => List.replicate (Erdos592.Canon.coef p.2) p.1) (CNF ω γ)
+def Erdos592.Canon.sumandos.{u} : Ordinal.{u} → List Ordinal.{u} :=
+fun γ => List.map (fun x => ω ^ x) (Erdos592.Canon.exponentes γ)
+def Erdos592.Canon.admite.{u} : Ordinal.{u} → Prop :=
+fun γ =>
+  (Erdos592.Canon.sumandos γ).length ≤ 2 ∨
+    (Erdos592.Canon.sumandos γ).length = 3 ∧ ∀ s ∈ Erdos592.Canon.sumandos γ, s = 1 ∨ ω ^ s = s
+def Erdos592.Canon.criterio.{u} : Ordinal.{u} → Prop :=
+fun β => β = 0 ∨ β = 2 ∨ β = ω ^ log ω β ∧ Erdos592.Canon.admite (log ω β)
+Erdos592.Canon.repetido.{u} (x : Ordinal.{u}) :
+  Erdos592.Canon.criterio (ω ^ (ω ^ x * 3)) ↔ ω ^ x = 1 ∨ ω ^ ω ^ x = ω ^ x
+'Erdos592.Canon.repetido' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos592.Canon.respuesta.{u} (β : Ordinal.{u}) :
+  Erdos592.Canon.criterio β ↔
+    β = 0 ∨
+      β = 2 ∨
+        ∃ γ,
+          β = ω ^ γ ∧
+            (γ = 0 ∨
+              (∃ ξ, γ = ω ^ ξ) ∨
+                (∃ ξ, ∃ η ≤ ξ, γ = ω ^ ξ + ω ^ η) ∨
+                  ∃ ξ η ζ,
+                    η ≤ ξ ∧
+                      ζ ≤ η ∧
+                        γ = ω ^ ξ + ω ^ η + ω ^ ζ ∧ (ξ = 0 ∨ ω ^ ξ = ξ) ∧ (η = 0 ∨ ω ^ η = η) ∧ (ζ = 0 ∨ ω ^ ζ = ζ))
+'Erdos592.Canon.respuesta' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LecturaCNF with --fresh
+Comprobada la equivalencia aritmética desde un entorno vacío.
+Erdos592.en_cantor.{u} (β : Ordinal.{u}) (h : β.card ≤ ℵ₀) :
+  OrdinalCardinalRamsey (ω ^ β) (ω ^ β) 3 ↔ Erdos592.Canon.criterio β
+'Erdos592.en_cantor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos592.colores_y_cantor.{u} (β : Ordinal.{u}) (h : β.card ≤ ℵ₀) :
+  Erdos592.por_colores (ω ^ β) ↔ Erdos592.Canon.criterio β
+'Erdos592.colores_y_cantor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos592.tres_iguales.{u} (s : Ordinal.{u}) (a : ∃ x, s = ω ^ x) (h : s.card ≤ ℵ₀) :
+  Erdos592.por_colores (ω ^ ω ^ (s * 3)) ↔ s = 1 ∨ ω ^ s = s
+'Erdos592.tres_iguales' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Cantor592
+Comprobadas las dos formulaciones con Ordinal.CNF a partir de las importaciones.

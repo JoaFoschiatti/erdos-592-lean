@@ -1,0 +1,11 @@
+'Particion592.Etiquetas.Capa.unico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Etiquetas.intercalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Particion592.Etiquetas.dos_testigos {L : Nat} {d : Particion592.Etiquetas.Duenos} {r s : Particion592.Etiquetas.Capa L}
+  {x y : List (Fin r.n)} {z t : List (Fin s.n)} (a : r.observa d false x) (b : r.observa d true y)
+  (c : s.observa d false z) (e : s.observa d true t) (iz : ∀ (i : Nat), i ∈ r.nombra x → i ∈ s.nombra z)
+  (der : ∀ (i : Nat), i ∈ s.nombra t → i ∈ r.nombra y) :
+  ∃ l, Particion592.Etiquetas.Union (r.nombra x) (s.nombra t) l ∧ Particion592.Etiquetas.Creciente l
+'Particion592.Etiquetas.dos_testigos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Etiquetas.calendario' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Etiquetas.pedidos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Etiquetas.peticiones' depends on axioms: [propext, Classical.choice, Quot.sound]

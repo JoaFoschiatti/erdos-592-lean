@@ -1,0 +1,155 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Generando los datos de deducir
+Generando los datos de prelocales
+Generando los datos de prepro
+Generando los datos de preespejo
+Generando los datos de universal
+Generando los datos de cabeceras
+Generando los datos de calcular
+Preparados 1821 archivos de datos y el potencial del ejemplo.
+Comprobando la configuración y las huellas de los datos locales.
+Comprobando 537 módulos de Lean con hasta 2 procesos.
+Comprobados 10/537. Último módulo KMinMascaras
+Comprobados 20/537. Último módulo Modelos
+Comprobados 30/537. Último módulo KMinInicio
+Comprobados 40/537. Último módulo Dialogos
+Comprobados 50/537. Último módulo PermutarK
+Comprobados 60/537. Último módulo Inversos
+Comprobados 70/537. Último módulo Reservar
+Comprobados 80/537. Último módulo ResCaso5
+Comprobados 90/537. Último módulo LocCaso13
+Comprobados 100/537. Último módulo LocCaso9
+Comprobados 110/537. Último módulo ResCaso15
+Comprobados 120/537. Último módulo LigaCaso1
+Comprobados 130/537. Último módulo LigaCaso17
+Comprobados 140/537. Último módulo TramosK
+Comprobados 150/537. Último módulo ListasActivas
+Comprobados 160/537. Último módulo TresLecturas
+Comprobados 170/537. Último módulo OfertasK
+Comprobados 180/537. Último módulo BloquesEvento
+Comprobados 190/537. Último módulo PasoTramoK
+Comprobados 200/537. Último módulo LeerEspejoK
+Comprobados 202/537. Último módulo ConCaso0
+Comprobados 210/537. Último módulo ConCaso10
+Comprobados 213/537. Último módulo ConCaso12
+Comprobados 215/537. Último módulo ConCaso11
+Comprobados 217/537. Último módulo ConCaso13
+Comprobados 220/537. Último módulo ConCaso14
+Comprobados 223/537. Último módulo ConCaso15
+Comprobados 226/537. Último módulo ConCaso16
+Comprobados 230/537. Último módulo ProCaso17N104
+Comprobados 231/537. Último módulo ConCaso17
+Comprobados 236/537. Último módulo ConCaso18
+Comprobados 240/537. Último módulo ProCaso19N13
+Comprobados 243/537. Último módulo ConCaso1
+Comprobados 245/537. Último módulo ConCaso19
+Comprobados 247/537. Último módulo ConCaso2
+Comprobados 250/537. Último módulo ProCaso3N14
+Comprobados 256/537. Último módulo ConCaso3
+Comprobados 260/537. Último módulo ProCaso4N13
+Comprobados 266/537. Último módulo ConCaso4
+Comprobados 270/537. Último módulo ProCaso5N21
+Comprobados 280/537. Último módulo ProCaso5N31
+Comprobados 290/537. Último módulo ProCaso5N41
+Comprobados 299/537. Último módulo ConCaso5
+Comprobados 300/537. Último módulo ProCaso6N7
+Comprobados 303/537. Último módulo ConCaso6
+Comprobados 310/537. Último módulo ProCaso7N16
+Comprobados 318/537. Último módulo ConCaso7
+Comprobados 320/537. Último módulo ProCaso8N19
+Comprobados 330/537. Último módulo ProCaso8N30
+Comprobados 332/537. Último módulo ConCaso8
+Comprobados 336/537. Último módulo ConCaso9
+Comprobados 340/537. Último módulo Intercambio
+Comprobados 350/537. Último módulo USec12
+Comprobados 360/537. Último módulo USec21
+Comprobados 370/537. Último módulo USec30
+Comprobados 380/537. Último módulo USec4
+Comprobados 390/537. Último módulo USec49
+Comprobados 400/537. Último módulo USec58
+Comprobados 410/537. Último módulo USec8
+Comprobados 420/537. Último módulo Superficie
+Comprobados 430/537. Último módulo Encaje
+Comprobados 440/537. Último módulo Releer
+Comprobados 450/537. Último módulo Sintaxis
+Comprobados 460/537. Último módulo Transferir
+Comprobados 470/537. Último módulo Componer
+Comprobados 480/537. Último módulo UDom5
+Comprobados 490/537. Último módulo ReunirOrdenes
+Comprobados 500/537. Último módulo Sumando
+Comprobados 510/537. Último módulo Ventanas
+Comprobados 520/537. Último módulo ElegirHoja
+Comprobados 530/537. Último módulo Comprobado
+Comprobados 537/537. Último módulo Auditoria592
+def Particion592.Verificador.Exhaustivo : Nat → Prop :=
+fun D =>
+  ∀ (w : Particion592.Verificador.Palabra),
+    Particion592.Verificador.Valida w → List.length w % 2 = 1 → Particion592.Verificador.Cubre D w
+Particion592.Nucleo.Superior.cubre_todas : Particion592.Verificador.Exhaustivo 15
+'Particion592.Nucleo.Superior.cubre_todas' depends on axioms: [propext, Classical.choice, Quot.sound]
+Particion592.Nucleo.optimo (D : Nat) :
+  (∀ (w : List Nat), Particion592.Nucleo.ternaria w → w.length % 2 = 1 → Particion592.Reflejo.realizable w D) ↔ 15 ≤ D
+'Particion592.Nucleo.optimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OrdinalCardinalRamsey.{u} : Ordinal.{u} → Ordinal.{u} → Cardinal.{u} → Prop :=
+fun α β c =>
+  ∀ (red blue : SimpleGraph α.ToType),
+    IsCompl red blue → (∃ s, red.IsClique s ∧ typeLT ↑s = β) ∨ ∃ s, blue.IsClique s ∧ #↑s = c
+def Erdos592.erdos_592.answer.{u} : Ordinal.{u} → Prop :=
+fun β =>
+  β = 0 ∨
+    β = 2 ∨
+      ∃ γ,
+        β = ω ^ γ ∧
+          (γ = 0 ∨
+            (∃ ξ, γ = ω ^ ξ) ∨
+              (∃ ξ, ∃ η ≤ ξ, γ = ω ^ ξ + ω ^ η) ∨
+                ∃ ξ η ζ,
+                  η ≤ ξ ∧
+                    ζ ≤ η ∧ γ = ω ^ ξ + ω ^ η + ω ^ ζ ∧ (ξ = 0 ∨ ω ^ ξ = ξ) ∧ (η = 0 ∨ ω ^ η = η) ∧ (ζ = 0 ∨ ω ^ ζ = ζ))
+erdos592_cobertura : Perfiles 15
+'erdos592_cobertura' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_cubo : OrdinalCardinalRamsey (ω ^ ω ^ 3) (ω ^ ω ^ 3) 3
+'erdos592_cubo' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_tres_terminos {ξ η ζ : Ordinal.{0}} (le : η ≤ ξ) (lt : ζ ≤ η) (num : (ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)).card ≤ ℵ₀) :
+  OrdinalCardinalRamsey (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) 3 ↔
+    (ξ = 0 ∨ ω ^ ξ = ξ) ∧ (η = 0 ∨ ω ^ η = η) ∧ (ζ = 0 ∨ ω ^ ζ = ζ)
+'erdos592_tres_terminos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos592.todos_los_ordinales.{u} (α : Ordinal.{u}) (num : α.card ≤ ℵ₀) :
+  OrdinalCardinalRamsey α α 3 ↔ α = 0 ∨ ∃ β, α = ω ^ β ∧ Erdos592.erdos_592.answer β
+'Erdos592.todos_los_ordinales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos592.erdos_592.{u} (β : Ordinal.{u}) :
+  β.card ≤ ℵ₀ → (OrdinalCardinalRamsey (ω ^ β) (ω ^ β) 3 ↔ Erdos592.erdos_592.answer β)
+'Erdos592.erdos_592' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos592.por_colores.{u} : Ordinal.{u} → Prop :=
+fun α =>
+  ∀ (c : α.ToType → α.ToType → Bool),
+    (∃ f, StrictMono f ∧ ∀ (i j : α.ToType), i < j → c (f i) (f j) = false) ∨
+      ∃ i j k, i < j ∧ j < k ∧ c i j = true ∧ c i k = true ∧ c j k = true
+Erdos592.enunciado_con_colores.{u} (β : Ordinal.{u}) (h : β.card ≤ ℵ₀) :
+  Erdos592.por_colores (ω ^ β) ↔ Erdos592.erdos_592.answer β
+'Erdos592.enunciado_con_colores' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos592.por_terminos.{u} : Ordinal.{u} → Prop :=
+fun β =>
+  β = 0 ∨
+    β = 1 ∨
+      β = 2 ∨
+        ∃ γ,
+          β = ω ^ γ ∧
+            (Erdos592.potencia γ ∨
+              (∃ a, ∃ b ≤ a, γ = a + b ∧ Erdos592.potencia a ∧ Erdos592.potencia b) ∨
+                ∃ a b c,
+                  b ≤ a ∧
+                    c ≤ b ∧
+                      γ = a + b + c ∧
+                        Erdos592.unidad_o_epsilon a ∧ Erdos592.unidad_o_epsilon b ∧ Erdos592.unidad_o_epsilon c)
+Erdos592.clasificacion.{u} (β : Ordinal.{u}) (h : β.card ≤ ℵ₀) : Erdos592.por_colores (ω ^ β) ↔ Erdos592.por_terminos β
+'Erdos592.clasificacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos592.tres_unidades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos592.omega_mas_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos592.epsilon_mas_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobadas las dependencias de 12 teoremas.
+Erdos592.erdos_592.{u} (β : Ordinal.{u}) :
+  β.card ≤ Cardinal.aleph0 →
+    (OrdinalCardinalRamsey (Ordinal.omega0 ^ β) (Ordinal.omega0 ^ β) 3 ↔ Erdos592.erdos_592.answer β)
+'Erdos592.erdos_592' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verificación completa en 7733.4 segundos.

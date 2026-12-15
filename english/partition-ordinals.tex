@@ -1,0 +1,2772 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
+\definecolor{link}{RGB}{8,81,99}
+\hypersetup{colorlinks=true,allcolors=link,
+  pdftitle={A classification of countable partition ordinals for triangles},
+  pdfsubject={Research draft on Erdos problem 592}}
+\setlength{\textwidth}{420pt}
+\setlength{\oddsidemargin}{25pt}
+\setlength{\evensidemargin}{25pt}
+\setlength{\textheight}{634pt}
+\setlength{\topmargin}{-1pt}
+\setlength{\headheight}{12pt}
+\setlength{\headsep}{17pt}
+\setlength{\emergencystretch}{1em}
+\setlist[itemize]{leftmargin=1.65em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[1]
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\om}{\omega}
+\newcommand{\N}{\mathbb N}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ot}{\operatorname{ot}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathbin{{}^\frown}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\E}{\mathcal E}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ie}{\mathrel{\hookrightarrow}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\partn}[1]{#1\longrightarrow(#1,3)^2}
+\newcommand{\fail}[1]{#1\nrightarrow(#1,3)^2}
+\newcommand{\wrd}[1]{\mathsf{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\todoF}{\mathsf{F}}
+\newcommand{\sgnarrow}{\longrightarrow}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\htree}{ht}
+\title[Countable partition ordinals for triangles]{A classification of countable\\partition ordinals for triangles}
+\date{Research draft for independent verification, December 2026}
+\begin{document}
+\begin{abstract}
+We propose a solution to Erd\H{o}s's problem on the countable ordinals
+\(\alpha\) with \(\partn{\alpha}\). After the known reductions the question
+is about \(\alpha=\om^{\om^\gamma}\) when the expanded Cantor normal form of
+\(\gamma\) has three terms. We obtain the positive relation exactly when
+each of these terms is \(1\) or an epsilon number. For the negative
+direction we order branching points within one of three ordinal intervals.
+For the positive direction we use a finite bound on the number of shared
+marks in three simultaneous readings of a word. The sharp bound is
+\(15\), by computer-assisted proof. A finite tower of ultrafilters
+allows the same argument at countable epsilon numbers. We also give
+a proof of the earlier positive relations using separated levels.
+Both the classification and the optimal cost are formalized
+in Lean, including the finite computations checked by the kernel.
+\end{abstract}
+\maketitle
+\raggedbottom
+\markboth{Countable partition ordinals for triangles}{Countable partition ordinals for triangles}
+
+\section{The classification}\label{sec:intro}
+
+Write \(\alpha\to(\delta,3)^2\) if every red and blue colouring of the
+unordered pairs of \(\alpha\) has a red set of order type \(\delta\) or
+a blue triangle. The red set has its inherited order. All ordinals in
+the argument are countable, all ordinal arithmetic is ordinary ordinal
+arithmetic unless otherwise indicated, and the set theory is ZFC.
+Put
+\[
+                      H(\gamma)=\om^{\om^\gamma}.
+\]
+Write a nonzero ordinal as a finite sum of powers of \(\om\) with
+nonincreasing exponents. We count a coefficient \(n\) as \(n\)
+occurrences of the corresponding power. An epsilon number is an ordinal
+\(e\) satisfying \(\om^e=e\).
+
+\begin{thm}\label{main}
+For a countable ordinal \(\beta\), the relation \(\partn{\om^\beta}\)
+holds if and only if at least one of the following conditions holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(\beta\in\{0,1,2\}\).
+\item \(\beta=\om^\gamma\) and the expanded Cantor normal form of \(\gamma\)
+has one or two terms.
+\item \(\beta=\om^\gamma\) and the expanded Cantor normal form of \(\gamma\)
+has three terms, each of which is \(1\) or an epsilon number.
+\end{enumerate}
+\end{thm}
+
+For example, the signs at \(\gamma=3,\om+2,\eps_0+2\) are respectively
+positive, negative and positive. Here \(\eps_0\) denotes the least epsilon
+number. To pass to arbitrary countable starting ordinals one adds the
+empty order. Every nonzero ordinal which is not a power of \(\om\)
+splits into two consecutive intervals of smaller order type. Colouring
+the edges between the intervals blue and all remaining edges red gives
+the negative relation.
+
+\subsection{Scope and background}
+The question appears in Erd\H{o}s~\cite[Problem 1, p.~223]{Erdos}
+and is listed as Problem 592 in~\cite{Bloom}. See also Larson~\cite{Larson}.
+The cases \(0,1\) of (i) are immediate from the definitions and infinite
+Ramsey theory, respectively. The case \(2\) is due to Specker~\cite{Specker}.
+Chang~\cite{Chang} established the relation for \(\beta=\om\).
+Galvin and Larson~\cite{GalvinLarson} exclude the exponents
+\(\beta\ge3\) which are not powers of \(\om\). Schipperus~\cite[Theorems
+28 and 29]{Schipperus} proves (ii) and excludes four or more terms.
+His exponent denoted by \(\beta\) is our \(\gamma\). One can cite
+the positive result for one and two terms directly. We give a
+separate proof in Section~\ref{sec:two}, and include a four-term
+argument allowing an arbitrary prefix.
+
+Thus it suffices to consider
+\begin{equation}\label{three}
+ \gamma=\lambda+\mu+\nu,\qquad
+ \lambda=\om^\xi,\quad \mu=\om^\eta,\quad \nu=\om^\zeta,\qquad
+ \xi\ge\eta\ge\zeta.
+\end{equation}
+For any ordinal \(x\) one has \(x\le\om^x\). By strict increase of
+exponentiation in its exponent, \(\om^x\) is an epsilon number if and
+only if \(x=\om^x\). The two directions in the three-term case can
+therefore be stated as follows.
+\begin{enumerate}
+\item If \(0<x<\om^x\) for any one of \(x=\xi,\eta,\zeta\), there is a
+triangle-free graph meeting every full-order-type subset in an edge.
+\item If all three exponents are zero or epsilon numbers, every
+triangle-free graph has an independent set of full order type.
+\end{enumerate}
+
+\subsection{Plan of the proof}
+The negative argument in Sections~\ref{sec:negative}--\ref{sec:forcing}
+uses finite patterns of alternating runs. Inside a single ordinal
+interval, it also compares the positions of branching points in preorder.
+The ordinal estimates explain why this refinement works precisely where
+we use the strict inequality \(x<\om^x\).
+
+For the other direction, Section~\ref{sec:words} states the finite
+coordination lemma. Its proof by regular languages and finite
+refutations is given in Section~\ref{sec:cert}. In particular the
+certificate checks words of \emph{unbounded} length. The cost bound
+gives a finite collection of records in Section~\ref{sec:records}.
+Sections~\ref{sec:orders}--\ref{sec:red} use these records for games
+in which the moves may depend on the entire numerical history.
+The players need not declare the final number of marks in advance.
+
+The pattern and game approaches have antecedents in~\cite{Schipperus}.
+For the finite successor model we have also used the research notes
+in~\cite{Plasma} and the related formal work in~\cite{Uyar}.
+Section~\ref{sec:checks} explains how to verify the computations
+and the ordinal arguments.
+
+\subsection{Methodology and provenance}
+A human requester selected the problem. An OpenAI Codex agent
+(model identifier \code{gpt-6.3-astra}) carried out the research
+for this draft, including the
+literature search, proposed mathematical arguments in both directions,
+certificate construction, verification programs, formalization in
+Lean and testing. In particular the classification
+at three terms and the proofs presented for it were developed by
+the agent. The agent also wrote the manuscript and prepared the
+supplementary material. No independent human review, attribution of human
+authorship or claim of publication priority is implied.
+
+The search involved finite-state computations and propositional
+satisfiability, including Python scripts, C++ and CaDiCaL.
+The proof package contains the resulting certificates and separate
+checks in C++, Java, Python and Lean. The formal proof of the finite
+part uses natural numbers as arrays of bits. External programs
+produce candidate tables and deduction steps. The Lean kernel
+checks their mathematical content, including the deductions that
+eliminate the last possible counterexamples. The two certificate
+files, program sources, formal proofs and verification instructions
+are supplied with the manuscript.
+\section{Three negative colourings}\label{sec:negative}
+
+For the duration of this section assume~\eqref{three}. We describe three
+graphs on the same order. They will be used separately. In particular,
+we never take the union of the three blue edge sets.
+
+\subsection{Increasing codes}
+For every nonzero limit ordinal \(\delta\le\gamma\) choose a
+nondecreasing cofinal sequence \(\delta[m]<\delta\), \(m\ge1\).
+For each of
+\[
+             (\theta,\kappa)=(0,\lambda),\quad
+             (\lambda,\mu),\quad(\lambda+\mu,\nu)
+\]
+require that the terms for \(\theta+\rho\), where \(0<\rho\le\kappa\)
+is a limit, have the form \(\theta+\rho[m]\).
+This is a separate choice within each interval \((\theta,\theta+\kappa]\).
+Only staying in the interval or reaching its lower endpoint, and
+cofinality, will be used.
+
+Define families \(C_\delta\) of finite strictly increasing words of
+positive integers. Each successive integer must exceed all earlier
+integers, and an arbitrary initial bound may be imposed.
+\begin{itemize}
+\item A word of \(C_0\) consists of one integer.
+\item A word of \(C_{\rho+1}\) starts with \(m\) and continues with
+\(m\) successive words of \(C_\rho\).
+\item At a limit \(\delta\) write \(m\), then one word of
+\(C_{\delta[m]}\).
+\end{itemize}
+These are preorder codes of finite plane trees, with one integer at
+each node. The node has the ordinal label of the task opened there.
+Parsing is unique, complete words in one family are prefix-free, and
+there is no infinite sequence all of whose initial segments are
+extendible. For the last assertion, consider the natural sum of
+\(\om^\rho\) over pending tasks with labels \(\rho\). Each integer
+replaces one term by finitely many strictly smaller terms, or deletes
+it. A natural sum of finitely many powers of \(\om\) is obtained by
+sorting the terms into nonincreasing order and adding in that order.
+
+For every initial bound, \(C_\delta\) in lexicographic order has
+type \(H(\delta)\). This follows by induction. In the successor case the
+block with first coordinate \(m\) has type \(H(\rho)^m\), since the
+lower bound passed to each new word does not affect its order type.
+The sum over \(m\) has type \(H(\rho+1)\). The corresponding sum at a
+limit uses a cofinal sequence of types \(H(\delta[m])\).
+
+\subsection{Cuts and priorities}\label{sec:priority}
+A cut is made just before a coordinate. The three bands of ordinal
+labels, in order, are
+\[
+      [0,\lambda],\qquad(\lambda,\lambda+\mu],\qquad
+      (\lambda+\mu,\gamma].
+\]
+On a word of length \(N\), give node \(j\), numbered from zero in
+preorder, priority \(N-j\). Compare pairs (band, priority)
+lexicographically. Give coordinate \(j\) the provisional value
+\((1,N-j)\). For each boundary between successive children write the
+\emph{parent's} band and priority on the last coordinate of the child
+preceding the boundary. No coordinate is used by two such boundaries.
+Indeed, a child that ends at the last coordinate of its containing
+subtree has no next sibling in that subtree.
+
+Set the values on the first and last coordinates of the complete word
+to \((4,N)\). They will belong to the first and last runs, respectively.
+Between two interior cuts \(s<t\) take
+\[
+    d(s,t)=\max_{s\le j<t}\{\text{value on coordinate }j\}.
+\]
+Thus \(d(s,u)=\max(d(s,t),d(t,u))\) whenever \(s<t<u\).
+Two cuts at coordinates in different children of a node are separated
+by the value of that node, provided the cuts do not include either
+reserved endpoint in the maximum. Any boundary crossed within a child
+has at most the same band and strictly lower priority. For two cuts
+in one child, the boundary following that child is not included.
+In internal calculations on subtrees the first and last values have
+not yet been reserved.
+
+\subsection{The patterns}
+For \(U<V\) in \(C_\gamma\), require their sets of integers to be
+disjoint. Read the union in increasing numerical order and group
+consecutive members from the same word into maximal runs.
+A pattern of size \(n\) requires the run list
+\begin{equation}\label{runs}
+               U_0,V_0,U_1,V_1,\ldots,U_{n-1},V_{n-1},U_n .
+\end{equation}
+Cut each word just before each of its runs except its first. There are
+\(n\) cuts on \(U\) and \(n-1\) on \(V\). Let \(x_1,\ldots,x_{n-1}\)
+and \(y_1,\ldots,y_{n-2}\) be the respective separations between
+successive cuts.
+
+\begin{table}[ht]
+\centering
+\caption{Patterns for the three negative colourings. The columns
+\(X,Y\) list the bands of the separations.}\label{tab:negative}
+\begin{tabular}{ccll}
+\toprule
+Refined band & \(n\) & \(X\) & \(Y\)\\
+\midrule
+1 & 10 & \(\wrd{111232111}\) & \(\wrd{21111112}\)\\
+2 & 9  & \(\wrd{11233211}\) & \(\wrd{2212122}\)\\
+3 & 16 & \(\wrd{113133211233311}\) & \(\wrd{12222233212121}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In colouring \(b\), a pair is blue just when the preceding requirements,
+row \(b\) of Table~\ref{tab:negative}, and the corresponding priority
+comparisons below all hold. The comparisons refer only to the indicated
+band and to separations of the same word.
+\begin{align}
+ b=1:\quad &x_3>x_1>x_2,\quad x_7>x_9>x_8,\quad
+             y_4>y_3>y_2,\quad y_5>y_6>y_7, \label{ord1}\\
+ b=2:\quad &y_4>y_2>y_1,\qquad y_4>y_6>y_7, \label{ord2}\\
+ b=3:\quad &x_5>x_3>x_6>x_{13}>x_{12}>x_{11},\qquad y_8>y_7 .
+ \label{ord3}
+\end{align}
+A symbol denotes its priority in these displays. In particular a
+vertex has one system of coordinate values, used for all its incident
+edges.
+
+\begin{lem}\label{noTriangle}
+Each of the three blue graphs is triangle-free.
+\end{lem}
+
+\begin{proof}
+We describe the finite tests explicitly.
+Suppose \(A<B<C\) form a triangle. Their sets of integers are pairwise
+disjoint. The first integers occur in the order \(A,B,C\), and the last
+ones in the order \(C,B,A\), by~\eqref{runs}. In the union of all three
+sets form maximal runs again. Just after a non-final run of a vertex
+mark the cut before its next run. The mark is visible in the pair with
+another vertex precisely when that vertex occurs between the two runs.
+
+Order the unfinished vertices by the times of their next runs.
+With order \((a,b,c)\) a non-final move of \(a\) is either simple for
+\(b\), leaving order \((b,a,c)\), or double for \(b,c\), leaving
+\((b,c,a)\). With two vertices only the simple move remains. In each
+pair the cuts alternate from the smaller vertex. The first cut on
+each vertex closes no separation. After the two first cuts the
+successive requirements are
+\[
+                  x_1,y_1,x_2,y_2,\ldots,y_{n-2},x_{n-1}.
+\]
+An exhausted list has no further requirement. A missing requirement
+at either end is called free.
+
+At a vertex take the two lists of separations seen by its two pairs,
+called its two views. Each gap between successive global marks belongs
+to a current interval in each view, or is free in that view. The values
+of the two intervals are upper bounds on the value of the gap. Conversely,
+each required value must be attained on some gap in its interval. These
+statements follow from the maximum identity for \(d\). Call two intervals
+\emph{in contact} if they have such a gap in common.
+
+For a separation \(i\), if a free or higher-band interval is in contact
+with it, no further test on \(i\) is needed. If all contacts have lower
+band the order of moves is impossible. In the remaining case let \(N(i)\)
+be the set of opposite separations in contact having the same band. Then
+\begin{equation}\label{support}
+                         i\le\max N(i)
+\end{equation}
+in the priorities of this vertex. The test is symmetric in the two
+views.
+
+For rows 1 and 2 enumerate the two non-final moves just described,
+discarding a separation at closure if all its contacts have lower
+band. A move must have the indicated actor on each list it advances
+and cannot advance an exhausted list. Allow the end of \(C\) once both
+its lists are exhausted and finish the remaining list \(AB\). The
+counter of advances strictly increases, with limit \(3(2n-1)\).
+For the surviving readings the following table gives contradictions.
+The entries \(i,N(j)\) are in one view of a vertex and \(j,N(i)\) in
+the other. Singleton braces are suppressed. One contradiction is
+selected for each reading in the order used by the accompanying program.
+
+\begin{center}
+\begin{tabular}{ccccc r}
+\toprule
+Row & \(i\) & \(N(j)\) & \(j\) & \(N(i)\) & Readings\\
+\midrule
+1 & \(x_1\)&\(x_2\)&\(x_3\)&\(x_1\)&40\\
+1 & \(x_9\)&\(x_8\)&\(x_7\)&\(x_9\)&40\\
+1 & \(y_3\)&\(y_2\)&\(x_7\)&\(x_9\)&32\\
+1 & \(y_4\)&\(y_3\)&\(x_7\)&\(x_9\)&72\\
+1 & \(y_5\)&\(y_6\)&\(x_3\)&\(x_1\)&72\\
+1 & \(y_5\)&\(y_7\)&\(x_3\)&\(x_1\)&32\\
+\midrule
+2 & \(y_2\)&\(y_1\)&\(y_6\)&\(y_7\)&80\\
+2 & \(y_4\)&\(\{y_1,y_2\}\)&\(y_6\)&\(y_7\)&60\\
+2 & \(y_4\)&\(\{y_6,y_7\}\)&\(y_2\)&\(y_1\)&60\\
+2 & \(y_6\)&\(y_7\)&\(y_2\)&\(y_1\)&80\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row of this table \eqref{ord1} or \eqref{ord2} and
+\eqref{support} give \(i\le\max N(i)<j\le\max N(j)<i\).
+Identically named separations in opposite views can have different
+values. All strict comparisons used here are within a view.
+The enumeration is in \code{verificacion/patron.py}.
+
+The same contradiction suffices for row 3. The program
+\code{english/check\_patterns.py} treats all rows by one recursion.
+Record the turn order, the three list positions and, for each open
+separation, the same-band contacts so far or a flag for free or
+higher-band support. On closing a separation in the refined band
+without that flag, store~\eqref{support} and compare it with each
+stored inequality of the opposite view at that vertex. Discard
+the branch if the two inequalities give the displayed contradiction.
+For example, \(x_3\le y_7\) and \(y_8\le x_6\) contradict~\eqref{ord3}.
+The state retains everything needed for future tests. At a branch
+sum the two continuation counts, with value one as soon as \(C\)
+can terminate. The band tests alone leave \(6\,780\,032\) readings
+in row 3. The inequality test eliminates all of them.
+
+As a separate check, \code{verificacion/superior.py} interleaves
+the two orders of the top-band separations at each vertex, allowing
+ties across views. Filtering these interleavings by support gives
+\(66\,938\) states with no possible termination of \(C\).
+
+For an independent check, the accompanying Lean proofs use only
+inequalities on the last times of runs and on their priority ranks.
+For each pair, the times increase. The last time of each run belongs
+to a same-actor run of the opposite view. Also, a coordinate witnessing
+a maximum belongs to an intersecting same-actor run of at least that
+band and, within the refined band, of at least that priority.
+These necessary conditions alone are inconsistent for each pattern,
+as checked by \code{noTrianguloPrimero}, \code{noTrianguloSegundo}
+and \code{noTrianguloTercero} in \code{Triangulos.lean}.
+\end{proof}
+\section{Finding a blue edge in every full copy}\label{sec:forcing}
+
+A family of words \emph{realizes} a requirement on \(r\) cuts if there
+is a tree of choices as follows. Fix a finite prefix. At the first cut
+there are infinitely many choices for the next integer. For each choice
+fix a finite continuation leading to the next cut, and repeat until
+there have been \(r\) choices. The last continuation completes a word
+of the family. Every result satisfies the requirement at the indicated
+cuts. Prefixes and continuations can be empty, and choices from the
+second cut onward may depend on all earlier choices. A requirement on
+zero cuts just asks for a word.
+
+There are three useful operations on such trees. One can keep a fixed
+sublist of the cuts, making arbitrary choices at the other cuts. One can
+prepend a fixed prefix or add a completion chosen separately for each
+result. One can concatenate a tree on a projection with a tree in
+the fibre of each result of the first tree. These observations apply to
+lexicographic products of the codes, with restrictions depending on
+the previous factors. They preserve comparisons of internal priorities,
+since extending a word translates its internal priorities by a common
+constant. A boundary after the last coordinate of an earlier subtree
+does not contribute to a separation internal to that subtree.
+
+We use the following elementary facts about order types.
+\begin{enumerate}
+\item A finite union of sets of types less than \(\om^\sigma\) has type
+less than \(\om^\sigma\), even with interlacing. Indeed, in a finite
+partition of \(\om^\sigma\) some class has full type. For a successor
+exponent use \(\om\) successive blocks of the preceding type and
+induction. For a countable limit use a sequence of blocks of increasing
+cofinal types and the same argument. An \(\om\)-sum of types less than
+\(\om^\sigma\) has type at most \(\om^\sigma\), by the finite partial
+sums.
+\item If the possible \(i\)-th factors after each fixed prefix of
+\(i-1\) factors have type at most \(\om^{a_i}\), the whole family
+has type at most
+\begin{equation}\label{product}
+                         \om^{a_m+\cdots+a_1}.
+\end{equation}
+This follows by summing the bounds for the fibres, starting at the
+last factor.
+\item A prefix-free family of finite integer words with no infinite
+branch and of type at least \(\om^r\), for finite \(r\), realizes
+\(r\) cuts without further restrictions. Induct on \(r\), starting
+with nonemptiness. At a prefix of type at least \(\om^r\), \(r>0\),
+infinitely many immediate extensions of type at least \(\om^{r-1}\)
+suffice, by induction. If there are only finitely many, the other
+extensions together have type at most \(\om^{r-1}\). One exceptional
+extension must retain type at least \(\om^r\). Fix it and repeat without
+using a cut. This descent must stop.
+\end{enumerate}
+
+\subsection{Two operations on requirements}
+In an interval \((\theta,\theta+\kappa]\), work in \(C_{\theta+\delta}\)
+for \(0\le\delta\le\kappa\), with our fixed sequences at limits.
+Consider a requirement \(P\) that can be tested in any of these codes,
+using the code as a subtree. Let \(B(P)\) ask for two successive
+groups satisfying \(P\) in two distinct children of a common node of
+successor label above \(\theta\). The node and the children may vary
+with the result of the choices. The tree of choices need only realize
+the indicated property of its resulting words.
+
+\begin{lem}[Binary branching]\label{branch}
+Suppose all families failing to realize \(P\) in the interval have
+type at most \(\om^A\), with \(A>0\) and \(\om^\theta\le A\).
+A family in \(C_{\theta+\delta}\) failing to realize \(B(P)\)
+has type at most
+\[
+           \om^{E_\delta},\qquad
+           E_\delta=A\cdot\om\cdot(1+\delta).
+\]
+The bounds are uniform in the initial lower bound on integers.
+\end{lem}
+
+\begin{proof}
+Induct on \(\delta\). At zero use the total type \(H(\theta)\).
+At a limit fix the first integer and use the induction hypothesis.
+Each exponent occurring is strictly below \(E_\delta\). Sum over
+the first integer.
+
+For a successor \(\delta+1\), fix the first integer \(m\) and expose
+the \(m\) factors of \(C_{\theta+\delta}\) from left to right. At each
+extendible prefix of complete factors put a bit equal to one if the
+remaining fibre can realize \(P\) in a single remaining factor, and
+zero otherwise. The bit cannot increase and is zero at the end.
+Partition into the finitely many possible bit sequences.
+
+Within one class and after any fixed prefix, suppose the next bit does
+not change. The projection onto the next factor cannot realize \(P\).
+When the current bit is zero this follows by extending arbitrarily.
+When it is one, such a realization could be followed by one in the
+remaining factors, in the original fibre after each choice, giving
+\(B(P)\) at the root. The factor in that remaining fibre need not be
+the same for all results. At a drop of the bit, the next projection
+still cannot realize \(B(P)\) internally, since it could then be
+extended in the class.
+
+There is at most one drop. The exponent in~\eqref{product} is at most
+\(E_\delta+A\cdot m\), because \(A\cdot\om\) absorbs every
+\(A\cdot j\) on its left, \(j<\om\). This is strictly below
+\(E_\delta+A\cdot\om=E_{\delta+1}\). Take the finite union and then
+sum over the first integer.
+\end{proof}
+
+Suppose now that \(\theta>0\), \(\kappa>0\), and
+\begin{equation}\label{width}
+                    \sigma<\theta\implies\sigma+\kappa\le\theta .
+\end{equation}
+This holds at each relevant boundary of the expanded Cantor normal
+form since the last term already adjoined is at least the next term.
+Indeed if \(\theta=\theta_0+\om^\rho\) and \(\kappa\le\om^\rho\),
+use monotonicity for \(\sigma<\theta_0\), and additive
+indecomposability in the last term otherwise.
+
+The \emph{base blocks} in \(C_{\theta+\delta}\) are the subtrees rooted
+at nodes of label \(\theta\). They are disjoint and every path passes
+through one, by the choice at limits. For a requirement \(P\) in
+\(C_\theta\), let \(P^{[k]}\) ask for \(k\) successive groups
+satisfying \(P\) in distinct base blocks.
+
+\begin{lem}[Separated groups]\label{groups}
+Put \(N=\om^\theta\). Suppose that failure of \(P\) in \(C_\theta\)
+bounds the type by \(\om^R\), \(0<R<N\).
+Failure of \(P^{[k]}\), \(k\ge1\), in \(C_{\theta+\delta}\)
+bounds it by
+\[
+             \om^{N\cdot(k-1)+F_\delta},\qquad
+             F_\delta=R\cdot\om^\delta .
+\]
+In particular at \(\delta=\kappa\) the exponent is at most
+\(N\cdot k<\om^{\theta+\kappa}\).
+\end{lem}
+
+\begin{proof}
+If \(\sigma\) is the leading exponent of \(R\), then
+\(F_\kappa=\om^{\sigma+\kappa}\le N\) by~\eqref{width} and
+\(F_\delta<N\) for \(\delta<\kappa\). Induct on \(\delta\)
+simultaneously for all \(k\). At zero there is a single base block.
+For \(k=1\) use the hypothesis, and for larger \(k\) use the total type.
+At a limit proceed as in Lemma~\ref{branch}.
+
+Fix the first integer \(m\) in the successor step. At an extendible
+prefix of complete factors, let \(d\) be the greatest number of
+groups that can be realized in its remaining fibre. Since \(k\)
+groups are impossible, \(0\le d<k\). This integer is nonincreasing
+and ends at zero. Partition according to its sequence of values.
+At a drop from \(d\) to \(d-t\), including \(t=0\), the corresponding
+projection within a class cannot realize \(t+1\) groups. Otherwise
+concatenation with \(d-t\) groups in the original remaining fibres
+would realize \(d+1\).
+The bound for this factor has exponent \(N\cdot t+F_\delta\)
+by induction. The drops sum to at most \(k-1\).
+In~\eqref{product} each nonzero \(N\cdot t\) absorbs any finite
+sum of preceding \(F_\delta\)'s. Thus the exponent is bounded by
+\[
+ N\cdot(k-1)+F_\delta\cdot m
+       < N\cdot(k-1)+F_{\delta+1}.
+\]
+Finite unions and the sum over \(m\) finish the induction.
+\end{proof}
+
+We will use the following consequence of Lemma~\ref{branch}.
+If \(\kappa=\om^\rho\) and \(0<\rho<\om^\rho\), then
+\(1+\kappa=\kappa\). Starting with \(A=\om^\theta\), \(j\)
+applications give the failure exponent at most
+\begin{equation}\label{margin}
+ \om^\theta(\om\cdot\kappa)^j
+     =\om^{\theta+(1+\rho)\cdot j}
+     <\om^{\theta+\kappa}.
+\end{equation}
+Here \(j\) is finite. The inequality follows from \(1+\rho<\kappa\)
+and additive indecomposability. This strict inequality is the reason
+for the non-fixed-point condition.
+
+\subsection{The three extractions}
+A full binary branching requirement of depth \(j\) allows the
+extraction of any plane binary shape of height at most \(j\).
+Embed the two subshapes in the two halves inductively and keep
+a single terminal group where the desired shape has a leaf.
+A split has greater priority than every split below it. Among
+incomparable splits the earlier one in preorder has greater priority.
+
+\begin{prop}\label{negative}
+If any \(x\in\{\xi,\eta,\zeta\}\) satisfies \(0<x<\om^x\), then
+\(\fail{H(\gamma)}\).
+\end{prop}
+
+\begin{proof}
+Let \(S\subseteq C_\gamma\) have full order type. We give the
+requirements forcing each row of Table~\ref{tab:negative} in the
+corresponding case.
+
+\smallskip
+\noindent\emph{First band.}
+Start with a single arbitrary cut. Failure bounds the type by \(\om\)
+on every \(C_\delta\), \(\delta\le\lambda\), by the elementary
+cut observation. Apply binary branching four times with \(\theta=0\)
+and use~\eqref{margin} with \(\rho=\xi\). Apply Lemma~\ref{groups}
+at \((\lambda,\mu)\) with \(k=3\), and then at
+\((\lambda+\mu,\nu)\) with \(k=2\). In each of two upper groups
+we now have three base blocks, each with binary depth four.
+
+For \(X\) use respectively \(4,1\) cuts in two distinct base blocks
+of the first upper group and \(1,4\) in two of the second.
+The four-cut shapes are
+\[
+                  ((1,(2,3)),4),\qquad (1,((2,3),4)).
+\]
+For \(Y\) use just one upper group, with \(1,7,1\) cuts in its three
+blocks. The middle seven have shape
+\[
+                  (((1,2),3),(4,(5,(6,7)))).
+\]
+These choices give~\eqref{ord1}.
+
+\smallskip
+\noindent\emph{Second band.}
+Avoiding three cuts in \(C_\lambda\) gives type less than \(\om^3\).
+Use Lemma~\ref{groups} at \((\lambda,\mu)\) with \(k=1\).
+Thus throughout the interval failure to find the three cuts in a
+single base block bounds the type by \(\om^{\om^\lambda}\).
+Apply binary branching three times above \(\lambda\), using
+\eqref{margin} with \(\rho=\eta\), and take three groups at the
+last boundary.
+For \(X\) take \(3,1\) cuts in two base blocks of the first group,
+one cut in the second group, and \(1,3\) in the third.
+For \(Y\) use a single upper group with six base blocks of shape
+\[
+                     (((1,2),3),(4,(5,6)))
+\]
+and take \(1,1,2,2,1,1\) cuts, respectively. The root split in this
+shape is \(y_4\). The other indicated comparisons in~\eqref{ord2}
+follow on the two sides.
+
+\smallskip
+\noindent\emph{Third band.}
+Avoiding sixteen cuts in \(C_\lambda\) bounds the type by \(\om^{16}\).
+Apply Lemma~\ref{groups} with \(k=16\) at \((\lambda,\mu)\).
+Call the new requirement \(T\). Failure gives exponent at most
+\(\om^\lambda\cdot16<\om^{\lambda+\mu}\).
+In the last interval first ask for \(T\) in one base block, then use
+binary branching five times, by~\eqref{margin} with \(\rho=\zeta\).
+For \(X\) take seven blocks of \(C_{\lambda+\mu}\) with shape
+\[
+                   ((1,2),(3,(((4,5),6),7)))
+\]
+and with \(3,2,1,5,1,1,3\) cuts respectively. For \(Y\) use shape
+\(((1,2),3)\) with \(7,1,7\) cuts. In each of these blocks split
+the cuts at the band 2 separations of the table into groups in
+distinct \(C_\lambda\) blocks. Within such a group every separation
+has band 1. The two preorders of upper splits give~\eqref{ord3}.
+
+\smallskip
+In each case the required systems for \(X\) and \(Y\) exist in any
+full-type subfamily, since the final failure bound is strictly below
+\(H(\gamma)\). Separations in different base blocks of a common
+group have the indicated band by construction. All first cuts
+are preceded by a nonempty prefix since the system descends at
+least one level before making its first cut.
+
+Fix the prefix preceding the first cut of the \(X\) system.
+Restrict \(S\) for the \(Y\) system to words whose first integer
+exceeds this entire prefix. Only finitely many initial blocks of
+smaller type have been removed, so this family still has full type.
+Fix its prefix preceding the first cut. Now alternate the choices
+in the two systems, each time choosing the next integer beyond
+everything written so far, and appending the fixed continuation to
+the next cut or the end. The numbers of cuts differ by one.
+This gives exactly~\eqref{runs} and a blue edge in \(S\).
+Lemma~\ref{noTriangle} completes the proof.
+\end{proof}
+
+\begin{remark}\label{four}
+For the known negative result with at least four terms, group everything
+but the last three into a positive prefix \(\theta\) and use four bands.
+Take \(n=6\), \(X=\wrd{11421}\), \(Y=\wrd{1323}\), with no priority
+comparisons. The same finite test on bands alone gives no triangle.
+Start with three cuts in \(C_\theta\), and apply Lemma~\ref{groups}
+with \(k=2,3,2\) at the last three boundaries. These suffice since
+the grouping of cuts, from the outermost to the innermost blocks,
+is \([[[3]],[[1,2]]]\) and \([[[2],[1,1],[1]]]\), respectively.
+This argument, including an arbitrary prefix before the last four
+terms, is formalized in \code{Cuatro.lean}.
+\end{remark}
+\section{Coordinating three pairs of finite trees}\label{sec:words}
+
+A selection tree is a finite plane tree all of whose leaves have
+depth three. Unary nodes are allowed. For successive leaves write
+down the height of their least common ancestor, measured upwards from
+the leaves. The resulting word in \(\{1,2,3\}\) determines the tree. To recover it,
+split at the 3's, then at the 2's, and finally at the 1's, keeping
+unary levels. For two leaves which are not successive the height of
+their least common ancestor is the maximum of the intervening letters.
+Restriction to a nonempty subset of leaves preserves all ancestors of
+the retained leaves. We also allow the empty selection.
+
+In a pair of selections let the smaller have \(n\) leaves and the
+larger \(n-1\), where \(n\ge2\). Interleave the separation words as
+\[
+            w=x_1 y_1 x_2 y_2\cdots x_{n-2}y_{n-2}x_{n-1}.
+\]
+Every nonempty odd word over three letters arises in this way.
+Call this the \emph{interior} case. The case \(n=1\) is treated
+separately. The \emph{exterior} case has equal numbers of leaves.
+
+\begin{defn}
+Use three pairs \(AB,AC,BC\) on \(A<B<C\). A leaf of a selection
+is a mark for its pair. A coordination consists of a common selection
+tree at each vertex and a chronological list of events satisfying the
+following rules.
+\begin{enumerate}
+\item The two selections at a vertex are restrictions of the common
+tree. Its leaves are the union of their marks. A leaf belonging to
+both views is a \emph{double}. Other marks are simple.
+\item Each vertex emits its marks in order, followed by its
+termination. In a pair the events visible to it are its own marks
+and both terminations. The turns alternate from the smaller vertex.
+A visible mark hands over the turn in that pair. A vertex can act
+only when it has the turn against every other unfinished vertex.
+A termination removes the vertex.
+\end{enumerate}
+The cost is the total number of doubles at all three vertices.
+Terminations do not count.
+\end{defn}
+
+In the interior case the order of termination is \(C,B,A\).
+Initially the order of turns is \((A,B,C)\). Given order
+\((a,b,c)\), the first mark of \(a\) can be simple for \(b\),
+giving \((b,a,c)\), or double, giving \((b,c,a)\). A simple mark
+for \(c\) would produce a cycle and no possible next move. After
+the first termination there is only one pair to consider.
+
+\begin{thm}[Finite coordination lemma]\label{wordlemma}
+Every nonempty odd word in \(\{1,2,3\}\), used on all three pairs,
+has a coordination of cost at most \(15\). This bound is best possible.
+\end{thm}
+
+The computer-assisted proof is given in Section~\ref{sec:cert}.
+Only finiteness of a uniform cost bound is used in the ordinal
+argument. In particular the sizes of the selection trees are not
+bounded.
+
+\subsection{A physical description}\label{sec:physical}
+A useful equivalent description is a list of actions \((v,h)\)
+with \(v\in\{A,B,C\}\), \(1\le h\le3\), and no two consecutive
+actors equal. The last action of each actor is its termination.
+Project to a pair by deleting the third actor and coalescing
+consecutive actions of the same actor, taking their maximum height.
+The resulting runs must alternate from the smaller actor, with
+heights given by
+\begin{equation}\label{physical}
+                          44w44 .
+\end{equation}
+Here 4 stands for an arbitrary height. For an odd \(w\) the list
+starts and ends with the smaller actor.
+
+To see the equivalence, a physical mark at \(v\) is visible for
+the partner \(u\) if \(u\) acts between that mark and the next
+action of \(v\). It then ends a run in that projection. Conversely
+in any legal coordination a mark for \(u\) requires the intervention
+of \(u\) before \(v\) acts again. For a simple mark, a partner to
+whom the turn was not given cannot intervene. The first physical
+actor in a pair is the smaller one. At every step of a physical
+list as in~\eqref{physical}, the next actor of each uncompleted pair
+is the actor of its next projected run, or of its run still in
+progress. Thus each action respects both turns.
+
+Assign to each action of a vertex the height of the gap immediately
+before it in its own list of marks, with an arbitrary height for the
+first action and the termination. The maximum in a projected run
+is exactly the required separation between two successive visible
+marks of this vertex, apart from the free ends. Conversely the
+physical heights between marks determine a common selection tree
+by the splitting rule above. The same argument shows that for a
+fixed order of marks one may give each physical gap the minimum of
+the two bounds that apply to it, with a missing bound read as 3.
+If this choice fails to attain some required maximum, every choice
+fails.
+
+If \(m=|w|+4\) and \(s\) is the number of physical actions, the cost
+is \(3m-s-3\). Indeed each physical action belongs to one or both
+views as a run ending. The three terminations count twice and are
+then discounted. Reversing the action list reverses \(w\) in all
+projections and preserves the cost. Terminations in the reversed
+list are interpreted afresh.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\begin{remark}[An example of the three readings]\label{example:four}
+For \(X=\wrd{131}\), \(Y=\wrd{22}\), the required word is
+\(w=\wrd{12321}\). Write an action as the actor followed by the
+height. The following list has four doubles, underlined.
+\[
+\begin{array}{@{}*{10}{c}@{}}
+ A3&B3&A1&\underline{B2}&A3&C3&A1&C2&\underline{A3}&C2\\
+ B1&\underline{C2}&B2&\underline{A1}&B3&C2&B1&C3&B3&A3
+\end{array}
+\]
+Number the actions from 1 to 20, reading across each row. The
+entries below give the indices in each projected run.
+\[
+\begin{array}{c|ccccccccc}
+ AB&1&2&3&4&5,7,9&11,13&14&15,17,19&20\\
+ AC&1,3,5&6&7&8&9&10,12&14&16,18&20\\
+ BC&2,4&6,8,10&11&12&13,15&16&17&18&19
+\end{array}
+\]
+In \(AB\), for instance, the run at \(5,7,9\) has maximum 3.
+In \(AC\) the height 1 at 7 stands alone. Taking maxima in the
+middle five columns gives \(\wrd{12321}\) in all three rows.
+The cost formula gives \(3\cdot9-20-3=4\).
+\end{remark}
+\end{minipage}\par\smallskip
+
+
+\subsection{Short and exterior cases}\label{sec:short}
+With one mark on the smaller vertex and none on the larger, let
+\(A\) emit a double and \(B\) mark for \(C\). Terminate in the
+order \(C,B,A\). With no marks in the exterior case terminate in
+the order \(A,B,C\). For positive exterior counts \(m,n,p\) in
+the pairs \(AB,AC,BC\), respectively, the two selections at each
+vertex can be joined along one path. Identify the last leaf for
+the smaller partner with the first for the larger partner, merging
+their paths from the root. Place private children before and after
+the common child as appropriate. The lists, with \(D\) denoting
+a double, are
+\[
+        A:B^{m-1}DC^{n-1},\quad
+        B:A^{m-1}DC^{p-1},\quad
+        C:A^{n-1}DB^{p-1}.
+\]
+Read \(m-1\) rounds of \(A,B\), the doubles of \(A,B\), then
+\(n-1\) rounds of \(C,A\) and the double of \(C\). Terminate \(A\),
+read \(p-1\) rounds of \(B,C\), and terminate \(B,C\).
+This is a coordination for arbitrary shapes and the counts need
+not be equal across the three pairs.
+
+\section{Finite records and independent completions}\label{sec:records}
+
+The word lemma deals with three identical copies. In the application
+the three pairs result from independent plays, in general with
+different words and numbers of marks. We next specify the finite
+information needed to combine them. Fix a cost bound \(D\ge3\),
+and set
+\[
+                          L=2D+10,\qquad K=4L+2 .
+\]
+The values \(D=15,L=40,K=162\) suffice.
+
+For every ordered pair of selections as above choose a coordination
+of three identical copies, using Theorem~\ref{wordlemma} or
+Section~\ref{sec:short}. This is a finite choice at each pair,
+made once and for all, for instance by an enumeration. Each
+coordination is a witness for all three roles. It has a time record
+and three trees, each tree carrying two views.
+
+\subsection{Time records}
+An event specifies an actor and the pairs that observe it, and
+whether it is a termination. The state records the unfinished
+vertices and the turn in each of their pairs. Put each double
+and each termination in its own block. All other blocks are
+maximal strings of simple marks. Each such string is owned by
+one pair by the turn rule. Equivalently, three consecutive actions
+with three distinct actors force the first to be a double or a
+termination. There are at most \(D+3\) distinguished events and
+at most \(D+4\) intervening nonempty strings, even with the two
+end strings. The number of blocks is strictly below \(L\).
+
+The time record gives the sequence of blocks, its state at the
+end of each block, and either the exact distinguished event or the
+owner of a simple block. This is finite information. For three
+witnesses with the same time record, take each simple block from
+the witness supplied by its owner and each distinguished event
+once. The states agree at both ends of every block, so the result
+is legal. Its projection to each pair is exactly that of the
+witness supplied by that pair.
+
+\subsection{Tree descriptions}\label{sec:slots}
+A signal consists of an event and the number of its time block.
+We also call that number its time. In the list at a vertex, times are
+nondecreasing. Two distinct occurrences at the same time are repetitions
+of a single private signal. In particular, two distinct marks seen by
+opposite views at that vertex have different times.
+
+Here is a finite syntax for each view of the tree at a vertex.
+At a leaf its description is its signal. At each higher level use
+an ordered row of \(K-1\) slots. A slot is one of the following.
+\begin{enumerate}
+\item It can be vacant.
+\item It can stand for one child, with a specified description
+one level lower.
+\item It can stand for a positive number of children, all with
+a specified description one level lower.
+\end{enumerate}
+A description fits a selection and a list of signals if expanding
+the rows recursively gives that selection with that list at its leaves.
+An empty selection at the root is allowed. For a description \(T\),
+write \(Z(T)\) for its set of signals, ignoring multiplicities.
+Call a signal private to a view if its actor is the given vertex
+and its mark is seen by that view alone. Say \(S<T\) for sets of
+signals if the time of each member of \(S\) is strictly less than
+the time of every member of \(T\).
+
+Call two descriptions at a vertex \emph{compatible} by the following
+recursive rules. At a leaf there must be one and the same double.
+In the rows at a common node, at each position either both slots are
+vacant, both specify one child with compatible descriptions, or
+one is vacant and the other specifies a positive repetition using
+only private signals of that view. In addition, the signals of any
+slot must precede all signals in strictly later slots of the other
+view. This is imposed in both directions.
+
+\begin{lem}\label{taglemma}
+At every vertex of a witness the two labelled selections admit
+compatible descriptions. They use only the signals of the corresponding
+view. At each node at most \(2L\) slots are needed.
+\end{lem}
+\begin{proof}
+At a common node scan the physical children having marks. For each
+child let \(i\) be the first time of a mark below it. Give it key
+\(2i\) if all its marks have time \(i\), and \(2i+1\) otherwise.
+The keys are nondecreasing. If a key occurs twice, it is even and
+every mark below the children with this key has the same private
+signal. This follows from the order of the times and the singleton
+blocks for doubles. All the children with a given key are consecutive.
+
+A group of children with one repeated key thus gives one repetition
+slot in a single view. A common description for them is obtained by
+using just one repetition slot at every lower node, ending in the
+same private signal. This fits any nonempty shape all of whose leaves
+have that signal. A single child with marks of only one view uses a
+repetition slot of multiplicity one. In that view use a description
+of its tree obtained by the same grouping rule. A child with marks
+for both views uses a common slot. Apply induction within that child.
+At a physical leaf seen by both views the signal is a double.
+Earlier children have strictly earlier times than later children
+when comparing opposite views. Thus the required precedences hold.
+There are at most \(2L\) keys. Pad with vacancies on the right.
+\end{proof}
+
+A \emph{type} consists of a time record, the three termination
+signals and a compatible pair of descriptions at each vertex.
+All marks at a vertex must precede its termination. These data
+range over a finite set regardless of the shape sizes.
+Say that a type \emph{covers} a pair of selections \(X,Y\) if there
+is a legal history with this time record and these terminations such
+that for each role the prescribed views fit \(X,Y\), in that order,
+with the marks of that role. The physical description, the word lemma
+and Lemma~\ref{taglemma} prove that every pair with the required
+numbers of leaves is covered. The cases in Section~\ref{sec:short}
+use at most three doubles.
+
+\begin{lem}[Mixing]\label{mixing}
+Suppose three pairs independently supply projections of legal histories
+of one type. There is a complete legal history with all three supplied
+projections. At each vertex its local list is obtained by merging the
+two lists by time, identifying simultaneous occurrences from opposite
+views.
+\end{lem}
+\begin{proof}
+Use the block exchange above. Only one view at a vertex can contribute
+to a given simple block. Each distinguished event at that vertex is
+the same in both lists. These are exactly the rules for the indicated
+merge. In particular the two views need not contribute the same
+numbers of private marks as in any one of the three witnesses.
+\end{proof}
+
+\begin{lem}[Initial segments]\label{prefix}
+Suppose two histories of events obey the turn rules, and at each
+vertex the event list of the first is an initial segment of that
+of the second. Then the first history is itself an initial segment
+of the second.
+\end{lem}
+
+\begin{proof}
+At most one unfinished vertex can have the turn against every other
+unfinished vertex. If the first history is nonempty, both histories
+start with this vertex, and its own initial segment specifies the
+same event, including the pairs that observe it. Cancel that event
+and repeat from the identical new state.
+\end{proof}
+
+Thus one can prove absence of a deadlock by producing a complete
+mixed history extending the local lists at the current step.
+Different auxiliary completions may be used at different steps.
+\section{Orders and measures for the positive direction}\label{sec:orders}
+
+Assume henceforth that each of \(\lambda,\mu,\nu\) in~\eqref{three}
+is \(1\) or a countable epsilon number. The positive result for the
+whole family will be
+\begin{equation}\label{positive}
+                         \partn{H(\gamma)} .
+\end{equation}
+We build an order in three steps, introducing one level of the
+selection tree at each step. The outermost level is built last.
+The number of physical coordinates in a level can vary substantially.
+
+\subsection{Two operations}
+Start with the positive integers, of type \(H(0)=\om\). At a step
+let \(B\) be the order already constructed, of type
+\(b=\om^a\) where \(a=\om^\theta\) and \(\theta\) is the sum of
+the terms already used. Elements of \(B\) will be called children.
+
+For a term \(1\) choose an integer \(M\ge1\), then children
+\(v_0,\ldots,v_M\). Order first by \(M\), then lexicographically on
+the list of children. This \emph{ordinary operation} gives type
+\(b^\om=H(\theta+1)\).
+
+For a term \(e=\om^e\) start with residual ordinal \(r=e\). For
+each \(r>0\) write an integer \(n\in\N=\{0,1,\dots\}\) followed by
+a child \(v\in B\). Continue with residual \(r[n]\), stopping at zero.
+We use \(r[n]<r\) and require that
+\begin{equation}\label{cofinal}
+           t<r,\ N<\om\quad\Longrightarrow\quad
+                  \exists n>N\quad t\le r[n].
+\end{equation}
+At a successor one may always take its predecessor, and at a limit
+one may use an increasing cofinal sequence. This \emph{epsilon
+operation} uses the lexicographic order on \(n,v,n',v',\ldots\).
+The type starting at \(r\) is
+\(\om^{(a+1)r}\). Indeed, at zero there is just the empty list.
+For fixed first integer \(n\) the type is
+\(\om^{(a+1)r[n]+a}\). At a successor the largest block type
+occurs infinitely often. At a limit the block exponents are
+cofinal below \((a+1)r\) and every finite partial sum has type
+below \(\om^{(a+1)r}\). Finally,
+\[
+                (a+1)e=ae=\om^{\theta+e},
+\]
+by \(a\le a+1\le a\cdot2\) and \(2e=e\). This gives \(H(\theta+e)\).
+
+In both operations complete objects have uniquely parsed, prefix-free
+codes in finite words of integers. There is no infinite physical word
+with every prefix extendible. In the ordinary case the number of
+children is fixed by the first integer. In the epsilon case each
+successive child must finish by induction on the number of operations,
+and an infinite succession of finished children would give an infinite
+descent of ordinals.
+
+\subsection{Normalizing the colouring}
+For each countable \(\tau=\om^u\),
+\[
+                         \tau\cdot\tau\to(\tau,3)^2 .
+\]
+To prove this in the absence of a blue triangle, divide the order
+into \(\tau\) successive blocks of type \(\tau\). A blue
+neighbourhood is red. If its intersection with any block contains a
+copy of \(\tau\), we are done. Otherwise choose a point in each
+block red to all previously chosen points, using a natural-number
+enumeration of the blocks. Only finitely many neighbourhoods are
+excluded at a time, so they cannot exhaust a block. Restoring the
+order of the blocks gives the red copy.
+
+The blocks of the final order indexed by their first integer have
+types \(\om^{u_j}\) with \(u_j<\om^\gamma\).
+Reserve successive intervals of types \(\om^{u_j+u_j}\).
+Each finite sum of these types is below \(H(\gamma)\) and the total
+is at most \(H(\gamma)\). In a colouring without a blue triangle,
+the preceding observation gives a red copy of each required block
+in its interval. Transport the colours to our model. It now suffices
+to handle a colouring in which any two distinct objects with equal
+first integer are red.
+
+\subsection{Iterated ultrafilters}
+A set is \emph{large} for an ultrafilter if it belongs to it.
+Write \(f_*U\) for push-forward by inverse images. Given
+ultrafilters \(V_z\) on a common set and an ultrafilter \(U\) on
+the set of parameters \(z\), write
+\[
+          A\in\lim_{z\to U} V_z
+             \quad\Longleftrightarrow\quad
+          \{z:A\in V_z\}\in U .
+\]
+Thus a large test on the result of successive choices is imposed
+by a large test on the first choice and, after it has been made, a
+large test on the next choice. We will never interchange the order
+of two ultrafilter quantifiers. Values of functions off large sets
+can be filled in arbitrarily.
+
+The reference ultrafilter for the initial order is a free
+ultrafilter \(\U\) on the positive integers. The reference
+ultrafilter of \(B\) at a later step is denoted by \(\E\). In an
+ordinary operation, first choose \(M\) by \(\U\), then the
+\(M+1\) children by successive \(\E\)-quantifiers in their
+physical order. The reference ultrafilter for an epsilon operation
+will be defined in Section~\ref{sec:completion}.
+
+\section{A tower over an epsilon operation}\label{sec:tower}
+
+Fix the child order \(B\) with its reference ultrafilter \(\E\).
+A \emph{complete prefix} \(p\) is a list of zero or more whole
+pairs \((n,v)\) of the epsilon operation. Its residual is \(r(p)\).
+An \emph{entry} \(q=p\cat n\), with \(r(p)>0\), is a position
+just before a child, including its announcing integer. After that
+child the residual is \(s(q)=r(p)[n]\), independently of the child.
+Write \(q\cat v\) for the complete prefix so obtained. An entry
+is \emph{beyond \(N\) from \(p_0\)} if it extends the complete prefix
+\(p_0\) and the first new integer after that prefix exceeds \(N\).
+
+Construct the following spaces recursively.
+\begin{itemize}
+\item \(X_0\) is the space of entries, each located at itself.
+\item A state \(x\in S_d(p)\), \(d\ge1\), is an ultrafilter on
+\(X_{d-1}\) concentrated, for each \(N\), on elements located
+beyond \(N\) from \(p\).
+\item For \(d\ge1\), an element \(y\in X_d\) consists of its
+projection \(z=\pi y\in X_{d-1}\), located at \(q\), and a map
+\(v\mapsto y[v]\) assigning to each \(v\in B\) an ultrafilter on
+\(X_{d-1}\). The location of \(y\) is \(q\). For \(\E\)-almost
+all \(v\) require
+\[
+              y[v]\in S_d(q\cat v),\qquad
+              \pi_*y[v]=z[v]\quad\text{if }d\ge2 .
+\]
+Put \(U(y)=\lim_{v\to\E}y[v]\).
+\end{itemize}
+
+For a state of degree \(d\ge2\) let \(\pi x=\pi_*x\).
+Projection preserves locations and the conditions on them. In
+particular
+\begin{equation}\label{project}
+                    U(\pi y)=\pi_*U(y)\qquad(d\ge2).
+\end{equation}
+For any finite number of projections we can require all the
+identities for the maps at the actual child \(v\) simultaneously.
+
+\subsection{Capacity}
+Write \(c(x)\ge\rho\) for the following relation, defined by
+recursion on the ordinal \(\rho\). No largest capacity is needed.
+For \(y\in X_d\), \(d>0\), let \(c(y)\ge\rho\) mean
+\(c(y[v])\ge\rho\) for \(\E\)-almost all \(v\). In degree zero
+put \(c(q)=s(q)\). For \(x\in S_d(p)\), \(d\ge1\), require
+\begin{equation}\label{cap}
+\begin{split}
+ c(x)\ge\rho\quad\Longleftrightarrow\quad
+ &\text{for each }\sigma<\rho\text{ and each }A\in x
+     \text{ there is }y\in X_d\\
+ &\text{with }c(y)\ge\sigma,\quad \pi y\in A,\quad A\in U(y).
+\end{split}
+\end{equation}
+The last two conditions allow a choice to be read either as the
+next selected child or as part of a longer answer that skips it.
+
+\begin{lem}\label{capacity}
+Let \(F_0(\rho)=\rho\) and
+\(F_d(\rho)=F_{d-1}(\om^\rho)\) for \(d\ge1\).
+If \(d\ge1\) and \(r(p)\ge F_d(\rho)\), then some state
+in \(S_d(p)\) has capacity at least \(\rho\).
+In particular every finite positive degree at the empty prefix
+admits capacity at least \(e\).
+\end{lem}
+
+\begin{proof}
+At fixed \(d\) call \(A\subseteq X_{d-1}\) \emph{bad of weight
+\(\sigma\)} if no \(y\in X_d\) has the three properties on the
+second line of~\eqref{cap} for \(A,\sigma\).
+A state has capacity at least \(\rho\) exactly when it contains
+no bad set of weight below \(\rho\).
+
+Induct on \(d\), using the actual residual for degree zero.
+It suffices to show that the set of locations beyond any one
+threshold from \(p\), pulled back to \(X_{d-1}\), cannot be
+covered by finitely many bad sets \(A_i\) of weights
+\(\sigma_i<\rho\). Indeed the threshold conditions are nested
+and the complements of all the bad sets in question can then
+be adjoined to them and extended to an ultrafilter.
+
+Suppose there is such a cover. Give it complexity
+\[
+                      C=\mathop{\#}_i\om^{\sigma_i}<\om^\rho ,
+\]
+where \(\#\) denotes natural sum. Replacing one term by finitely
+many terms with strictly smaller exponents decreases \(C\).
+Choose an immediate entry \(q=p\cat n\) above the threshold with
+\(s(q)\ge F_{d-1}(C)\), possible by~\eqref{cofinal} since
+\(F_{d-1}(C)<F_d(\rho)\).
+If \(d=1\) put \(z=q\). Otherwise, for each child \(v\) use
+induction at \(q\cat v\) to obtain a state of degree \(d-1\)
+and capacity at least \(C\). These states and their successive
+projections form an entry \(z\in X_{d-1}\) at \(q\) with
+\(c(z)\ge C\). More explicitly, the states are the continuation
+map at the top level, their projections give the map at the next
+level, and one ends with the location \(q\) itself.
+
+In the descent keep an entry \(z\) of degree \(d-1\), of capacity
+at least the current complexity, covered by the current family.
+When \(d>1\) the initial cone may have been restricted further
+by \(\pi z\in D_0\), with \(D_0\in U(z)\). The cover is required
+on the cone with that restriction. Initially \(D_0\) is the whole
+space. In degree one the restrictions will just be successive
+extensions and thresholds. Write \(q\) for the current location.
+
+Choose \(i\) with \(z\in A_i\). For \(d>1\), for almost every child
+\(v\) there is no \(w\in S_d(q\cat v)\) such that
+\[
+                 \pi w=z[v],\qquad c(w)\ge\sigma_i,
+                    \qquad A_i\in w .
+\]
+Otherwise, choosing these states on a large set of children gives
+\(y\) with \(\pi y=z,\ c(y)\ge\sigma_i,\ A_i\in U(y)\),
+a contradiction. For \(d=1\) use the same argument without the
+projection condition. Choose a child where there is no such state,
+retaining for \(d>1\) the conditions \(D_0\in z[v]\),
+\(z[v]\in S_{d-1}(q\cat v)\), and \(c(z[v])\ge C\).
+
+If \(d>1\), failure of the ultrafilter extension property gives
+\(D\in z[v]\), which we may shrink inside \(D_0\), and finitely
+many bad sets \(B_j\) of weights below \(\sigma_i\) such that
+\begin{equation}\label{badcover}
+                 A_i\cap\pi^{-1}(D)\subseteq\bigcup_j B_j .
+\end{equation}
+Indeed, without~\eqref{badcover} the preimages of members of
+\(z[v]\), the set \(A_i\), and the complements of all those bad
+sets would have the finite intersection property. An extending
+ultrafilter would project to \(z[v]\), hence satisfy the required
+location and threshold conditions automatically.
+For \(d=1\) replace \(\pi^{-1}(D)\) by the cone beyond some
+threshold from \(q\cat v\).
+
+Replace \(A_i\) by the \(B_j\) and write \(C'<C\) for the new
+complexity. For \(d>1\), shrink \(D\) further to require an extension
+of \(q\cat v\). Apply~\eqref{cap} to \(z[v]\), \(D\), and \(C'\)
+to obtain \(z'\in X_{d-1}\) of capacity at least \(C'\), with
+\(\pi z'\in D\) and \(D\in U(z')\). This restores the invariant,
+since the new cover holds on the original cone restricted by \(D\).
+For \(d=1\), use \(s(q)\ge C>C'\) and~\eqref{cofinal} to choose
+a new entry leaving residual at least \(C'\) beyond the new threshold.
+The new cone lies in the preceding one.
+
+An empty cover cannot cover the current entry, and there is no
+infinite descending sequence of complexities. This proves the lemma.
+The last assertion follows from \(F_d(e)=e\).
+\end{proof}
+
+\subsection{Coherence}
+\begin{lem}\label{coherence}
+Projection to lower positive degrees preserves each capacity
+inequality. If \(x\) has degree \(d\ge2\) and \(c(x)\ge\rho\),
+then \(x\)-almost every \(y\in X_{d-1}\) has \(c(y)\ge\sigma\)
+for each fixed \(\sigma<\rho\). Moreover if \(c(x)\ge1\), then
+\begin{equation}\label{coherence-eq}
+                       \lim_{y\to x} U(y)=\pi x .
+\end{equation}
+\end{lem}
+\begin{proof}
+Induct on the capacity requested. For \(A\in\pi x\) use
+\eqref{cap} on \(\pi^{-1}(A)\) and project its witness using
+\eqref{project} and the inductive assertion on the continuation
+states. This also proves the assertion for entries by applying it
+at almost all children. Each member of \(x\) thus contains an
+entry of capacity at least \(\sigma\), giving the second assertion.
+If~\eqref{coherence-eq} fails, there is \(A\in\pi x\) with
+\[
+                   D=\{y:\pi y\in A,\ A\notin U(y)\}\in x .
+\]
+By~\eqref{cap} choose \(z\) with \(\pi z\in D\), \(D\in U(z)\).
+Then \(A\in U(\pi z)\) by~\eqref{project}, a contradiction.
+\end{proof}
+
+For \(0\le j<d\), let \(L_j(x)\) be \(x\) pushed to \(X_j\)
+by \(d-1-j\) projections. For \(y\in X_j\) and \(0\le i<j\),
+put \(L_i(y)=\lim_{v\to\E}L_i(y[v])\). If \(c(x)\ge d\),
+Lemma~\ref{coherence} applied to the state of degree \(j+1\)
+projected from \(x\) gives
+\begin{equation}\label{trans}
+             \lim_{y\to L_j(x)}L_i(y)=L_i(x)
+                     \qquad(0\le i<j<d).
+\end{equation}
+For \(1\le j<d\), \(L_j(x)\)-almost every entry has capacity at
+least \(j\).
+
+\subsection{Completions}\label{sec:completion}
+For every \(q\in X_0\) choose a complete list \(b(q)\) extending
+\(q\), including the child announced there. No further selections
+are made in this chosen completion. Put
+\[
+                             V(x)=b_*L_0(x).
+\]
+For a state at \(p\) this measure is concentrated on extensions of
+\(p\), with arbitrarily large first new integer. For each epsilon
+operation choose \(x_*\in S_K(\varnothing)\) of capacity at least
+\(e\) by Lemma~\ref{capacity}. Its reference ultrafilter is
+\(V(x_*)\). This completes the inductive definition of all the
+measures used for children.
+\section{Games, projections and coupling}\label{sec:games}
+
+The following formulation separates the choices of the physical
+objects from the rules for reading their marks. In particular it deals
+with selections whose final sizes depend on earlier numerical replies.
+
+\subsection{Processes}
+A process on one word is a well-founded tree of instructions. A
+return gives a value. A choice lets the Architect choose any of the
+specified continuations. A query with a filter \(F\) requests an
+answer \(v\), with a prescribed continuation for each answer. A
+mark emits a signal and continues. Processes are composed by replacing
+each return by a new process depending on the returned value. Nothing
+bounds the number of choices at a node.
+
+Call a set \emph{frequent} for \(F\) if it meets every member of \(F\).
+At a query the Architect offers a frequent set and the Builder chooses
+any answer from it. A position is favourable to the Architect if the
+terminal condition holds at a return, if some option is favourable at
+a choice, and if the favourable answers form a frequent set at a query.
+Equivalently the Architect can force the terminal condition. An empty
+choice is a loss. So is a query for the improper filter. For an
+ultrafilter, frequent and large are equivalent.
+
+In a \emph{duel} of two processes the first begins. Every mark switches
+the turn. A final return hands over the turn for the last time. Once
+one side has returned, the other must return without another mark.
+A move requiring a finished side to play loses. At the end an arbitrary
+condition on both returned values and both signal lists is checked.
+The two numbers of marks must be equal or the first must be greater
+by one. This game is well founded since each local process is, and
+a step descends in at least one process, leaving the other unchanged.
+
+A process with value in an order \(B\) \emph{transmits} a reference
+ultrafilter \(\E\) on \(B\) if every large test on the result can
+be maintained by the Builder. Precisely, propagate the test backwards,
+using all options at a choice, \(F\)-almost all answers at a query
+with \(F\), and passing unchanged through marks. We require that the
+propagated test hold at the start. In a favourable play any such test
+can be imposed on the process, since a frequent set stays frequent
+after restriction by a large set. This is an induction on the
+process, including the continuations after each change of turn.
+We can intersect finitely many such tests.
+
+\subsection{Reading a selection after the play}\label{sec:thinning}
+An \emph{auxiliary} process returns a physical value \(v\) and a finite
+shape \(m\) recording the marks that were actually emitted. Its marks
+need no labels. A view process returns just a physical value and emits
+labelled marks. Let \(R(m,l)\) be a rule admitting a signal list \(l\)
+for \(m\), with only finitely many possibilities for each \(m\).
+We will need the following precise notion of projection.
+
+While evaluating a process, regard a single turn of its opponent
+as an operation \(E\) on predicates of an external state \(z\).
+Given a predicate \(H\), \(E(H)(z)\) means that the opponent's turn
+can end in a state satisfying \(H\), with the same favourability
+convention as before. Here and in this definition the opponent is
+the other \emph{word}. The Architect controls both words.
+The state contains the other process and its history. It can also
+record that the other word has already finished. In the latter state
+\(E(H)\) is false. This operation is monotone and distributes over
+finite disjunctions, including the empty disjunction. Indeed, until
+the next mark or return the only operations are existential choices
+and frequency. If none of finitely many sets is frequent, the
+intersection of their large complements misses their union.
+
+For any such operation \(E\), write \([P]_E K(z)\) for the
+backward evaluation of a process \(P\), starting with an empty local
+history and the final condition \(K(v,l,z')\). A return \(v\)
+evaluates to \(K(v,[],z)\), choices and queries are as above, and
+a mark \(s\) followed by \(Q\) evaluates to
+\[
+  E\big([Q]_E((v,l,z')\mapsto K(v,s\cat l,z'))\big)(z).
+\]
+Here \(s\cat l\) places one signal at the front of \(l\).
+By induction this evaluation also preserves finite disjunctions of
+terminal conditions. For sequential composition the two local
+histories are concatenated.
+
+Say that \(P\) \emph{projects to} a view \(Q\) under \(R\) if, for
+every such \(E,K,z\),
+\begin{equation}\label{projection-game}
+ [P]_E\big(((v,m),h,z')\mapsto
+                \exists l\,(R(m,l)\land K(v,l,z'))\big)(z)
+              \ \Longrightarrow\ [Q]_E K(z).
+\end{equation}
+The auxiliary history \(h\) has already determined when the calls
+to \(E\) took place. The labels \(l\) on the left may be chosen
+retrospectively.
+
+\begin{lem}[Projection of a duel]\label{project-duel}
+Suppose the two auxiliary processes project to their respective
+views. If the Architect can force a terminal condition on both
+values with some admitted labelling of both shapes, then the
+Architect can force that condition in the duel of the two views.
+A finite choice of the terminal condition can also be fixed before
+the duel starts.
+\end{lem}
+\begin{proof}
+A duel can be evaluated one word at a time as above. When the
+active process returns, check the terminal condition immediately
+if the other has finished. Otherwise evaluate one turn of the other
+word, requiring it to return without a mark. This gives precisely
+the rules of the duel by induction on the two processes.
+For the first projection include the other word's optional final
+turn in \(K\). Once \(m\) is known, the disjunction over its allowed
+\(l\)'s can be moved out of that final turn by finiteness. Apply
+\eqref{projection-game}. For the second projection first expose
+one turn of the first word, then apply the same argument with
+the two roles exchanged, allowing the exposed turn to end in a
+return. Monotonicity gives the result before exposing this turn
+as well. The last assertion follows from finite distributivity
+over the entire duel.
+\end{proof}
+
+We record two useful consequences. In projecting successive tasks,
+one can first fix the labelling of a completed child. Given its
+shape there are finitely many choices, so the disjunction may
+be moved out of the evaluation of the remaining tasks. Then use
+their projections with the earlier signals prepended to the
+terminal test, followed by the projection of the child itself.
+If the later projection is valid only for almost all values of
+the child, impose this condition by transmission before projecting.
+These arguments do not move any infinite disjunction through a
+filter.
+
+\subsection{Coupling the two views of one vertex}\label{sec:coupling}
+In a coupling, the choices and the offers in \emph{both} views
+are arbitrary. The Builder has to supply answers from the offers,
+allowing an offer to wait. At a private mark just its owner emits
+it, and its time must precede every still possible signal of the
+other view. A common mark must be the same double in both views,
+emitted simultaneously. At termination both sides must emit
+the same termination signal and return the same physical value.
+
+For subtrees use the following rule with continuations. The two
+tasks are to admit a coupling whenever the two continuations after
+the \emph{same} value \(v\) admit a coupling for a reference-large
+set of \(v\)'s, and the signals of each task precede all possible
+signals of the opposite continuation. The rule includes transmission
+by each task. It composes in order by the definition, using the
+iterated reference measures. If one task has only private marks
+and the other is a single query for the reference measure, first
+fix the offer of the latter. By transmission the first task can
+meet that test on its whole value along with the test for the
+continuations. At the root the continuations simply terminate.
+
+\begin{lem}[Three duels]\label{favourable}
+Use a type from Section~\ref{sec:records}. Suppose each vertex's two
+view processes admit a coupling. For each role require a blue pair
+and require its two signal lists, including the terminations, to
+be projections of some legal history with the given time record.
+If all three duels are favourable, there is a blue triangle.
+\end{lem}
+\begin{proof}
+Play all three plans, with one physical vertex for their two
+occurrences at each actor. Always advance at the actor having the
+turn against all other unfinished actors. Resolve the local choices
+and offers by the coupling. An offer in one view can wait through
+a private mark and even several exchanges of the other pair.
+Its own history changes only when the answer arrives.
+
+To check that this instruction can always continue, provisionally
+complete the three favourable plays separately. Each can reach
+a winning terminal. At each vertex the signals already emitted
+are an initial segment of the time merge of the two completed lists.
+Indeed private marks precede every possible next opposite mark,
+and simultaneous marks are identified. This assertion holds for
+\emph{any} such independent completions. By Lemma~\ref{mixing}
+there is a complete legal history with these local lists, and
+Lemma~\ref{prefix} places the entire past at its beginning.
+Thus a vertex can advance if any work remains. After a step we
+can change the provisional completions.
+
+Well-foundedness follows by descent in the finitely many local
+processes, including their offer and response steps. The returned
+values agree at the two occurrences of each actor. All three
+pairs are blue. They are necessarily distinct vertices since the
+blue graph has no loops.
+\end{proof}
+
+\section{Constructing the processes}\label{sec:blue}
+
+We now build a single auxiliary process independently of types,
+and a view process for each description. In the auxiliary process,
+a leaf uses the free ultrafilter on integers, then the Architect
+chooses whether to mark it. The returned shape is the retained
+leaf or the empty selection. At every higher level keep the
+ordered list of the nonempty child shapes. A child requested
+without selections is obtained at once by its reference ultrafilter
+and contributes no marks.
+
+At a leaf requested by a view, use the free ultrafilter and emit
+the prescribed signal. In every view, fitting the given description
+is the rule \(R\) in~\eqref{projection-game}. There are only finitely
+many lists of signals for a fixed shape since its number of marks
+is fixed. The rule at a leaf follows immediately by retaining its
+mark. The two views at a double couple by intersecting their offers.
+
+We prove by induction the following properties.
+\begin{enumerate}
+\item The auxiliary and view processes transmit their reference
+ultrafilters. The number of auxiliary marks is the number of leaves
+of the returned shape.
+\item The auxiliary process projects to each view for its fitting
+rule. If no marks are retained, it projects to a single reference
+query with no marks.
+\item Two compatible views admit a coupling with continuations.
+\end{enumerate}
+For the unmarked assertion in 2, an auxiliary success with an
+empty shape executes no calls to the other word. Its terminal
+test therefore has the original external state. If the set of
+values satisfying it were not large, the complementary test could
+be imposed by 1, contradicting success. Equivalently one proves
+this by discarding marked branches of the evaluation with the
+empty-shape requirement. This argument applies at every level.
+
+\subsection{Ordinary operation}
+The auxiliary process chooses any positive number \(l\) of
+selected children and queries
+\[
+                     m_1<\cdots<m_l<M
+\]
+using \(l+1\) successive \(\U\)-quantifiers. The other indices
+among \(0,\ldots,M\) are unselected. Use the child processes
+in physical order. In the view process choose an expansion of
+its occupied slots into a list of child descriptions, and use
+the same query with \(l\) equal to the length of this list,
+now possibly zero. Use the assigned view at each selected child.
+
+The last component has marginal \(\U\), and every ordered
+subtuple has the product measure of its own length, by dropping
+unused quantifiers. Transmission follows by imposing the section
+of the whole test at \(M\), then its successive sections on the
+physical children.
+
+For projection, fix the auxiliary choice \(l\). There are finitely
+many masks on its \(l\) indices indicating which child shapes will
+be nonempty. There are also finitely many lists of child descriptions
+that can fit those shapes, of length at most \(l\). Hence among
+the successful replies one may fix the mask and the list, using
+finite distributivity \emph{before} the numerical query. For
+a fixed mask, apply the child projections in order as explained
+after Lemma~\ref{project-duel}. A deleted index gives a single
+unmarked query. The resulting evaluation depends just on the
+subtuple and \(M\). Its success for a large set of full tuples
+therefore implies success for a large set of subtuples. This is
+the required view query.
+
+For coupling two views, take the ordered union of their expanded
+slots, identifying one child for each common slot, and use a
+common maximum. The two offers and a large test on the maximum
+are simultaneous restrictions on this longer tuple. Couple the
+children in order. A child selected in just one view has only
+private signals. The timing requirements on continuations follow
+from the strict precedences in the slot definition.
+
+\subsection{Epsilon operation}\label{sec:epsilon-moves}
+The auxiliary state \(x\) has degree \(K\), budget \(\rho\) and
+capacity at least \(K+\rho\). Start with \(x_*,e\), using
+\(K+e=e\). At zero budget complete the list by \(V(x)\).
+Otherwise the Architect chooses any \(\tau<\rho\). For this
+choice fix an ultrafilter \(J_{x,\tau}\) on \(X_K\) containing,
+for every \(A\in x\), the set
+\begin{equation}\label{aux-query}
+    \{y:c(y)\ge K+\tau,\ \pi y\in A,\ A\in U(y)\}.
+\end{equation}
+These sets have the finite intersection property by~\eqref{cap}
+and \(K+\tau<K+\rho\). Query \(y\) by this ultrafilter. Its
+location supplies the intervening unselected data and the integer
+announcing the selected child. Build the auxiliary child and,
+on receiving its physical value \(v\), continue at \(y[v]\)
+with budget \(\tau\). Exceptional answers outside the required
+location and capacity tests can be discarded, as justified below.
+The budget decreases strictly, including when this child's entire
+selection will be deleted.
+
+For a view, assign to the consecutive slots the degrees
+\(K-1,K-2,\ldots,1\). Start in degree \(K\). For each occupied
+slot of degree \(j\), query a \emph{special} entry by \(L_j(x)\),
+where \(x\) is now the view's current state of degree \(d>j\).
+It has capacity at least \(d\). The entry \(y\) has degree \(j\),
+and after constructing the designated child with value \(v\)
+we have state \(y[v]\) of degree \(j\). At a repetition slot
+the Architect may now request another child of the same slot
+or go to the next occupied slot. Further children at the same
+degree \(d\) use an \emph{ordinary} query with filter base
+\begin{equation}\label{ordinary}
+       G_x(A)=\{y\in X_d:c(y)\ge d,\ \pi y\in A,\ A\in U(y)\},
+                      \qquad A\in x.
+\end{equation}
+Thus every offer must meet \(G_x(A)\) for each \(A\in x\).
+There need not be such an offer. After each answer construct the
+child and update as before. When the slots are exhausted complete
+by \(V(x)\). This includes the case with no occupied slot.
+Repetitions must strictly decrease the physical residual after
+the entry. They form a well-founded process even when the number
+of repetitions is chosen adaptively.
+
+\subsection{Transmission and the first retained child}
+For any query~\eqref{aux-query} we have
+\[
+      \pi_*J_{x,\tau}=x,\qquad
+      \lim_{y\to J_{x,\tau}} U(y)=x .
+\]
+Both follow from membership in the two tests for every \(A\in x\).
+For an ordinary query~\eqref{ordinary}, the conditions for a fixed
+\(A\) hold on a filter-large set of answers by definition. For
+a special query use~\eqref{trans}. It follows in all three cases
+that any \(R\in V(x)\) can be transmitted to the new state.
+More explicitly, for almost all answers \(y\), one has
+\(R\in V(y[v])\) for \(\E\)-almost every child value \(v\).
+The test on \(v\) can include the required capacity and the
+finitely many identities for projections of the child state.
+It can be imposed by the child transmission property. In
+\eqref{ordinary}, restricting \(A\) further to a cone of
+extensions gives the required strict descent of the physical
+residual. Each location condition used here holds on a large
+set, including the test of extending the current prefix. Induction
+on the budget, or on the remaining slots and the physical residual,
+now proves transmission up to the final query. It also justifies
+discarding the exceptional branches. Off the large sets the formal
+processes may simply have no successful continuation, or be filled
+in arbitrarily where the test will not be used.
+
+Here is the projection argument in detail. When the two states
+are aligned, the view state of degree \(d\) is the projection
+of an auxiliary state \(x\) of degree \(K\) to degree \(d\).
+For a required next occupied child let \(R\) be its fitting rule
+and \(S\) the relation for the rest of the view. A successful
+auxiliary evaluation requires a nonempty list of retained child
+shapes \(m\cat t\) and a signal list \(l=l_1\cat l_2\) with
+\(R(m,l_1)\) and \(S(t,l_2)\).
+
+\begin{lem}[First retained child]\label{first-retained}
+For any \(A\in x\), such an evaluation gives an entry \(y\in X_K\)
+and \(\tau<\rho\) with \(\pi y\in A\), \(A\in U(y)\) and
+\(c(y)\ge K+\tau\). From this entry the auxiliary evaluation
+succeeds with \emph{this child} retained under \(R\), and the
+continuation at \(y[v]\) under \(S\). The external state at the
+start of this child is unchanged.
+\end{lem}
+\begin{proof}
+Induct on \(\rho\). At zero a required first child is impossible.
+At a positive budget there is a smaller budget with a large
+set of successful entries, so choose one satisfying
+\eqref{aux-query} for \(A\). In addition select the large set of
+child values on which \(A\in y[v]\), the required capacity and
+the projection identities hold. The evaluation at that entry
+splits as a finite disjunction according as the child is retained
+or omitted. If retained, the possible labellings of its shape are
+finite. We can bring their disjunction out of the evaluation of
+the rest of the list, as in Lemma~\ref{project-duel}. This gives
+exactly the asserted success. If omitted, its unmarked projection
+is a query by \(\E\) with no change of external state. Choose
+a value \(v\) in the specified large set for which the remaining
+evaluation still succeeds, and apply induction at \(y[v]\).
+\end{proof}
+
+For a special request of degree \(j\) apply the lemma to the
+inverse image of any member of \(L_j(x)\). Project the returned
+entry to degree \(j\). The succeeding projected state is the
+appropriate projection of \(y[v]\) for almost every \(v\).
+Consequently these successful replies meet every member of
+the special ultrafilter. For an ordinary request of degree \(d\)
+take the inverse image of the test \(A'\) on \(X_{d-1}\) in
+\eqref{ordinary}, together with the location test. The lemma
+supplies both \(\pi y\in A\) and \(A\in U(y)\). Projecting gives
+both requirements of \(G_{x'}(A')\) in the current view state
+\(x'\), using~\eqref{project}, and the capacity bound follows by
+projection. Thus the projected good answers are frequent.
+
+In both arguments, first apply the projection for the remaining
+list at the strictly smaller auxiliary budget, then the child
+projection with that continuation. This explains why an entry
+from the lemma is a successful reply in the view. At the end of
+a repetition there are just two cases to distinguish by finite
+distributivity, another child of this slot or the remaining
+slots. If no more selections are needed the unmarked assertion
+and the identity of the projected \(V\)'s apply. This proves
+\eqref{projection-game} for the epsilon operation.
+
+\subsection{Coupling epsilon lists}\label{sec:two-lists}
+At each step let \(x\) be the physical state of the view that
+selected most recently, of degree \(d\). After a shared child
+it is the state of both. A view behind in the list has a pending
+request for a special entry of degree \(i<d\) or for completion.
+The invariant says that its fixed offer belongs to \(L_i(x)\)
+or \(V(x)\), respectively. The sets are sets of entries or complete
+lists, including the prefix. A reply after several skipped children
+therefore includes those children as unselected data. A large
+test on the value of the whole task must also be maintained in
+\(V(x)\).
+
+Serve the special request of highest degree \(j\) first. Equal
+degrees specify a common slot, with a single child for each view,
+so intersect the two offers. For a still pending request of degree
+\(i<j\), equation~\eqref{trans} permits choosing the entry so
+that its offer remains large at the next state for almost all
+child values. Completion works in the same way with \(i=0\)
+and the map \(b\). Couple the child, using the private rule if
+it belongs to only one view. Upon a repetition only the most
+recent view can request an ordinary entry. Intersect in \(x\)
+the inverse images of the pending test, the whole-value test and
+the location condition. Its offer meets~\eqref{ordinary} for
+this intersection, preserving all the tests for almost every
+child value. When both views ask for completion intersect the
+two offers and the whole-value test in \(V(x)\).
+
+To make the order of decisions explicit, a pending offer can be
+fixed before running the other view's intervening private actions.
+After a skip the first query of the waiting view still uses the
+same answer space, and the continuation is a function of the
+answer itself. The invariant permits feeding the \emph{same}
+offer to this query at the new state. Each private signal passed
+in the meantime precedes every remaining opposite signal by the
+slot rules. Induction on the list of slots, with an inner induction
+on physical residual for repetitions, establishes the coupling
+rule with continuations. This proof uses no advance choice of a
+future numerical reply in a different duel.
+
+\subsection{Eliminating a blue plan}\label{sec:eliminate}
+Consider a duel of the two auxiliary processes requiring a blue
+pair. If favourable, at its terminal choose a covering type for
+the two returned shapes. This is possible by the mark counts
+and the finite coordination lemma. By Lemma~\ref{project-duel}
+one type can be fixed from the start. For each of the three roles,
+the covering history supplies admitted labels in that role,
+with the two words in the same relative order. Project both sides
+of the duel to that role. This gives three favourable duels of
+the kind in Lemma~\ref{favourable}. Their two views at each vertex
+can be coupled, by the induction above. We conclude that a
+triangle-free blue graph has no favourable auxiliary duel.
+
+\section{Extracting the red copy}\label{sec:red}
+
+We give the order argument for a single auxiliary duel. In this
+section ignore the shapes returned by the processes. All that matters
+is the physical value at the end. Forgetting the shape information
+does not change favourability for this test, by substitution at
+the returns.
+
+\subsection{An ordinal rank}
+For a process \(P\) write \(J(P)\) for the choice between continuing
+with \(P\) and emitting a mark and then continuing with \(P\).
+Call a predicate \(R\) of processes \emph{stable} if it passes
+from a choice to every option, and from a query to almost all its
+continuations under the specified filter. Stability makes no demand
+at a mark or return. Finite intersections are stable. In particular
+the predicate that the active word has no favourable blue plan
+against a fixed opposing state is stable. This is the negation of
+an existential or a frequency statement at the two kinds of
+instructions. Past marks do not affect this predicate.
+
+For a set \(S\) in the physical order define
+\(\mathcal R(S,a,P)\), by recursion on the ordinal \(a\),
+as follows.
+\begin{itemize}
+\item At zero, for every stable \(R\) with \(R(P)\) there is some
+\(v\in S\) such that \(R(\operatorname{return}(v))\).
+\item For \(a>0\), there are successive subsets \(S_j\subseteq S\),
+\(j<\om\), so every member of \(S_j\) precedes every member of
+\(S_k\) for \(j<k\). For all \(b<a\), all thresholds \(N\)
+and all stable \(R\) with \(R(P)\), there exist
+\begin{equation}\label{rankstep}
+     j>N,\qquad b\le c<a,\qquad Q,\qquad
+     R(J(Q)),\qquad \mathcal R(S_j,c,Q).
+\end{equation}
+\end{itemize}
+The subsets are fixed before \(R\) is specified. Some may be
+empty. In applications at the root the index \(j\) is the first
+coordinate, or an increasing renumbering of it.
+
+Here are two direct rules. The property persists on enlarging
+\(S\). In order to prove~\eqref{rankstep}, it suffices instead
+to produce \(j>N\), a process \(P'\) with \(R(P')\) and
+\(\mathcal R(S_j,c',P')\) for some \(b<c'\le a\). Apply the
+definition once at \(P'\) with the same \(R,b\), then enlarge
+the resulting subset back to \(S_j\). This rule allows work without
+an intervening mark before reaching the next optional mark.
+
+\begin{lem}[No blue plan]\label{unfavourable}
+Suppose the blue graph has no edges within a fixed first coordinate.
+Suppose \(\mathcal R(S,a,P)\) for \(0<a<\om_1\), using the
+first coordinate as root index. If there is no favourable blue
+duel of \(P\) against itself, \(S\) has an independent subset of
+order type at least \(\om^a\).
+\end{lem}
+\begin{proof}
+Grow a tree of nodes in stages, starting at \(P\). A nonroot
+node belongs to the first-coordinate class of the first step on
+its path. The root has a separate class. Each node remembers its
+domain, rank, process, and date of creation. At a positive-rank
+nonroot node with process \(Q\), the newly arrived state is
+\(J(Q)\) and the waiting state is \(Q\), ready after a turn
+change. At rank zero choose a final value \(v\) and use,
+respectively, the final return of \(v\) and the already finished
+state with value \(v\). Its domain can be shrunk to \(\{v\}\).
+The waiting state at the root is \(P\).
+
+Maintain the following invariant for two nodes of different
+classes. The newer one's arrival state has no favourable blue plan
+against the older one's waiting state. To extend a positive-rank
+node, impose on its process the stable test against each previously
+created waiting state of a different class, including the root.
+When extending the root impose all the tests, including against
+itself. There are finitely many at this stage. They hold for the
+following reasons.
+\begin{enumerate}
+\item Against an older node, the option of continuing without a
+mark at the current node preserves the required negative answer.
+\item Against a newer node, at that newer node use the option
+of emitting the mark and passing the turn, or make its final
+return. The test follows by the invariant and symmetry of blue.
+\item The test at the root against itself is the hypothesis.
+\end{enumerate}
+Apply~\eqref{rankstep} with the intersection of the tests.
+If the new rank is zero, use the option of continuing and then
+the rank-zero clause to choose \(v\). This proves the invariant
+at the new node. Two final values in different classes cannot be
+blue by the invariant. Two in the same class are red by hypothesis.
+
+It remains to arrange full order type. At each positive-rank node
+meet each demand \(b\) below its rank infinitely often, with
+unbounded thresholds. This is possible by a fair enumeration
+since the ranks are countable and nodes are created one at a time.
+By induction on the rank \(a'\) at a node, the final values in
+its domain include a copy of \(\om^{a'}\). At zero use its chosen
+value. At positive rank, for each \(b<a'\) there are infinitely
+many increasing indices giving successive copies of type at least
+\(\om^b\). Together they give \(\om^{b+1}\). Taking the supremum
+proves the claim.
+\end{proof}
+
+\subsection{Computing the rank with continuations}
+A task of exponent \(a\), returning a value in an order \(B\)
+with reference ultrafilter \(\E\), will have the following
+stronger property. Replace its returns \(v\) by processes \(Q_v\).
+Suppose that on some large set \(V\) of \(v\)'s we have
+\(\mathcal R(S_v,b,Q_v)\) for a common \(b\), that the
+\(S_v\)'s there are successive in the order of \(v\), and that
+they are contained in \(S\). We require the composed process
+to have rank \(b+a\) in \(S\). Moreover when required at the
+root, the subsets in the rank definition can be taken to be
+the unions of these domains over values of each first coordinate.
+Choosing \(S_v=\{v\}\), \(Q_v=\operatorname{return}(v)\),
+recovers the desired rank for the task.
+
+The leaf has exponent 1. Its query for an integer followed by
+the option of marking gives~\eqref{rankstep} immediately for
+\(b+1\). An unselected task, a single reference query, has
+exponent zero. Indeed its first coordinate can be chosen arbitrarily
+large along with any large test on \(v\). For \(b>0\) use the
+second direct rule above, keeping the continuation rank \(b\).
+For \(b=0\) apply the rank-zero clause directly.
+
+In a fixed-length list, the stronger property composes by reading
+the list left to right and calculating the exponents from right to
+left. To justify this for arbitrary tests on the final list, first
+restrict the first child to the large set where the remaining
+section is large. For each such value the remaining domains are
+contained in their union over that section. These unions are
+successive in the first child's order by lexicographic comparison.
+Induction on the length gives the assertion, including the case
+of unselected children.
+
+In the ordinary operation with child exponent \(a>0\), the result
+is \(a\om\). Indeed, for \(c<b+a\om\) choose \(l\ge1\) with
+\(c<b+al\). For a stable test on the process the choice of \(l\)
+preserves it, then almost all replies to the tuple query preserve
+it. Choose such a tuple with \(M\) arbitrarily large and the
+required section of \(V\) large. The fixed list has rank
+\(b+al\) in the domain for this \(M\), which suffices by the
+second direct rule.
+
+For an epsilon operation with budget \(\rho\) the corresponding
+increment is \(a\rho\). We verify this by induction, at any
+auxiliary state \(x\) of capacity at least \(K+\rho\) extending
+the current complete prefix. Work with domains from continuations
+in \(V\) extending this prefix. For each possible first new
+integer take their union using that integer. These sets are
+successive, and at budget zero the unselected argument applies
+using \(V(x)\).
+
+At positive budget, given \(c<b+a\rho\), choose \(\tau<\rho\)
+with \(c<b+a(\tau+1)\). Query~\eqref{aux-query} with this
+budget. For almost all \(y\) the stable test is preserved. Also
+the new state \(y[v]\) has capacity at least \(K+\tau\)
+and the desired set of complete lists is large in \(V(y[v])\)
+for almost all children \(v\). This follows by applying the
+two tests in~\eqref{aux-query} to the preimage of that set under
+completion, as in the transmission argument. Choose \(y\) with
+these properties and with arbitrarily large first new integer.
+For almost all \(v\), induction gives rank \(b+a\tau\) for the
+rest of the task. Its domain is within the completions extending
+the location of \(y\) followed by \(v\). These domains are
+successive in \(v\), all within the chosen first-new-integer
+class. The selected child now gives rank \(b+a\tau+a\).
+Again apply the second direct rule.
+
+Starting at the leaf the three steps thus give exponent
+\(\om^{\lambda+\mu+\nu}\), since \(a\om=a\om^1\)
+and \(ae=a\om^e\). The auxiliary duel has no favourable blue
+plan by Section~\ref{sec:eliminate}. By Lemma~\ref{unfavourable}
+and normalization this proves~\eqref{positive}.
+
+\section{Proof of the finite coordination lemma}\label{sec:cert}
+
+The alphabet in this section is \(\{1,2,3\}\). The certificates are
+finite lists of automata, profiles and deductions. No bound on an
+input word is used for the upper bound. We specify the checks so
+that the proof can be reproduced without the search procedure.
+
+\subsection{Profiles}
+Each pair reads its own copy of \(44w\todoF\), starting with the
+smaller actor. The first two symbols stand for first marks and have
+no preceding separation requirement. The letter at each subsequent
+mark is the separation which closes then. The symbol \(\todoF\)
+is the termination of the larger actor of the pair. It has comparison
+value 4. The termination of the smaller one, implicit in this notation,
+would be the last free symbol of~\eqref{physical}. Both 4 and
+\(\todoF\) are called free.
+
+A phase starts with turn order \((a,b,c)\). It consists of a nonempty
+alternation on the active pair \(ab\), starting at \(a\), whose last
+action is a double by \(d\in\{a,b\}\). Let \(o\) be the other actor
+of that pair. The next order is \((o,c,d)\). Start at \((A,B,C)\).
+Use the termination of \(C\) as an artificial double at the end
+of the last phase. Thereafter \(AB\) finishes without interference.
+
+Besides \(d\), each phase specifies caps \(p_a,p_b\in\{1,2,3,4\}\)
+and an outgoing flag \(g\in\{0,1\}\). The initial incoming flag is
+zero. Impose the following tests.
+\begin{enumerate}
+\item On \(dc\), the double consumes a free symbol or a symbol
+of value \(p_d\). On \(oc\), the pending symbol has value at
+least \(p_o\). If \(g=1\), it is free or has value \(p_o\).
+\item On the active pair every nonfree symbol read by \(v\)
+has value at most \(p_v\), except for the first action of the
+phase if its incoming flag is set.
+\item If \(p_d<4\), then \(d\) reads some value at least \(p_d\)
+on the active pair in the phase. If \(g=1\) and \(p_o<4\), the
+same requirement holds for \(o,p_o\).
+\item No termination is consumed earlier than the artificial double.
+This double is by \(C\), consumes \(\todoF\) in both its pairs,
+and has outgoing flag zero. In the remaining \(AB\) suffix only
+the first pending symbol has to pass test 1. Continue up to
+\(\todoF\) on that tape.
+\end{enumerate}
+
+\begin{lem}\label{profiles}
+If each pair admits its prescribed reading of the same profile
+on its own copy of the tape, there is a coordination with one
+fewer real double than the number of phases.
+\end{lem}
+\begin{proof}
+The active pair alone decides the length of the alternation in
+its phase. It starts at the required actor and ends at the prescribed
+double, fixing the change of turns. The other pair of the actor
+giving the double reads one symbol, while the remaining tape does
+not advance. Its pending symbol is the first one of the next phase
+or of the final suffix. Hence the three accepting paths can be
+used together.
+
+In an action at \(v\), take the smaller of the two pending heights
+at \(v\), truncated at 3. The passive bounds stay fixed during
+the phase until the double. Test 2 ensures attainment of the active
+requirement, except possibly at the incoming flag. Test 3 ensures
+that the passive requirement closed by the double has been attained
+on an earlier or simultaneous action. Indeed its bound, if
+nonfree, equals \(p_d\). When a flag is passed, the same argument
+for \(o\) and test 1 show that the first pending value of the next
+phase, if nonfree, has already been attained. This explains the
+exception in test 2. The first physical action of a vertex has no
+preceding gap, but both demands are then free. A free value can
+otherwise supply height without itself imposing a requirement.
+No maximum can exceed its prescribed nonfree value. On the final
+\(AB\) suffix use the remaining required heights directly.
+Section~\ref{sec:physical} gives the common trees and the cost.
+\end{proof}
+
+A line such as \code{a44b44c34} is a profile. Each triple gives the
+double actor, with uppercase for a set flag, and the two caps in
+alphabetical order of the active actors. The last letter denoting
+an actor must be lowercase \code{c}. On each tape the tests form a
+finite automaton. In an active phase remember the current actor,
+the first-action condition, and which of the two attainments still
+have to be witnessed. Nondeterministically end the phase on an
+allowed double. A passive tape either consumes one symbol or passes
+its pending condition to the next phase. Supply the two leading
+free symbols and test acceptance by feeding \(\todoF\) at the end.
+Determinizing by sets of states and intersecting the three languages
+gives the language of a profile. A prefixed tilde requests the
+profile on the reversed word, justified by Section~\ref{sec:physical}.
+
+\subsection{Direct coverage}
+The first file, \code{perfiles.txt}, gives lists of profiles for
+regular domains. In the initial eleven lines of domain data the
+parameters are the two maxima of the odd and even positions,
+the first and last letters, a test on consecutive 3's, and the
+number of profile lines to follow. Zero in a test field is a
+wildcard. In the adjacency field 1 excludes \(\wrd{33}\) and 2
+requires it. We write \(X,Y\) for the odd and even subsequences.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Domain & Entries & Cost at most\\
+\midrule
+\(\max X=1\) & 1 & 2\\
+\(\max X=2\) & 7 & 3\\
+First letter 3 & 1 & 2\\
+Last letter 3 & 2 & 2\\
+Contains \(\wrd{33}\) & 2 & 2\\
+\(\max X=3,\ \max Y=1\) & 9 & 4\\
+\(\max X=3,\ \max Y=2\), ends \(11\) & 300 & 8\\
+Same maxima, ends \(12\) & 14 & 5\\
+Same maxima, ends \(21\) & 19 & 5\\
+Same maxima, ends \(22\) & 1 & 3\\
+Both maxima 3, no \(\wrd{33}\), ends \(22\) & 2 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+It remains to consider both maxima equal to 3, no \(\wrd{33}\), and
+ends \(11,12,21\). Record for each occurrence of 3 its source
+\(X\) or \(Y\), obtaining a binary word containing both letters.
+For ends \(12\) the direct certificate also covers source words
+starting and ending with \(X\), or having just two runs. The labels
+for these three categories are \code{XX}, \code{XY}, \code{YX}.
+For each category the file partitions the obligation into possibly
+overlapping subdomains using masks on the original word.
+A literal matches itself, \code{a} matches 1 or 2, \code{?}
+matches any letter, and \code{*uv} allows zero or more successive
+pairs with masks \code{u}, \code{v}. Intersect each mask language
+with the category and subtract its listed profile languages until
+empty. Also check that the union of the subdomains covers the category.
+The other lettered categories provide redundant checks. They are
+not needed in the exhaustion argument below. Altogether the first
+file has \(1\,968\) profile entries and cost bound 11.
+
+All language differences use the product automaton, starting at
+the initial states. Only reachable states need be examined. A
+difference is empty just when no reachable state accepts. One
+may identify states of equal acceptance and equivalent transitions
+to reduce the intermediate languages.
+
+\subsection{Coverage by products of factors}
+For the larger domains use the second file, \code{factores.txt}.
+Its header \((l,t,m)\) specifies ends \(1,l\), a binary word \(t\)
+of length \(k\) and \(k+1\) digits of permissions \(m\).
+Distinguish \(k\) occurrences of 3 of the specified sources in
+order, writing
+\[
+                     w=U_0\,3\,U_1\,3\cdots3\,U_k.
+\]
+In \(t\), 0 denotes \(X\) and 1 denotes \(Y\).
+The other occurrences in \(U_j\) have sources allowed by \(m_j\).
+The four digits \(0,1,2,3\) mean none, \(X\) only, \(Y\) only,
+and either. Each factor is nonempty, starts and ends in
+\(\{1,2\}\) and contains no consecutive 3's. Its starting parity
+and the required parity after it are fixed by the adjacent
+distinguished occurrences and the ends of \(w\). Each factor thus
+ranges independently over a regular language \(R_j\).
+A header covers all choices of factors, including when a word
+admits several distinguishings.
+
+Here is the proof system for a single header. Suppose some choice
+of factors gives a word not covered by an allowed profile. Each
+Boolean variable \(P_i\) means membership of one specified factor
+in the language of a supplied deterministic automaton. A positive
+integer \(i\) denotes \(P_i\) and a negative one its negation.
+A clause is a disjunction. Check all the following rules.
+\begin{enumerate}
+\item A local clause involves one factor only. Intersect \(R_j\)
+with the languages making all its literals false. Require emptiness.
+\item A profile clause has only negative literals. In each \(R_j\)
+intersect the languages of the predicates mentioned for that factor.
+Check that \emph{every} concatenation of the resulting factors with
+the intervening 3's is accepted on each of the three tapes of the
+specified profile. For one tape propagate the set of reachable states
+through one factor at a time, using the product with that factor's
+automaton, and through each separator. Require only accepting states
+at the end. For a reflected profile reverse the order of factors and
+each factor language, or equivalently propagate rejecting states
+backwards. Under our supposition, Lemma~\ref{profiles} forces the
+clause to hold.
+\item For a derived clause assume its literals false. Read the
+indicated list of earlier clauses. Until the last clause, exactly
+one literal must be unassigned in each and all other literals must
+be false. Make the unassigned literal true. The last clause must
+have only false literals. This is a contradiction, proving the
+derived clause.
+\end{enumerate}
+The final clause must be empty. Consequently the supposition
+was impossible. The data contain all antecedent lists, so checking
+does not depend on reproducing a SAT search.
+
+\begin{table}[ht]
+\centering
+\caption{All product certificates. The cost is a maximum over
+the entries of that header.}\label{tab:cert}
+\begin{tabular}{cllrr}
+\toprule
+\(l\)&\(t\)&\(m\)&Entries&Cost\\
+\midrule
+1 & \code{01} & \code{102} & 513 & 12\\
+1 & \code{010} & \code{1001} & 156 & 10\\
+1 & \code{0110} & \code{10301} & 284 & 10\\
+1 & \code{101} & \code{2002} & 3654 & 12\\
+1 & \code{1001} & \code{00102} & 2715 & 15\\
+1 & \code{110011} & \code{0201020} & 12599 & 15\\
+1 & \code{10101} & \code{013010} & 2322 & 12\\
+1 & \code{1101011} & \code{02031020} & 7121 & 14\\
+1 & \code{110101} & \code{0203010} & 5788 & 15\\
+1 & \code{0101} & \code{12010} & 764 & 13\\
+1 & \code{11010} & \code{020301} & 2518 & 15\\
+1 & \code{010101} & \code{0123100} & 547 & 13\\
+2 & \code{101} & \code{2002} & 197 & 11\\
+2 & \code{0101} & \code{10302} & 125 & 13\\
+2 & \code{1010} & \code{21021} & 369 & 12\\
+2 & \code{101010} & \code{2102121} & 684 & 13\\
+2 & \code{10101010} & \code{210231021} & 536 & 14\\
+2 & \code{1001} & \code{20102} & 1269 & 14\\
+2 & \code{10101} & \code{213010} & 1128 & 13\\
+2 & \code{101011} & \code{2130120} & 1622 & 14\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For reproducibility, the lines between \code{caso} and \code{fin}
+are as follows. A line starting with \code{@} gives the factor
+index (from zero), variable number, number of states, and for
+each state its acceptance bit and three successor states, starting
+at state zero. A \code{+} line is a local clause. A line starting
+with a profile is a profile clause. A line starting with \code{r}
+gives a derived clause, zero, its list of antecedent numbers, and
+zero. Number all clauses from one in their order of appearance
+within the header.
+
+\subsection{Exhaustion of the domains}
+Table~\ref{tab:cert} is sufficient together with the direct
+certificate. In the following check, a run is a maximal constant
+string of \emph{sources}. Reflection preserves the parity of each
+letter in an odd word, so ends \(21\) reduce to \(12\).
+
+For ends \(11\) we can reflect the source word freely.
+\begin{itemize}
+\item If it starts and ends in \(X\), distinguish one or more
+than one \(Y\), using \(t=\wrd{010}\) or \(\wrd{0110}\).
+\item For opposite ends orient the sources from \(X\) to \(Y\).
+Two runs use \(\wrd{01}\). With at least four runs and at least
+two final \(Y\)'s, read backwards and use \(\wrd{11010}\).
+For a singleton last run use \(\wrd{0101}\) for four runs and
+\(\wrd{010101}\) for at least six.
+\item For both ends \(Y\) and one \(X\) use \(\wrd{101}\).
+For three runs and several \(X\)'s, use \(\wrd{1001}\) when
+an end run is a singleton, reflecting if needed, and
+\(\wrd{110011}\) otherwise.
+\item Finally suppose both ends are \(Y\) and there are at least
+five runs. With two singleton end runs use \(\wrd{10101}\).
+With one use \(\wrd{110101}\), putting the singleton at the right.
+For multiple \(Y\)'s at both ends, the header
+\((1,\wrd{1101011},\wrd{02031020})\) covers the expression
+\[
+                Y^{\ge2}X(X\mid Y)^*YX^+Y^{\ge2}.
+\]
+Take the first \(X\) and the last \(Y\) before the last \(X\)-run.
+They leave an arbitrary middle string.
+\end{itemize}
+
+For ends \(12\), sources starting and ending in \(X\), and all
+two-run cases, were covered directly. From \(X\) to \(Y\) with
+at least four runs use \(\wrd{0101}\). From \(Y\) to \(X\)
+use \(\wrd{1010},\wrd{101010},\wrd{10101010}\) for four, six,
+and at least eight runs, respectively. For both ends \(Y\)
+use \(\wrd{101}\) or \(\wrd{1001}\) for three runs according as
+there is one \(X\) or more. For at least five runs use
+\(\wrd{10101}\) or \(\wrd{101011}\) according as the last run
+is a singleton or not.
+
+As a separate check, a binary automaton can keep for every header
+the set of possible numbers of distinguished occurrences so far.
+Each new source either stays in the current factor if allowed or
+matches the next distinguished occurrence. Include the reflected
+headers for ends \(11\) and the three direct source cases for
+ends \(12\). Keeping also which of the two letters have occurred
+gives 29 and 18 reachable states, respectively, with none both
+containing the two letters and uncovered. The Java implementation
+instead subtracts the verified domains from the entire language
+of odd ternary words, then intersects the remainder with its
+reverse. The result is empty.
+
+This proves the upper bound in Theorem~\ref{wordlemma}.
+Together with the negative construction, the transfer in
+Sections~\ref{sec:games}--\ref{sec:red} and the known cases
+in Section~\ref{sec:intro}, this proves Theorem~\ref{main}.
+
+\subsection{Sharpness of the finite lemma}
+One witness is given by the following two separation words,
+to be interleaved from the first.
+\begin{center}
+\small\ttfamily
+11212211111111211121213231211131312111212111111111112211111112211111221\\
+2212112213121211212111111112211111121111121213213121112132131131213111
+\end{center}
+Their interleaving has length 141. The following direct calculation
+requires neither profiles nor the order-of-turns enumeration.
+Enumerate lists of actions of Section~\ref{sec:physical}.
+For each pair, keep the number of projected runs started and one
+bit saying whether the current run has attained its prescribed
+maximum, with a free requirement automatically attained. Keep
+also the last physical actor. The actor in any run of a pair is
+determined by parity.
+
+Start with no runs and no actor. Try each new actor different
+from the previous one and each of the three heights. In the two
+incident pairs, continue the current run for the same projected
+actor or open a new one. The first run must start with the
+smaller vertex. A run cannot close until its maximum is attained,
+and no nonfree upper bound may be exceeded. Reject any excess
+run. The cost increment is the number of new runs minus one,
+which is nonnegative since the pair with the preceding physical
+actor starts a new run. At the first action two runs start.
+The triple of counts strictly increases lexicographically, so
+one forward pass keeping the minimum accumulated cost per state
+suffices. Accept only when every tape~\eqref{physical} is complete
+and all maxima attained, then subtract three for the terminations.
+
+The program \code{minimo.cpp} reaches \(720\,368\) states and
+returns 15. A second calculation in \code{marcas.py}, using
+the turn order and the minimum rule, visits \(1\,198\,468\)
+states and returns 15 with a trace, rechecked by direct projection.
+A third verification by means of a potential, described in
+Section~\ref{sec:kernel}, proves the exact minimum for this word
+in Lean. The length limit in the example program plays no role
+in the universal upper bound.
+\section{One and two terms by separated levels}\label{sec:two}
+
+We include an independent proof of the positive theorem of
+Schipperus~\cite[Theorem 28]{Schipperus}. This explains how the
+formal proof obtains its earlier positive cases without any input
+from the ternary certificates. It also identifies a feature of the
+two-term case that is lost at three terms.
+
+\begin{prop}\label{two-classic}
+If \(\lambda,\mu\) are nonzero countable powers of \(\om\),
+then \(H(\lambda)\) and \(H(\lambda+\mu)\) have the partition
+property for triangles.
+\end{prop}
+
+The two-word games and the rank argument of
+Sections~\ref{sec:games} and~\ref{sec:red} will be used again.
+The new operation for a term \(\lambda\) needs a weaker form of
+coupling. Only one child is shared by the two views, and the
+private parts on its two sides are nested in a specified order.
+
+\subsection{A distinguished child}
+We use an ordered list of records as auxiliary output. Each record
+has a positive weight counting its marks, and the sum of weights is
+the total number of marks emitted. An empty list has no marks.
+Given a finite set \(S\) of private signals, the process can be
+read with an arbitrary list of signals in \(S\) of the correct
+length. To do so, allow the Architect to choose the label from \(S\)
+at each emitted mark. For projection with a labelling chosen at
+the terminal, prove~\eqref{projection-game} by induction. At a
+mark take the finite disjunction over the first label out of the
+remaining process and the external turn. At a return the length
+is zero. Transmission is preserved since the test on the value
+does not depend on the marks. If \(S\) is empty only a word
+without marks can be read in this way.
+
+A \emph{window} consists of two finite sets \(S,T\) of private
+signals. Given a description for one record, a centred description
+of a list distinguishes one record with that description and
+allows all marks before it to have labels in \(S\), all afterwards
+in \(T\). The possible signals lie in \(S\cup Z\cup T\), where
+\(Z\) is the set for the central record. When lists are concatenated
+and then flattened, a centred description can be read by choosing
+one component list for the centre. Earlier components are private
+with labels in \(S\), later ones are private with labels in \(T\).
+The centre component itself uses the original centred description.
+This holds even when some component lists are empty.
+
+For two centred descriptions at a common vertex, say the first
+is \emph{outer} if its two bands \(S,T\) lie strictly before
+and after, respectively, the entire signal set of the second.
+The second's bands must lie strictly before and after the first's
+central signal set. We require the central tasks to be couplable.
+The designation of the outer view may change upon entering
+the central child.
+
+\subsection{Two modes of a tower}
+Consider an input order embedded in \(\om^{\om^\theta}\) with
+a reference measure and a first integer separating successive
+blocks, arbitrarily large under this measure. For any countable
+ordinal \(\delta\) we construct an operation with physical
+order embeddable in \(H(\theta+\delta)\). It has two modes with
+the same output order and the same reference measure. Both
+concatenate lists of records and preserve transmission and the
+mark count.
+\begin{enumerate}
+\item In full mode, a task of exponent \(a>0\) in the sense of
+Section~\ref{sec:red} acquires exponent \(a\om^\delta\). Its
+centred view has the two additional private bands of its window.
+\item In single mode the task keeps exponent \(a\). The view
+passes its centred description through unchanged.
+\end{enumerate}
+The views give projections under the centred rule for the
+concatenated records. Single mode couples with single mode.
+Full mode couples with single mode when the full mode's two bands
+precede and follow the entire single-mode signal set. In each
+case coupling of the incoming central views is assumed.
+
+These assertions follow by transfinite induction. At zero use
+the identity. At height one take an ordinary operation, with
+\(l\) positive and arbitrary for full mode and \(l=1\) for
+single mode. In the full view choose one distinguished position
+among the \(l\). Use the central process there and the private
+readings on either side. The distinguished position can be fixed
+before the numerical query since \(l\) has been fixed and there
+are only \(l\) alternatives. Ordered subtuples of the index query
+give the prescribed laws. In a coupling place the single-mode
+selection at the distinguished position. All other selected
+children transmit their values to the unselected view. The
+exponent calculations are those of Section~\ref{sec:red},
+using exactly one selected child for single mode. In fact
+two full views of this height also couple with the outer
+condition. Place the outer prefix, the inner prefix, the common
+centre, the inner suffix and the outer suffix in this order.
+
+For a successor compose with height one, using the same mode
+at both stages. The rule for a centred concatenation just proved
+shows that the projection property composes. Adding the same
+two private bands twice does not enlarge the final signal set.
+For a countable limit choose a sequence \(\delta_n<\delta\)
+eventually above any given smaller ordinal. Query \(n\) by
+\(\U\) and use the operation for \(\delta_n\). Order the
+result by \(n\) and then by its fibre. Both views take the
+same \(n\). The physical order embeds in \(H(\theta+\delta)\),
+since the successive fibre bounds have exponents below
+\(\om^{\theta+\delta}\). For a continuation of rank \(b\)
+and any \(c<b+a\om^\delta\), almost every \(n\) satisfies
+\[
+                   c<b+a\om^{\delta_n}\le b+a\om^\delta .
+\]
+The second direct rule of Section~\ref{sec:red} gives the
+required exponent and the new first coordinate \(n\).
+The single-mode argument uses the constant increment \(a\).
+The choices in the fibres have the required law by the definition
+of an iterated ultrafilter. This completes the induction.
+
+\subsection{Separating the active levels}
+Let \(\lambda=\om^\xi\). At \(\lambda=1\) we already have the
+two-full-view coupling. Otherwise choose a nondecreasing cofinal
+sequence \(\delta_j<\lambda\). In block \(N\) take the successive
+towers of heights \(\delta_0,\ldots,\delta_N\), the first applied
+nearest the input. Each partial sum is strictly below \(\lambda\)
+by additive indecomposability. Thus the ordered sum of these blocks
+embeds in \(H(\theta+\lambda)\) with the strict first-coordinate
+bounds required for normalization.
+
+Query \(j,N\) by successive \(\U\)-quantifiers. For almost all answers
+\(j<N\). In tower \(j\) use full mode and elsewhere single mode.
+The reference law still samples \(N\) by \(\U\) and then uses
+the block's reference law. The exponent increment within the
+chosen block is \(a\om^{\delta_j}\). As in the limit argument,
+one can attain every strict lower bound for \(b+a\om^\lambda\)
+with \(N\) arbitrarily large. Only one tower has to contribute
+to the increase.
+
+To couple two centred views with the outer condition, choose
+\[
+                        j_{\rm inner}<j_{\rm outer}<N
+\]
+by three successive \(\U\)-quantifiers. Each view sees its required
+ordered subtuple. Up to the lower chosen tower both use single
+mode. At that tower the inner bands need only surround the
+outer central signal set. At the higher chosen tower the outer
+bands surround the entire expanded inner set. At all other
+towers both use single mode. This gives the desired coupling,
+including its continuation and transmission properties. The
+ordered sum bound holds for every finite number of
+towers for every nonzero power of \(\om\).
+
+\subsection{Five arrangements of turns}
+Apply two such operations to the initial leaf process. After the
+first, make each nonempty list of retained leaves a single record
+of weight its length. The resulting shape is now a list of
+nonempty blocks of leaves. For just one term, use the identity
+as the second operation, giving at most one block. In either
+case a view distinguishes one leaf in one block. There is a
+window around the leaf within the block and a window around the
+block in the list. Either can have empty bands.
+
+The empty case and the case with just one mark in the first
+word use Section~\ref{sec:short}, reading an entirely private
+word by the private rule. In the nonempty exterior case the
+first partner uses its last leaf, the second partner its first.
+At both levels the first partner may be taken outer. All the
+other marks are strictly before or strictly after the common
+one as appropriate.
+
+Here is the interior calculation. Write \(X,Y\) for the two
+shapes with \(n+1,n\) leaves, \(n\ge1\). If \(X\) has several
+blocks, let \(f\) be the number of leaves preceding its last
+block. If it has just one, put \(f=n\). Number leaves from 1.
+Let \(g\) be the last position of the block of \(Y\) containing
+leaf \(f\). Thus \(1\le f\le g\le n\). Use one double at each
+vertex, denoting a private mark by the name of its partner.
+The local lists are
+\[
+\begin{aligned}
+ A&:\ B^f C^n B^{g-f} D_A B^{n-g},\\
+ B&:\ A^{f-1} D_B A^{g-f} C^n A^{n-g},\\
+ C&:\ A^{n-1} D_C B^{n-1}.
+\end{aligned}
+\]
+Here is the chronological order, with a subscript on \(F\)
+specifying the vertex that terminates.
+\[
+\begin{array}{c|cccccc}
+ \text{time}&0&1&2&3&4&5\\ \hline
+ \text{actions}&(AB)^{f-1}A&D_B&(AC)^{n-1}A&D_C&(AB)^{g-f}&D_A\\[2pt]
+ \text{time}&6&7&8&9&10\\ \hline
+ \text{actions}&(BC)^{n-1}B&F_C&(BA)^{n-g}&F_B&F_A
+\end{array}
+\]
+In the time rows the letters are the actors. The three
+projections can be mixed independently. Use the counts
+\(f-1,g-f,n-g\) of the \(AB\) play at times \(0,4,8\),
+the count \(n-1\) of the \(AC\) play at time 2, and that of
+the \(BC\) play at time 6. Each round of a fixed pair restores
+the turns. The extra actions in the table therefore give a
+legal history for all these counts independently.
+
+We check the two windows at each vertex.
+\begin{itemize}
+\item At \(A\) both views use the last block of \(X\).
+For \(AB\) distinguish leaf \(g+1\), for \(AC\) the last leaf.
+If \(X\) has several blocks, \(AB\) is outer at the block level.
+Its earlier blocks are at time 0. The earlier blocks of \(AC\)
+at time 2 precede the \(AB\) central block at times \(4,5,8\).
+Within the block \(AC\) is outer, since its initial private
+marks have time 2. If \(X\) has one block, \(f=g=n\).
+The two initial strings have times 0 and 2, so \(AB\) is outer
+within the block.
+\item At \(B\) use leaf \(f\) of \(Y\) for \(AB\) and the first
+leaf of \(X\) for \(BC\). The \(AB\) blocks before and after the
+distinguished one have times 0 and 8. The later \(BC\) blocks
+at time 6 follow the central \(AB\) block at times \(0,1,4\).
+Thus \(AB\) is outer at the block level. Within the block,
+\(BC\) is outer, with its private marks at time 6.
+\item At \(C\) the last leaf of \(Y\) for \(AC\) meets the
+first leaf of \(Y\) for \(BC\). The private marks have times
+2 and 6 around the double at time 3. Use \(AC\) as outer
+at both levels.
+\end{itemize}
+Together with the three earlier cases this is a list of five
+arrangements, distinguishing the two possibilities at \(A\).
+A list of possible signals of a private band can be retained
+even when the actual band is empty. In the one-block arrangement
+at \(A\) use empty outer-level bands there.
+
+We now apply the argument of Section~\ref{sec:eliminate}, fixing
+one of the five arrangements by finite distributivity. The
+required mixing for each arrangement was verified directly
+above, and the initial-segment lemma applies unchanged. A blue
+plan gives a triangle. Otherwise Lemma~\ref{unfavourable}
+applies with exponent \(\om^{\lambda+\mu}\), or
+\(\om^\lambda\) for one term. The same normalization applies
+with the upper bounds on block types. This proves
+Proposition~\ref{two-classic}.
+
+\section{Verification and scope of the formalization}\label{sec:checks}
+
+\subsection{Checking the finite data}
+The supplementary directory \code{verificacion} contains the two main
+certificate files, the programs and a transcript. From the directory
+containing that folder, run
+\begin{verbatim}
+bash verificacion/comprobar.sh
+\end{verbatim}
+The script needs a C++17 compiler and JDK 17 or later. It compiles
+into a temporary directory. A zero exit status requires full
+coverage with both implementations and the lower-bound example.
+The two profile data files for this version have SHA-256 digests
+\begin{verbatim}
+perfiles.txt
+ba300c3e4130f8226ec84747c61263bbd897001eb1a0561195726a67e644106c
+factores.txt
+d78230a5aaa2601ca51d299bd313dd456b3ea54a7470fa7aea85e5d168791dc4
+\end{verbatim}
+The second file has \(76\,260\) predicate definitions,
+\(121\,744\) local clauses, \(44\,911\) profile clauses and
+\(79\,913\) derived clauses in 20 headers. Counting the direct
+lists gives \(46\,879\) profile entries altogether. A profile
+can occur more than once.
+
+For the C++ check see \code{automatas.hpp}, \code{cobertura.cpp}
+and \code{factores.cpp}. The independent checker
+\code{Comprobar592.java} tracks the actor explicitly at each tape
+position, uses a different automaton reduction, checks the quotient's
+acceptance and transition map, and checks coverage directly on the
+ternary alphabet. The two programs also use opposite methods for
+checking reflected profile clauses. The search used a SAT solver
+to find residual Boolean assignments. They led either to local
+regular-language contradictions or to words for which further
+profiles were sought. The external checks use the proof system
+of Section~\ref{sec:cert} and require no SAT solver.
+In the \code{english} directory, \code{check\_words.py} verifies the
+upper bound with just the Python standard library. For individual
+words \code{witness.py} constructs a schedule and checks its projections.
+
+\subsection{The formal statements}\label{sec:kernel}
+The main proof uses Lean 4.34.1 and Mathlib revision
+\href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{\code{d13f23b}}. It imports the original definition of
+\code{OrdinalCardinalRamsey} from Formal Conjectures~\cite{Formal}.
+In the directory \code{lean/nucleo}, the file \code{Nucleo592.lean}
+gives the answer in ordinal arithmetic. The theorem
+\code{Erdos592.erdos\_592} has the universe parameter and countability
+hypothesis of the original question. The theorem
+\code{Erdos592.todos\_los\_ordinales} treats arbitrary countable
+starting ordinals, including the empty order.
+
+The meaning of the statement can be checked separately. In
+\code{Colores592.lean} the input is a Boolean function evaluated
+only on increasing pairs. A red copy is the image of a strictly
+increasing map of the ordinal into itself. A blue triangle consists
+of \(i<j<k\) with the three function values true. We prove equivalence
+with the two complementary simple graphs of Formal Conjectures.
+In \code{Terminos592.lean} we pass from conditions on the exponents
+in~\eqref{three} to conditions on the terms themselves and prove the
+examples in the introduction. The supplementary file
+\code{Cantor592.lean} also identifies the answer using Mathlib's
+\code{Ordinal.CNF}, with each power repeated according to its coefficient.
+
+The formal argument includes the negative colourings, normalization,
+the games, the projections and couplings, the ultrafilter construction
+and the order type of the red set. It includes a proof of the
+one- and two-term result. The finite assertion entering the ordinal
+argument is that every odd ternary word admits a valid profile of
+the stated cost, in one orientation or the other. Its proof is
+\code{cubre\_todas} in \code{UCompleto.lean}. The only axioms
+reported for the classification are propositional extensionality,
+classical choice and quotient soundness. In particular, no axiom
+asserts the output of a program on the certificates.
+
+\subsection{Certification by the kernel}
+We describe how to check the large finite argument with ordinary
+proof terms. The main point is to certify inclusions of languages
+by closed relations on states. Searching for the relations, numbering
+the states and arranging the data for fast access can then be done
+outside the proof.
+
+\smallskip
+\noindent\emph{Disjunctions of three languages.}
+Write \(X_q\) for the language at a label \(q\), \(d_a q\) for the
+transition on letter \(a\), and \(\bar q\) for a complementary label.
+The least significant bit of \(q\) gives acceptance of the empty
+word. Flipping that bit complements the language, since the bit is
+also passed by exclusive-or to each transition. Given a proposed
+relation \(T\) on triples of labels, check these two conditions on
+every row \((q,r,s)\) of \(T\).
+\begin{enumerate}
+\item At least one label accepts the empty word.
+\item For each \(a=1,2,3\), the row \((d_aq,d_ar,d_as)\) belongs to \(T\).
+\end{enumerate}
+Induction on word length proves \(X_q\cup X_r\cup X_s=\{1,2,3\}^*\)
+for every row. A row \((\bar q,r,s)\) thus certifies the inclusion
+\(X_q\subseteq X_r\cup X_s\). This implements a subtraction when
+\(s\) is the proposed state of the remainder. It also breaks a
+long disjunction into short ones by introducing labels for partial
+unions. Only the implications used in the proof have to be checked
+for these auxiliary labels.
+
+\smallskip
+\noindent\emph{Instructions.}
+Use the full tape \(44w44\) of~\eqref{physical}. After the phase
+ending in \(C\) append a phase ending in \(B\) with free caps,
+then the termination of \(A\). Thus \(k\) phase instructions in
+the input give \(k+2\) phases in the formalism and \(k-1\) real
+doubles. At most 17 phases precede the final action of \(A\).
+The pending condition of a waiting pair is passed to the first
+letter of its next active phase. The resulting program on a pair
+uses fixed-symbol tests, alternations with their two pending
+maximum requirements, and an end test. The incoming flag and lower
+bound apply only to the first symbol of an alternation.
+
+To each residual program \(P\) assign two bits and three language
+labels. Set bits certify that \(P\) can read the empty tape and the
+one-symbol tape \(4\), respectively. The labels \(q_0,q_1,q_2\)
+certify that
+\[
+    w\in X_{q_i}\quad\Longrightarrow\quad
+    P\text{ can read }4^i w44 \qquad (0\le i\le2),
+\]
+where the power here denotes repetition of a letter.
+On reading a 4, there are at most two continuations \(Q,R\), which
+may coincide. In an alternation these correspond to continuing
+with the new maximum information and, when permitted, stopping at
+the double. Check the implications on the two bits and the empty
+word, and certify the two inclusions
+\[
+  X_{q_1(P)}\subseteq X_{q_0(Q)}\cup X_{q_0(R)},\qquad
+  X_{q_2(P)}\subseteq X_{q_1(Q)}\cup X_{q_1(R)} .
+\]
+For each interior letter \(a\), check the transition from \(q_0(P)\).
+A forbidden letter leads to the empty language. A permitted letter
+attaining any required current maximum gives the same continuations
+as 4. If the maximum is still outstanding, only the appropriate
+continuing program is used. The end test has empty body languages.
+These local checks prove the displayed implications by induction
+on the length of the physical tape, even when the table contains
+cycles. The three initial programs are checked against a single
+list of phase instructions. This is the content of
+\code{GirosK.lean} through \code{PlacasK.lean}.
+
+\smallskip
+\noindent\emph{Products and reflection.}
+For a product of factors, a row \((p,r,j)\) consists of a state
+for the current factor, a state for the entire reading, and a
+pointer to the remaining list of factor languages. Its assertion
+is that the reading accepts any continuation formed by a word in
+\(X_p\) and then the indicated factors, each preceded by a 3.
+Check the simultaneous transition in \(p,r\) on each letter
+with nonempty source continuation. If \(p\) accepts the empty
+word and the list is nonempty, require the row obtained by taking
+the next factor, advancing \(r\) on 3, and shortening the list.
+With empty list require that \(r\) accepts the empty word whenever
+\(p\) does. This proves the assertion by induction on the number
+of remaining factors and then on the length in the current factor.
+
+Reversals are certified on a finite set with two families of
+moves \(L_a,R_a\) and a bit \(b\) at each point. Require
+\[
+ R_j L_i=L_i R_j,\qquad b(L_i x)=b(R_i x)
+\]
+for all letters and points. From a specified origin, the \(L\)-moves
+simulate one automaton, the \(R\)-moves the other, with \(b\) giving
+acceptance on the respective orbits. For a word \(a_1\cdots a_k\)
+one can move the last \(L\)-step across to an \(R\)-step under \(b\),
+and commute it past the earlier \(L\)-steps. Iterating gives equal
+acceptance in the opposite orders. The verification checks all these
+conditions, including the simulation on each orbit.
+
+\smallskip
+\noindent\emph{Refutation and exhaustion.}
+The \(79\,913\) unit chains are expanded into \(5\,356\,401\)
+applications of propositional resolution. The two possible signs
+of a variable occupy consecutive bits in the representation of a
+clause. Every inference has a proof and every use of an input
+clause is matched to a proved clause. At the level of an entire
+header a further table verifies that each accepted word can be
+split into the specified factors. On a possible separator 3 the
+reading may continue in the current factor or pass to the next one. The same ternary disjunction check justifies the
+choice. The 50 direct domains and 20 products are now subtracted
+from the language of odd words. Disjointness of the residue from
+its reversal finishes the proof, since the property of having a
+profile in either orientation is invariant under reversal.
+
+\smallskip
+\noindent\emph{Checking many rows at once.}
+Pack a column of \(N\) integers by storing bit \(j\) of row \(i\)
+at position \(Nj+i\), starting at zero. Boolean operations act on
+all rows at once. To certify inclusion, supply steps in which each
+row copies itself or a row at a specified offset. Use the same
+selector for every bit of a row and check both ends to prevent
+crossing into adjacent columns. By induction, each output row
+equals some input row, even with repetitions. Lean verifies the
+conversion to and from consecutive binary fields and checks column
+equalities by \mbox{\code{decide +kernel}}.
+
+\smallskip
+\noindent\emph{The optimal cost.}
+For the example of length 141, a separate formal proof counts the
+runs already \emph{closed} in each pair. The index \(2k+p\)
+records \(k\) closures and whether the pending maximum has been
+attained. There are \(291^3\) positions. An action closes
+\(f\in\{1,2\}\) runs, since otherwise both incident pairs would
+require the same actor to act again immediately. Supply a potential
+\(V\) with initial value 18 and final value 0. The kernel checks
+\[
+                        V(s)\le V(t)+f-1
+\]
+on all permitted transitions \(s\to t\).
+Summation gives at least 18 before the deduction of three
+terminations. The matching 417-action trace is checked directly.
+The resulting equivalence for a uniform bound \(D\) and \(15\le D\)
+is in \code{Optimo592.lean}. Only the upper bound enters the
+ordinal theorem.
+
+\subsection{Reproduction}
+The main command in the \code{lean} directory, with the pinned
+Mathlib environment prepared, is
+\begin{verbatim}
+bash comprobar_nucleo.sh /path/to/mathlib --replay
+\end{verbatim}
+This requires Python 3, a C++17 compiler and Lean. The input files,
+candidate tables and generated terms may all be regarded as
+untrusted. The proof concerns the languages and the orders defined
+in Lean and ends with the unrestricted countable case. The script
+also asks \code{leanchecker} to check the declarations again starting
+from an empty environment. The supplementary guide \code{checking.md} also
+describes checks with Lean4Lean and Nanoda and specifies the scope of
+each. A separate, faster route uses \code{native\_decide} and trusts
+compiled evaluation. The main proof avoids that dependency.
+
+
+
+\begin{thebibliography}{99}
+\bibitem{Bloom}
+T.~F. Bloom,
+\href{https://www.erdosproblems.com/592}{Erd\H{o}s Problem 592},
+online problem statement and historical references.
+
+\bibitem{Chang}
+C.~C. Chang,
+\href{https://doi.org/10.1016/0097-3165(72)90105-7}{A partition theorem for the complete graph on \(\om^\om\)},
+J. Combin. Theory Ser. A \textbf{12} (1972), 396--452.
+
+\bibitem{Erdos}
+P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1987-28.pdf}{Some problems on finite and infinite graphs},
+in \emph{Logic and Combinatorics} (Arcata, 1985),
+Contemp. Math. \textbf{65}, Amer. Math. Soc., 1987, 223--228.
+
+\bibitem{GalvinLarson}
+F.~Galvin and J.~Larson,
+\href{https://doi.org/10.4064/fm-82-4-357-361}{Pinning countable ordinals},
+Fund. Math. \textbf{82} (1975), 357--361.
+
+\bibitem{Formal}
+Google DeepMind, \emph{Formal Conjectures}, revision
+\href{https://github.com/google-deepmind/formal-conjectures/tree/4e127f6ac19a4dab364af1e8d6cb43a23d47067a}{\code{4e127f6}}.
+See the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/4e127f6ac19a4dab364af1e8d6cb43a23d47067a/FormalConjectures/ErdosProblems/592.lean}{statement of Problem 592}
+and the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/4e127f6ac19a4dab364af1e8d6cb43a23d47067a/FormalConjecturesForMathlib/SetTheory/Cardinal/SimpleGraph.lean}{ordinal Ramsey predicate}.
+
+\bibitem{Larson}
+J.~A. Larson,
+\href{https://people.clas.ufl.edu/jal/files/jal30g.pdf}{Infinite combinatorics},
+in \emph{Sets and Extensions in the Twentieth Century},
+Handbook of the History of Logic, 2012, 146--357. See p.~150 of the author's
+PDF on the formulation for countable ordinals.
+
+\bibitem{Plasma}
+Plasma AI, \href{https://erdosproblems.ai/wiki/problems/set_theory/E0592}{Problem 592},
+research notes, 2026.
+In particular, the
+\href{https://erdosproblems.ai/wiki/research/erdos_592/successor_tree_interface}{successor-tree model},
+the
+\href{https://erdosproblems.ai/wiki/research/erdos_592/successor_builder_theorem}{Builder construction},
+the
+\href{https://erdosproblems.ai/wiki/research/erdos_592/height_three_attack}{three-game construction}
+and the
+\href{https://erdosproblems.ai/wiki/research/erdos_592/pattern_level_obstruction}{discussion of pattern levels}.
+We use these as research notes and do not assume a
+classification theorem from them.
+
+\bibitem{Schipperus}
+R.~Schipperus,
+\href{https://doi.org/10.1016/j.apal.2009.12.007}{Countable partition ordinals},
+Ann. Pure Appl. Logic \textbf{161} (2010), 1195--1215.
+
+\bibitem{Specker}
+E.~Specker,
+\href{https://doi.org/10.5169/seals-515706}{Teilmengen von Mengen mit Relationen},
+Comment. Math. Helv. \textbf{31} (1957), 302--314.
+
+\bibitem{Uyar}
+A.~Uyar,
+\href{https://aliuyar.dev/math/ordinal-ramsey-erdos-118-591-lean4/}{Ordinal Ramsey Theory for \(\om^{\om^2}\): Lean 4 Proofs of Erd\H{o}s Problems 118 and 591},
+technical note, 2026, and
+\href{https://doi.org/10.5281/zenodo.24765123}{archived formalization}.
+\end{thebibliography}
+
+\end{document}

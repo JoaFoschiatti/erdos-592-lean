@@ -1,0 +1,5 @@
+replaying Solucion592 with --fresh
+
+real	2m59.441s
+user	2m56.831s
+sys	0m1.493s

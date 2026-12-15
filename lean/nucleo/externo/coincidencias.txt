@@ -1,0 +1,15 @@
+UmbralesLista / Espacios    Particion592.Modelos.Escalera.cabecera.eq_1
+UmbralesLista / Espacios    Particion592.Modelos.Escalera.cabecera.eq_2
+Guia / Mesa    Particion592.Prefijos.despues.eq_1
+Mezcla / GuionK    Particion592.Reflejo.Perfil.numero.eq_def
+Mezcla / GuionK    Particion592.Reflejo.Perfil.numero.eq_2
+Mezcla / GuionK    Particion592.Reflejo.Perfil.numero.eq_3
+Mezcla / GuionK    Particion592.Reflejo.Perfil.numero.eq_1
+Turnos / KMinInicio    Particion592.Reflejo.observar.eq_1
+Biblioteca / KMinBits    Bool.toNat.eq_1
+Informe por módulo comprobado para 537 módulos.
+Suma de los recuentos individuales 273591.
+Repeticiones internas 8.
+Declaraciones de la biblioteca 283521.
+Nombres comunes con la biblioteca 1.
+Total conjunto 557103.

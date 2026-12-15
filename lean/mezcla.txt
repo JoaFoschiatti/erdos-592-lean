@@ -1,0 +1,10 @@
+'Particion592.Reflejo.elegir_clase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Particion592.Certificados.clases_compatibles {D : Nat} {W : Type} (w : W → Particion592.Reflejo.Pal)
+  (impar : ∀ (i : W), List.length (w i) % 2 = 1) (h : ∀ (i : W), Particion592.Certificados.Cubierta D (w i)) :
+  ∃ f,
+    (∀ (i : W), f i ∈ Particion592.Reflejo.catalogo D) ∧
+      ∀ (i j k : W), f i = f j → f i = f k → Particion592.Reflejo.compatible (w i) (w j) (w k) D
+'Particion592.Certificados.clases_compatibles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Proyecciones.auxiliar_simultanea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Proyecciones.ordinaria_simultanea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Proyecciones.especial_simultanea' depends on axioms: [propext, Classical.choice, Quot.sound]

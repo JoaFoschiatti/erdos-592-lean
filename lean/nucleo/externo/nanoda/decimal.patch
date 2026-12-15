@@ -1,0 +1,37 @@
+--- a/Export.lean
++++ b/Export.lean
+@@ -4,6 +4,25 @@
+ open Lean
+ open Std (HashMap)
+ 
++-- Decimal conversion for large literals. No change to the NDJSON format.
++-- With n < 10^d, return its digits with d places if pad, otherwise with
++-- no leading zeroes. Since 2^3 < 10, floor(log2 n / 3) + 1 places suffice.
++private partial def decimalBlock (n d : Nat) (pad : Bool) : String :=
++  if d ≤ 18 then
++    let s := toString n
++    if pad then String.ofList (List.replicate (d - s.length) '0') ++ s else s
++  else
++    let k := d / 2
++    let m := 10 ^ k
++    if !pad && n < m then
++      decimalBlock n k false
++    else
++      decimalBlock (n / m) (d-k) pad ++ decimalBlock (n % m) k true
++
++private def writeDecimal (n : Nat) : String :=
++  if n < 10^18 then toString n else decimalBlock n (n.log2 / 3 + 1) false
++
++
+ def Lean.BinderInfo.toJson : BinderInfo → Json
+   | .default => "default"
+   | .implicit => "implicit"
+@@ -166,7 +185,7 @@
+         ])
+       ]
+     | .bvar i => return .mkObj [("bvar", i)]
+-    | .lit (.natVal i) => dumpNatDeps; return .mkObj [("natVal", s!"{i}")]
++    | .lit (.natVal i) => dumpNatDeps; return .mkObj [("natVal", writeDecimal i)]
+     | .lit (.strVal s) => dumpStrDeps; return .mkObj [("strVal", s)]
+     | .sort l => return .mkObj [("sort", ← dumpLevel l)]
+     | .const n us => return .mkObj [

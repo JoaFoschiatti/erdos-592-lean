@@ -1,0 +1,125 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Generando los datos de deducir
+Generando los datos de prelocales
+Generando los datos de prepro
+Generando los datos de preespejo
+Generando los datos de universal
+Generando los datos de cabeceras
+Generando los datos de calcular
+Preparados 1821 archivos de datos y el potencial del ejemplo.
+Comprobando 534 módulos de Lean con hasta 2 procesos.
+Comprobados 10/534. Último módulo KMinMascaras
+Comprobados 20/534. Último módulo Modelos
+Comprobados 30/534. Último módulo KMinInicio
+Comprobados 40/534. Último módulo Avance
+Comprobados 50/534. Último módulo EnrutadoK
+Comprobados 60/534. Último módulo Equivalencia
+Comprobados 70/534. Último módulo TransponerK
+Comprobados 80/534. Último módulo Copias
+Comprobados 90/534. Último módulo LocCaso14
+Comprobados 100/534. Último módulo Cofinales
+Comprobados 110/534. Último módulo ResCaso13
+Comprobados 120/534. Último módulo ResCaso6
+Comprobados 130/534. Último módulo LigaCaso15
+Comprobados 140/534. Último módulo LigaCaso7
+Comprobados 150/534. Último módulo ListasActivas
+Comprobados 160/534. Último módulo TresLecturas
+Comprobados 170/534. Último módulo OfertasK
+Comprobados 180/534. Último módulo BloquesEvento
+Comprobados 190/534. Último módulo PasoTramoK
+Comprobados 200/534. Último módulo LeerEspejoK
+Comprobados 202/534. Último módulo ConCaso0
+Comprobados 210/534. Último módulo ConCaso10
+Comprobados 212/534. Último módulo ConCaso11
+Comprobados 215/534. Último módulo ConCaso12
+Comprobados 217/534. Último módulo ConCaso13
+Comprobados 220/534. Último módulo ConCaso14
+Comprobados 223/534. Último módulo ConCaso15
+Comprobados 226/534. Último módulo ConCaso16
+Comprobados 230/534. Último módulo ProCaso17N104
+Comprobados 231/534. Último módulo ConCaso17
+Comprobados 236/534. Último módulo ConCaso18
+Comprobados 240/534. Último módulo ProCaso19N13
+Comprobados 243/534. Último módulo ConCaso1
+Comprobados 245/534. Último módulo ConCaso19
+Comprobados 247/534. Último módulo ConCaso2
+Comprobados 250/534. Último módulo ProCaso3N14
+Comprobados 257/534. Último módulo ConCaso3
+Comprobados 260/534. Último módulo ProCaso4N13
+Comprobados 266/534. Último módulo ConCaso4
+Comprobados 270/534. Último módulo ProCaso5N21
+Comprobados 280/534. Último módulo ProCaso5N31
+Comprobados 290/534. Último módulo ProCaso5N41
+Comprobados 298/534. Último módulo ConCaso5
+Comprobados 300/534. Último módulo ProCaso6N7
+Comprobados 303/534. Último módulo ConCaso6
+Comprobados 310/534. Último módulo ProCaso7N16
+Comprobados 318/534. Último módulo ConCaso7
+Comprobados 320/534. Último módulo ProCaso8N19
+Comprobados 330/534. Último módulo ProCaso8N29
+Comprobados 332/534. Último módulo ConCaso8
+Comprobados 337/534. Último módulo ConCaso9
+Comprobados 340/534. Último módulo Senales
+Comprobados 350/534. Último módulo USec12
+Comprobados 360/534. Último módulo USec21
+Comprobados 370/534. Último módulo USec30
+Comprobados 380/534. Último módulo USec4
+Comprobados 390/534. Último módulo USec49
+Comprobados 400/534. Último módulo USec58
+Comprobados 410/534. Último módulo USec8
+Comprobados 420/534. Último módulo Grupos
+Comprobados 430/534. Último módulo Unitarias
+Comprobados 440/534. Último módulo ProyectarFila
+Comprobados 450/534. Último módulo UDom0
+Comprobados 460/534. Último módulo UDom14
+Comprobados 470/534. Último módulo UDom2
+Comprobados 480/534. Último módulo Aplanar
+Comprobados 490/534. Último módulo Piezas
+Comprobados 500/534. Último módulo Sumando
+Comprobados 510/534. Último módulo Exterior
+Comprobados 520/534. Último módulo Cuatro
+Comprobados 530/534. Último módulo Comprobado
+Comprobados 534/534. Último módulo Nucleo592
+def Particion592.Verificador.Exhaustivo : Nat → Prop :=
+fun D =>
+  ∀ (w : Particion592.Verificador.Palabra),
+    Particion592.Verificador.Valida w → List.length w % 2 = 1 → Particion592.Verificador.Cubre D w
+Particion592.Nucleo.Superior.cubre_todas : Particion592.Verificador.Exhaustivo 15
+'Particion592.Nucleo.Superior.cubre_todas' depends on axioms: [propext, Classical.choice, Quot.sound]
+Particion592.Nucleo.optimo (D : Nat) :
+  (∀ (w : List Nat), Particion592.Nucleo.ternaria w → w.length % 2 = 1 → Particion592.Reflejo.realizable w D) ↔ 15 ≤ D
+'Particion592.Nucleo.optimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OrdinalCardinalRamsey.{u} : Ordinal.{u} → Ordinal.{u} → Cardinal.{u} → Prop :=
+fun α β c =>
+  ∀ (red blue : SimpleGraph α.ToType),
+    IsCompl red blue → (∃ s, red.IsClique s ∧ typeLT ↑s = β) ∨ ∃ s, blue.IsClique s ∧ #↑s = c
+def Erdos592.erdos_592.answer.{u} : Ordinal.{u} → Prop :=
+fun β =>
+  β = 0 ∨
+    β = 2 ∨
+      ∃ γ,
+        β = ω ^ γ ∧
+          (γ = 0 ∨
+            (∃ ξ, γ = ω ^ ξ) ∨
+              (∃ ξ, ∃ η ≤ ξ, γ = ω ^ ξ + ω ^ η) ∨
+                ∃ ξ η ζ,
+                  η ≤ ξ ∧
+                    ζ ≤ η ∧ γ = ω ^ ξ + ω ^ η + ω ^ ζ ∧ (ξ = 0 ∨ ω ^ ξ = ξ) ∧ (η = 0 ∨ ω ^ η = η) ∧ (ζ = 0 ∨ ω ^ ζ = ζ))
+erdos592_cobertura : Perfiles 15
+'erdos592_cobertura' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_cubo : OrdinalCardinalRamsey (ω ^ ω ^ 3) (ω ^ ω ^ 3) 3
+'erdos592_cubo' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_tres_terminos {ξ η ζ : Ordinal.{0}} (le : η ≤ ξ) (lt : ζ ≤ η) (num : (ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)).card ≤ ℵ₀) :
+  OrdinalCardinalRamsey (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) 3 ↔
+    (ξ = 0 ∨ ω ^ ξ = ξ) ∧ (η = 0 ∨ ω ^ η = η) ∧ (ζ = 0 ∨ ω ^ ζ = ζ)
+'erdos592_tres_terminos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos592.todos_los_ordinales.{u} (α : Ordinal.{u}) (num : α.card ≤ ℵ₀) :
+  OrdinalCardinalRamsey α α 3 ↔ α = 0 ∨ ∃ β, α = ω ^ β ∧ Erdos592.erdos_592.answer β
+'Erdos592.todos_los_ordinales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos592.erdos_592.{u} (β : Ordinal.{u}) :
+  β.card ≤ ℵ₀ → (OrdinalCardinalRamsey (ω ^ β) (ω ^ β) 3 ↔ Erdos592.erdos_592.answer β)
+'Erdos592.erdos_592' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobación adicional desde un entorno vacío para Nucleo592.
+replaying Nucleo592 with --fresh
+Terminó la comprobación adicional del núcleo.
+Verificación completa en 15902.7 segundos.

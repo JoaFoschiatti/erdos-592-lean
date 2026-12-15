@@ -1,0 +1,39 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+'Particion592.Reflejo.simetria' depends on axioms: [propext, Quot.sound]
+'Particion592.Reflejo.LeePar.vista' depends on axioms: [propext, Quot.sound]
+'Particion592.Reflejo.Activas.lee' depends on axioms: [propext, Quot.sound]
+'Particion592.Reflejo.Fase.entrega' depends on axioms: [propext, Quot.sound]
+'Particion592.Reflejo.Hasta.alternan' does not depend on any axioms
+'Particion592.Reflejo.Fases.realizar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Particion592.Reflejo.por_perfil {P : Particion592.Reflejo.Perfil} {D : Nat} {w : List Nat} (impar : w.length % 2 = 1)
+  (bien : P.valido) (lim : P.numero ≤ D + 3)
+  (h : Particion592.Reflejo.tres P w ∨ Particion592.Reflejo.tres P w.reverse) : Particion592.Reflejo.realizable w D
+'Particion592.Reflejo.por_perfil' depends on axioms: [propext, Classical.choice, Quot.sound]
+Particion592.Certificados.certificar {Z : Type} {palabra : Z → List Nat} {pred : Z → Nat → Prop} {D : Nat}
+  {T : Particion592.Certificados.Tabla}
+  (p : Particion592.Certificados.Traza (Particion592.Certificados.Permitida palabra pred D) T) (vacia : [] ∈ T) (z : Z)
+  (impar : (palabra z).length % 2 = 1) : Particion592.Reflejo.realizable (palabra z) D
+'Particion592.Certificados.cubrir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.refleja_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.producto_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.traduccion_fiel' depends on axioms: [propext, Quot.sound]
+'Particion592.Verificador.leer_fiel' depends on axioms: [propext, Quot.sound]
+'Particion592.Verificador.tres_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.inter_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.directa_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.inverso_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.concatenar_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.dominio_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.invertir_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.prueba_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.agotar_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.verListas_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.perfil_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.local_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.unitaria_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Particion592.Verificador.revisar_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+Particion592.Verificador.comprobar_bien {D : Nat} {cab perfiles factores : String}
+  (e : Particion592.Verificador.comprobar D cab perfiles factores = true) : Particion592.Verificador.Exhaustivo D
+'Particion592.Verificador.comprobar_bien' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando la cobertura ternaria para D = 15
+Particion592.Verificador.comprobar 15 dominios perfiles factores = true
