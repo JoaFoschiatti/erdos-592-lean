@@ -1,0 +1,3 @@
+Erdos592.erdos_592.{u} (β : Ordinal.{u}) :
+  β.card ≤ ℵ₀ → (OrdinalCardinalRamsey (ω ^ β) (ω ^ β) 3 ↔ Erdos592.erdos_592.answer β)
+'Erdos592.erdos_592' depends on axioms: [propext, Classical.choice, Quot.sound]

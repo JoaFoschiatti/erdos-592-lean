@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-18",
+  "Darby": {
+    "metadata": "https://api.crossref.org/works/10.1006/jctb.1999.1903",
+    "record": {
+      "DOI": "10.1006/jctb.1999.1903",
+      "title": [
+        "Negative Partition Relations for Ordinals ωωα"
+      ],
+      "author": [
+        {
+          "given": "Carl",
+          "family": "Darby",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "volume": "76",
+      "issue": "2",
+      "container-title": [
+        "Journal of Combinatorial Theory, Series B"
+      ],
+      "page": "205-222",
+      "published": {
+        "date-parts": [
+          [
+            1999,
+            7
+          ]
+        ]
+      },
+      "URL": "https://doi.org/10.1006/jctb.1999.1903"
+    }
+  },
+  "Uyar": {
+    "metadata": "https://api.datacite.org/dois/10.5281/zenodo.24765123",
+    "record": {
+      "doi": "10.5281/zenodo.24765123",
+      "creators": [
+        {
+          "name": "Uyar, Ali",
+          "nameType": "Personal",
+          "givenName": "Ali",
+          "familyName": "Uyar",
+          "affiliation": [
+            "Independent Researcher"
+          ],
+          "nameIdentifiers": []
+        }
+      ],
+      "titles": [
+        {
+          "title": "Ordinal Ramsey Theory for omega^(omega^2): Lean 4 Proofs of Erdos Problems 118 and 591"
+        }
+      ],
+      "publicationYear": 2026,
+      "publisher": "Zenodo",
+      "url": "https://zenodo.org/doi/10.5281/zenodo.24765123",
+      "dates": [
+        {
+          "date": "2026-12-03",
+          "dateType": "Issued"
+        }
+      ]
+    }
+  }
+}

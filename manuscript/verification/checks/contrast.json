@@ -1,0 +1,37 @@
+{
+  "checked_utc": "2026-12-18T13:28:31.587108+00:00",
+  "formal_conjectures": {
+    "revisions": [
+      "4e127f6ac19a4dab364af1e8d6cb43a23d47067a",
+      "e7cc25ef7907e85531f9d50f775cf9f341359c46"
+    ],
+    "files": {
+      "FormalConjectures/ErdosProblems/592.lean": {
+        "bytes": 1323,
+        "git_blob": "6c3198c9e455df49894a5de3b6dad6ccbdc6e68f",
+        "sha256": "713a5619e213c5550ace29efae790dd64ec5cd72dc0f6484f21397f07d725e1e",
+        "byte_identical": true
+      },
+      "FormalConjecturesForMathlib/SetTheory/Cardinal/SimpleGraph.lean": {
+        "bytes": 1378,
+        "git_blob": "be4caae06a2ab3c550899be1bae4539097b0dc15",
+        "sha256": "b73bc9815de5b98d3c5d9afcab8b01f1f7eb9210cf17d4fb05fca2e26ca3b00c",
+        "byte_identical": true
+      }
+    }
+  },
+  "github_preflight": {
+    "run": "https://github.com/JoaFoschiatti/erdos-592-palomar/actions/runs/50027385143",
+    "artifact_id": 17126564044,
+    "github_digest": "sha256:ebf6abbb061b25160ea9b848cb18a9b709eb8046215ad4c8b11ed3b7b17792ff",
+    "commit": "61f09883ff124fd1f89a752eedf6a4b7effb2203",
+    "report_sha256": "a922d5a570805f5633ce411b4deea40b8adcbcb3b7de5623e0a21541a14d0ec9",
+    "identical_to_local_and_round2_zip": true,
+    "status": "pass",
+    "theorems": [
+      "Erdos592.erdos_592"
+    ],
+    "verified_by_con_leche": 280364,
+    "scope": "Downloaded historical report. Verification of the file is distinct from a new kernel replay."
+  }
+}

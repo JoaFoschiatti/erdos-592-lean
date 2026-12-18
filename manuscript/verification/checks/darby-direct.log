@@ -1,0 +1,44 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Proof archive: b6c438f492801be37ade1e77672deb34932993a9 
+Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+Direct source SHA-256: a99905aa9350c4f01d900ac917f7feb2d722fe5aeaa12af807980dc9252fbe5f
+Fresh local modules: 35 plus Darby69Direct
+1 Rango.lean
+2 Ordinales.lean
+3 Propagacion.lean
+4 Iteracion.lean
+5 Elecciones.lean
+6 Codigos.lean
+7 Sistemas.lean
+8 Tres.lean
+9 Copias.lean
+10 Cofinales.lean
+11 Umbral.lean
+12 Guion.lean
+13 Separaciones.lean
+14 Trayecto.lean
+15 Metas.lean
+16 Grupos.lean
+17 Realizacion.lean
+18 Encaje.lean
+19 Cronologia.lean
+20 Interpretacion.lean
+21 Pares.lean
+22 Muestras.lean
+23 Patrones.lean
+24 Tramos.lean
+25 Ventanas.lean
+26 Reloj.lean
+27 ParCompleto.lean
+28 Exclusion4.lean
+29 Exclusion1.lean
+30 Exclusion2.lean
+31 Exclusion3.lean
+32 Triangulos.lean
+33 Negativo.lean
+34 Grafos.lean
+35 FormalConjecturesForMathlib/SetTheory/Cardinal/SimpleGraph.lean
+36 Darby69Direct.lean
+'Darby69Direct.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Darby69Direct.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Direct check passed without UCompleto or the coordination certificates.

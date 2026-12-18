@@ -1,0 +1,30 @@
+def OrdinalCardinalRamsey.{u} : Ordinal.{u} → Ordinal.{u} → Cardinal.{u} → Prop :=
+fun α β c =>
+  ∀ (red blue : SimpleGraph α.ToType),
+    IsCompl red blue → (∃ s, red.IsClique s ∧ typeLT ↑s = β) ∨ ∃ s, blue.IsClique s ∧ #↑s = c
+def Erdos592.erdos_592.answer.{u} : Ordinal.{u} → Prop :=
+fun β =>
+  β = 0 ∨
+    β = 2 ∨
+      ∃ γ,
+        β = ω ^ γ ∧
+          (γ = 0 ∨
+            (∃ ξ, γ = ω ^ ξ) ∨
+              (∃ ξ, ∃ η ≤ ξ, γ = ω ^ ξ + ω ^ η) ∨
+                ∃ ξ η ζ,
+                  η ≤ ξ ∧
+                    ζ ≤ η ∧ γ = ω ^ ξ + ω ^ η + ω ^ ζ ∧ (ξ = 0 ∨ ω ^ ξ = ξ) ∧ (η = 0 ∨ ω ^ η = η) ∧ (ζ = 0 ∨ ω ^ ζ = ζ))
+erdos592_cobertura : Perfiles 15
+'erdos592_cobertura' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_cubo : OrdinalCardinalRamsey (ω ^ ω ^ 3) (ω ^ ω ^ 3) 3
+'erdos592_cubo' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_tres_terminos {ξ η ζ : Ordinal.{0}} (le : η ≤ ξ) (lt : ζ ≤ η) (num : (ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)).card ≤ ℵ₀) :
+  OrdinalCardinalRamsey (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) 3 ↔
+    (ξ = 0 ∨ ω ^ ξ = ξ) ∧ (η = 0 ∨ ω ^ η = η) ∧ (ζ = 0 ∨ ω ^ ζ = ζ)
+'erdos592_tres_terminos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos592.todos_los_ordinales.{u} (α : Ordinal.{u}) (num : α.card ≤ ℵ₀) :
+  OrdinalCardinalRamsey α α 3 ↔ α = 0 ∨ ∃ β, α = ω ^ β ∧ Erdos592.erdos_592.answer β
+'Erdos592.todos_los_ordinales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos592.erdos_592.{u} (β : Ordinal.{u}) :
+  β.card ≤ ℵ₀ → (OrdinalCardinalRamsey (ω ^ β) (ω ^ β) 3 ↔ Erdos592.erdos_592.answer β)
+'Erdos592.erdos_592' depends on axioms: [propext, Classical.choice, Quot.sound]

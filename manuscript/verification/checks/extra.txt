@@ -1,0 +1,4 @@
+Factor data: {'caso': 20, '@': 76260, '+': 121744, 'profiles': 44911, 'r': 79913, 'fin': 20}
+Resolution files: {'total_clauses': 246568, 'derived': 79913, 'steps': 5356401, 'inputs': 166655}
+Priority witnesses: 10 rows. All match.
+Uniform Python coverage and negative checks match the original transcripts.

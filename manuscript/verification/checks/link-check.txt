@@ -1,0 +1,36 @@
+200 https://aliuyar.dev/math/ordinal-ramsey-erdos-118-591-lean4/
+200 https://arxiv.org/abs/2612.25518
+200 https://doi.org/10.1006/jctb.1999.1903
+200 https://doi.org/10.1007/BF02564361
+200 https://doi.org/10.1016/0097-3165(72)90105-7
+200 https://doi.org/10.1016/B978-0-444-51621-3.50003-7
+200 https://doi.org/10.1016/j.apal.2009.12.007
+200 https://doi.org/10.1090/conm/065/891250
+200 https://doi.org/10.4064/fm-82-4-357-361
+200 https://doi.org/10.5281/zenodo.24765123
+200 https://erdos-592-ordinal-partitions.enriquegil50.chatgpt.site/
+200 https://erdos-592-ordinal-partitions.enriquegil50.chatgpt.site/r/09eb4d67bb90/Erdos592-EN.pdf (versioned PDF)
+200 https://erdosproblems.ai/wiki/problems/set_theory/E0592
+200 https://github.com/JoaFoschiatti/erdos-592-lean/blob/b6c438f492801be37ade1e77672deb34932993a9/english/proof-map.md
+200 https://github.com/JoaFoschiatti/erdos-592-lean/blob/b6c438f492801be37ade1e77672deb34932993a9/lean/nucleo/Terminos592.lean (GitHub contents API, byte comparison against pinned source)
+200 https://github.com/JoaFoschiatti/erdos-592-lean/tree/b6c438f492801be37ade1e77672deb34932993a9
+200 https://github.com/JoaFoschiatti/erdos-592-palomar/actions/runs/50027385143
+200 https://github.com/JoaFoschiatti/erdos-592-palomar/tree/61f09883ff124fd1f89a752eedf6a4b7effb2203
+200 https://github.com/google-deepmind/formal-conjectures/blob/4e127f6ac19a4dab364af1e8d6cb43a23d47067a/FormalConjectures/ErdosProblems/592.lean
+200 https://github.com/google-deepmind/formal-conjectures/blob/4e127f6ac19a4dab364af1e8d6cb43a23d47067a/FormalConjecturesForMathlib/SetTheory/Cardinal/SimpleGraph.lean
+200 https://github.com/google-deepmind/formal-conjectures/tree/4e127f6ac19a4dab364af1e8d6cb43a23d47067a
+200 https://github.com/google-deepmind/formal-conjectures/tree/e7cc25ef7907e85531f9d50f775cf9f341359c46 (GitHub commit and both files checked via API)
+200 https://github.com/jgabel27/lefttosolve-proofs/blob/043de09e40f3bb831ed6a832c11d2ba6c9f82094/proofs/Erdos592.erdos_592.lean (verified with the GitHub contents API at the cited SHA after HTTP 429 on raw.githubusercontent.com)
+200 https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+200 https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612
+200 https://github.com/lefttosolve2/open-math-agents/issues/270218
+200 https://github.com/plasma-ai/erdos/blob/bdb2d5d5baaee57fc2dfe588810e501d6063c745/wiki/research/erdos_592/height_three_attack.md (GitHub contents API, pinned revision)
+200 https://github.com/plasma-ai/erdos/blob/bdb2d5d5baaee57fc2dfe588810e501d6063c745/wiki/research/erdos_592/pattern_level_obstruction.md (GitHub contents API, pinned revision)
+200 https://github.com/plasma-ai/erdos/blob/bdb2d5d5baaee57fc2dfe588810e501d6063c745/wiki/research/erdos_592/successor_builder_theorem.md (GitHub contents API, pinned revision)
+200 https://github.com/plasma-ai/erdos/blob/bdb2d5d5baaee57fc2dfe588810e501d6063c745/wiki/research/erdos_592/successor_tree_interface.md (GitHub contents API, pinned revision)
+200 https://github.com/pw/erdosproblemaday-verification/blob/6a83c180897cac7bffcf6c5a0532812f750c1f8c/592/gil-canete-partial-rebuild/README.md (GitHub contents API, pinned revision)
+200 https://github.com/pw/erdosproblemaday-verification/tree/6a83c180897cac7bffcf6c5a0532812f750c1f8c/592/foschiatti-lean-rebuilt (GitHub contents API, 5 entries)
+200 https://people.clas.ufl.edu/jal/files/jal30g.pdf
+200 https://users.math.cas.cz/~jech/library/schipperus/countable.tex (SHA-256 04d1b69bede6ef90371b007fa476e47da6c2e09a71b00639e2694a499ce7843f)
+200 https://www.erdosproblemaday.com/day/592-countable-partition-ordinals-full-classification-lean-rebuilt
+200 https://www.erdosproblems.com/592

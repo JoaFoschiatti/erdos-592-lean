@@ -1,0 +1,166 @@
+Primera etapa. Inicio de la compilación del paquete de revisión.
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Generando los datos de deducir
+Generando los datos de prelocales
+Generando los datos de prepro
+Generando los datos de preespejo
+Generando los datos de universal
+Generando los datos de cabeceras
+Generando los datos de calcular
+Preparados 1821 archivos de datos y el potencial del ejemplo.
+Comprobando 537 módulos de Lean con hasta 1 procesos.
+Comprobados 10/537. Último módulo KMinBits
+Comprobados 20/537. Último módulo Normalizacion
+Comprobados 30/537. Último módulo Fase
+Comprobados 40/537. Último módulo Dialogos
+Comprobados 50/537. Último módulo EmpaqueK
+Comprobados 60/537. Último módulo Riqueza
+Comprobados 70/537. Último módulo TernasK
+Comprobados 80/537. Último módulo LocCaso8
+Comprobados 90/537. Último módulo LocCaso16
+
+La primera ejecución se interrumpió por la señal SIGTERM (código 143).
+Se contrastaron las fuentes, las huellas de los datos y los módulos
+terminados con los de otra compilación antes de reanudar.
+
+Segunda etapa. Módulos restantes y relectura de todas las importaciones.
+Comprobadas las fuentes de los 537 módulos. Revisión de los datos.
+Los 1822 archivos de datos coinciden. 96 módulos terminados idénticos a una compilación limpia.
+Se continúa con los 441 restantes usando dos procesos.
+Comprobados 10/441. Último módulo ResCaso13
+Comprobados 20/441. Último módulo ResCaso6
+Comprobados 30/441. Último módulo LigaCaso15
+Comprobados 40/441. Último módulo LigaCaso7
+Comprobados 50/441. Último módulo Espacios
+Comprobados 60/441. Último módulo Repetir
+Comprobados 70/441. Último módulo GirosK
+Comprobados 80/441. Último módulo Restar
+Comprobados 90/441. Último módulo BordesK
+Comprobados 100/441. Último módulo LotesUnidosK
+Comprobados 107/441. Último módulo ConCaso0
+Comprobados 110/441. Último módulo ProCaso10N17
+Comprobados 115/441. Último módulo ConCaso11
+Comprobados 116/441. Último módulo ConCaso10
+Comprobados 119/441. Último módulo ConCaso12
+Comprobados 120/441. Último módulo ProCaso13N3
+Comprobados 121/441. Último módulo ConCaso13
+Comprobados 124/441. Último módulo ConCaso14
+Comprobados 127/441. Último módulo ConCaso15
+Comprobados 130/441. Último módulo ConCaso16
+Comprobados 135/441. Último módulo ConCaso17
+Comprobados 140/441. Último módulo ConCaso18
+Comprobados 147/441. Último módulo ConCaso1
+Comprobados 149/441. Último módulo ConCaso19
+Comprobados 150/441. Último módulo ProCaso2N3
+Comprobados 151/441. Último módulo ConCaso2
+Comprobados 160/441. Último módulo ConCaso3
+Comprobados 170/441. Último módulo ConCaso4
+Comprobados 180/441. Último módulo ProCaso5N27
+Comprobados 190/441. Último módulo ProCaso5N37
+Comprobados 200/441. Último módulo ProCaso5N46
+Comprobados 203/441. Último módulo ConCaso5
+Comprobados 207/441. Último módulo ConCaso6
+Comprobados 210/441. Último módulo ProCaso7N12
+Comprobados 220/441. Último módulo ProCaso7N8
+Comprobados 222/441. Último módulo ConCaso7
+Comprobados 230/441. Último módulo ProCaso8N25
+Comprobados 236/441. Último módulo ConCaso8
+Comprobados 239/441. Último módulo ConCaso9
+Comprobados 240/441. Último módulo Textos
+Comprobados 250/441. Último módulo UReflejo
+Comprobados 260/441. Último módulo USec18
+Comprobados 270/441. Último módulo USec27
+Comprobados 280/441. Último módulo USec36
+Comprobados 290/441. Último módulo USec45
+Comprobados 300/441. Último módulo USec54
+Comprobados 310/441. Último módulo USec63
+Comprobados 320/441. Último módulo UmbralesLista
+Comprobados 330/441. Último módulo Recuento
+Comprobados 340/441. Último módulo Subpedidos
+Comprobados 350/441. Último módulo Pautas
+Comprobados 360/441. Último módulo Ensamblar
+Comprobados 370/441. Último módulo UDom15
+Comprobados 380/441. Último módulo Foco
+Comprobados 390/441. Último módulo Operadores
+Comprobados 400/441. Último módulo Torres
+Comprobados 410/441. Último módulo Montaje
+Comprobados 420/441. Último módulo Negativo
+Comprobados 430/441. Último módulo Pequenos
+Comprobados 440/441. Último módulo Terminos592
+Comprobados 441/441. Último módulo Auditoria592
+def Particion592.Verificador.Exhaustivo : Nat → Prop :=
+fun D =>
+  ∀ (w : Particion592.Verificador.Palabra),
+    Particion592.Verificador.Valida w → List.length w % 2 = 1 → Particion592.Verificador.Cubre D w
+Particion592.Nucleo.Superior.cubre_todas : Particion592.Verificador.Exhaustivo 15
+'Particion592.Nucleo.Superior.cubre_todas' depends on axioms: [propext, Classical.choice, Quot.sound]
+Particion592.Nucleo.optimo (D : Nat) :
+  (∀ (w : List Nat), Particion592.Nucleo.ternaria w → w.length % 2 = 1 → Particion592.Reflejo.realizable w D) ↔ 15 ≤ D
+'Particion592.Nucleo.optimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OrdinalCardinalRamsey.{u} : Ordinal.{u} → Ordinal.{u} → Cardinal.{u} → Prop :=
+fun α β c =>
+  ∀ (red blue : SimpleGraph α.ToType),
+    IsCompl red blue → (∃ s, red.IsClique s ∧ typeLT ↑s = β) ∨ ∃ s, blue.IsClique s ∧ #↑s = c
+def Erdos592.erdos_592.answer.{u} : Ordinal.{u} → Prop :=
+fun β =>
+  β = 0 ∨
+    β = 2 ∨
+      ∃ γ,
+        β = ω ^ γ ∧
+          (γ = 0 ∨
+            (∃ ξ, γ = ω ^ ξ) ∨
+              (∃ ξ, ∃ η ≤ ξ, γ = ω ^ ξ + ω ^ η) ∨
+                ∃ ξ η ζ,
+                  η ≤ ξ ∧
+                    ζ ≤ η ∧ γ = ω ^ ξ + ω ^ η + ω ^ ζ ∧ (ξ = 0 ∨ ω ^ ξ = ξ) ∧ (η = 0 ∨ ω ^ η = η) ∧ (ζ = 0 ∨ ω ^ ζ = ζ))
+erdos592_cobertura : Perfiles 15
+'erdos592_cobertura' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_cubo : OrdinalCardinalRamsey (ω ^ ω ^ 3) (ω ^ ω ^ 3) 3
+'erdos592_cubo' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos592_tres_terminos {ξ η ζ : Ordinal.{0}} (le : η ≤ ξ) (lt : ζ ≤ η) (num : (ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)).card ≤ ℵ₀) :
+  OrdinalCardinalRamsey (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) (ω ^ ω ^ (ω ^ ξ + ω ^ η + ω ^ ζ)) 3 ↔
+    (ξ = 0 ∨ ω ^ ξ = ξ) ∧ (η = 0 ∨ ω ^ η = η) ∧ (ζ = 0 ∨ ω ^ ζ = ζ)
+'erdos592_tres_terminos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos592.todos_los_ordinales.{u} (α : Ordinal.{u}) (num : α.card ≤ ℵ₀) :
+  OrdinalCardinalRamsey α α 3 ↔ α = 0 ∨ ∃ β, α = ω ^ β ∧ Erdos592.erdos_592.answer β
+'Erdos592.todos_los_ordinales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos592.erdos_592.{u} (β : Ordinal.{u}) :
+  β.card ≤ ℵ₀ → (OrdinalCardinalRamsey (ω ^ β) (ω ^ β) 3 ↔ Erdos592.erdos_592.answer β)
+'Erdos592.erdos_592' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos592.por_colores.{u} : Ordinal.{u} → Prop :=
+fun α =>
+  ∀ (c : α.ToType → α.ToType → Bool),
+    (∃ f, StrictMono f ∧ ∀ (i j : α.ToType), i < j → c (f i) (f j) = false) ∨
+      ∃ i j k, i < j ∧ j < k ∧ c i j = true ∧ c i k = true ∧ c j k = true
+Erdos592.enunciado_con_colores.{u} (β : Ordinal.{u}) (h : β.card ≤ ℵ₀) :
+  Erdos592.por_colores (ω ^ β) ↔ Erdos592.erdos_592.answer β
+'Erdos592.enunciado_con_colores' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos592.por_terminos.{u} : Ordinal.{u} → Prop :=
+fun β =>
+  β = 0 ∨
+    β = 1 ∨
+      β = 2 ∨
+        ∃ γ,
+          β = ω ^ γ ∧
+            (Erdos592.potencia γ ∨
+              (∃ a, ∃ b ≤ a, γ = a + b ∧ Erdos592.potencia a ∧ Erdos592.potencia b) ∨
+                ∃ a b c,
+                  b ≤ a ∧
+                    c ≤ b ∧
+                      γ = a + b + c ∧
+                        Erdos592.unidad_o_epsilon a ∧ Erdos592.unidad_o_epsilon b ∧ Erdos592.unidad_o_epsilon c)
+Erdos592.clasificacion.{u} (β : Ordinal.{u}) (h : β.card ≤ ℵ₀) : Erdos592.por_colores (ω ^ β) ↔ Erdos592.por_terminos β
+'Erdos592.clasificacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos592.tres_unidades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos592.omega_mas_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos592.epsilon_mas_dos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobadas las dependencias de 12 teoremas.
+Erdos592.erdos_592.{u} (β : Ordinal.{u}) :
+  β.card ≤ Cardinal.aleph0 →
+    (OrdinalCardinalRamsey (Ordinal.omega0 ^ β) (Ordinal.omega0 ^ β) 3 ↔ Erdos592.erdos_592.answer β)
+'Erdos592.erdos_592' depends on axioms: [propext, Classical.choice, Quot.sound]
+Completados 537 módulos.
+Comprobación adicional desde un entorno vacío para Auditoria592.
+replaying Auditoria592 with --fresh
+Terminó la comprobación adicional del núcleo.
+Segunda etapa completada en 13022.3 segundos.

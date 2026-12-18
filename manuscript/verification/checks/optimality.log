@@ -1,0 +1,39 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Palabra con bordes: 4412122112212112121113111211122111121122112111312131112112121131113111211211112111211211121113121113111211212112111312111311212311121113112121144
+Minimo bruto 18 (neto 15), 1956631 estados, 1754427 no nulos de 24642171
+Comprobando Reflejo
+'Particion592.Reflejo.simetria' depends on axioms: [propext, Quot.sound]
+Comprobando LecturaFisica
+'Particion592.Reflejo.LeePar.vista' depends on axioms: [propext, Quot.sound]
+Comprobando KMinInicio
+Comprobando KMinPaso
+'Particion592.Reflejo.Minimo.pasar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando KMinPotencial
+'Particion592.Reflejo.Minimo.inferior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando KMinBits
+'Particion592.Reflejo.Minimo.desigualdad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando KMinMascaras
+'Particion592.Reflejo.Minimo.enZ' depends on axioms: [propext, Quot.sound]
+Comprobando KMinCubos
+'Particion592.Reflejo.Minimo.obtener' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando KMinTestigo
+'Particion592.Reflejo.Minimo.inicialmente' depends on axioms: [propext]
+Comprobando KMinCierre
+Particion592.Reflejo.Minimo.minimo_quince {D : Nat}
+  (e : Particion592.Reflejo.realizable Particion592.Reflejo.Minimo.ejemplo D) : 15 ≤ D
+'Particion592.Reflejo.Minimo.catorce_no_bastan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comprobando KMinPosible
+'Particion592.Reflejo.Minimo.posible' depends on axioms: [propext, Quot.sound]
+Comprobando KMinExacto
+def Particion592.Reflejo.realizable : List Nat → Nat → Prop :=
+fun w D =>
+  ∃ s,
+    Particion592.Reflejo.cambios s ∧
+      (∀ (a : Particion592.Reflejo.Accion), a ∈ s → 1 ≤ a.snd ∧ a.snd ≤ 3) ∧
+        (∀ (x y : Particion592.Reflejo.Actor), x < y → Particion592.Reflejo.vista x y w s) ∧
+          Particion592.Reflejo.coste w s ≤ D
+Particion592.Reflejo.Minimo.cota_optima :
+  ∃ w, w.length = 141 ∧ (∀ (h : Nat), h ∈ w → 1 ≤ h ∧ h ≤ 3) ∧ ∀ (D : Nat), Particion592.Reflejo.realizable w D ↔ 15 ≤ D
+'Particion592.Reflejo.Minimo.cota_optima' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying KMinExacto with --fresh
+Hecha la revisión desde un entorno vacío.

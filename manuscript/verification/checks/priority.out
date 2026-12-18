@@ -1,0 +1,16 @@
+Primera banda
+x1     x2    x3     x1      40
+x9     x8    x7     x9      40
+y3     y2    x7     x9      32
+y4     y3    x7     x9      72
+y5     y6    x3     x1      72
+y5     y7    x3     x1      32
+Lecturas compatibles en las tres bandas = 288
+Lecturas compatibles con las desigualdades interiores = 0
+Segunda banda
+y2     y1    y6     y7      80
+y4  y1,y2    y6     y7      60
+y4  y6,y7    y2     y1      60
+y6     y7    y2     y1      80
+Lecturas compatibles en las tres bandas = 280
+Lecturas compatibles con las desigualdades interiores = 0

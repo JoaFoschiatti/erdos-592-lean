@@ -1,0 +1,41 @@
+{
+  "https://erdos-592-ordinal-partitions.enriquegil50.chatgpt.site/r/09eb4d67bb90/Erdos592-EN.pdf": {
+    "sha256": "4d246c23a31c2ba56ce1f23c5577813273a77cecc92c3a4c87dccacba91d6cc6",
+    "bytes": 640791
+  },
+  "https://github.com/jgabel27/lefttosolve-proofs/blob/043de09e40f3bb831ed6a832c11d2ba6c9f82094/proofs/Erdos592.erdos_592.lean": {
+    "sha256": "a2a16730825d56d161cb16e30a9e606cd65dfaba7ced6fa830d41c9db7be4052",
+    "git_blob": "2f02464291ca5bd0228ca2562a932a956d108659",
+    "bytes": 23939
+  },
+  "https://github.com/plasma-ai/erdos/blob/bdb2d5d5baaee57fc2dfe588810e501d6063c745/wiki/research/erdos_592/height_three_attack.md": {
+    "sha256": "e98ff785cd0ac615d80c4d70f6c6735e9868d66fcbd64a713000ac917ad40fa9",
+    "git_blob": "fd479b87994f16d4c78da6fc8ecc0a59ff03f619",
+    "bytes": 67195
+  },
+  "https://github.com/plasma-ai/erdos/blob/bdb2d5d5baaee57fc2dfe588810e501d6063c745/wiki/research/erdos_592/pattern_level_obstruction.md": {
+    "sha256": "1e5212665eba3cf4742b454c36efe4546f125d0deefca32f5e715ccd8e9843ba",
+    "git_blob": "d5cd469f8b897f3b0b5896f2c44ec86245f09c00",
+    "bytes": 14446
+  },
+  "https://github.com/plasma-ai/erdos/blob/bdb2d5d5baaee57fc2dfe588810e501d6063c745/wiki/research/erdos_592/successor_builder_theorem.md": {
+    "sha256": "613028572d983f65796183acf0192b20db51ba963e8a5b361e0b614a46bea4e2",
+    "git_blob": "80bb04cd36a1c75f3fe9e94d290578fcb090cb5b",
+    "bytes": 18068
+  },
+  "https://github.com/plasma-ai/erdos/blob/bdb2d5d5baaee57fc2dfe588810e501d6063c745/wiki/research/erdos_592/successor_tree_interface.md": {
+    "sha256": "b841ce10c145ced0ff6dc0407ed0a356277573649a40c36cdd7a171aaab7df45",
+    "git_blob": "a08b36f23b97d05d20da664706b820e0ce979524",
+    "bytes": 14174
+  },
+  "https://github.com/pw/erdosproblemaday-verification/blob/6a83c180897cac7bffcf6c5a0532812f750c1f8c/592/foschiatti-lean-rebuilt/README.md": {
+    "sha256": "eb8db917f6164bedd972c2cc58624479b4b40c5c4c5cf1a3c07e24408e060870",
+    "git_blob": "16d50d2c5364262de9ed46fba869f03bc3ea0c41",
+    "bytes": 3897
+  },
+  "https://github.com/pw/erdosproblemaday-verification/blob/6a83c180897cac7bffcf6c5a0532812f750c1f8c/592/gil-canete-partial-rebuild/README.md": {
+    "sha256": "559d8307a656c9ef59eec4027294619e45118bb981373a2f54355279991299e9",
+    "git_blob": "b79d9673548224f04066d0258413ec9d5f3db6d8",
+    "bytes": 3575
+  }
+}

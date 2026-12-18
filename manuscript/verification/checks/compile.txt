@@ -1,0 +1,3 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ main.pdf (44 pages, 643294 bytes).
+Source-only ZIP compiled in an empty directory with shell escape disabled. Three passes. No unresolved references, warnings, or overfull boxes on final pass. Extracted text and reference targets match the working build.

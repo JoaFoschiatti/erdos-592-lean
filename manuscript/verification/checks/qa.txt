@@ -1,0 +1,10 @@
+Verified section references and citations: 71 labels, 17 bibliographic entries.
+Darby 6.9 appears in the abstract. Corollary 1.2 and its proof are on p. 2, with Proposition 3.3 on p. 10. PDF anchors agree.
+Both Darby declarations match the retained Lean check. The Lean file and its log are unchanged from round 3.
+The direct check has matching statements and a separate successful Lean record for 35 source modules plus the corollary.
+Notation stays together on p. 4. Checked Comparator options and the historical workflow configuration.
+Matched all 20 product rows, including costs and counts, to the C++ and Java outputs.
+Checked both input hashes, all 4 pattern totals, the 141-letter word, and all 3 projections in Remark 4.3.
+Verified the scope and commit of the Lean 4.37.0 preflight and located the Lean 4.34.1 sharpness theorem.
+Clean PDF: 44 pages, 31 embedded fonts and 36 external URLs.
+Source SHA256: 69f543ab244ed7c5bda83103c3fc46b9ae735bca49187b690c5ef1f67c596bb6
